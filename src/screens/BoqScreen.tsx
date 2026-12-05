@@ -180,7 +180,7 @@ export function BoqScreen({ project }: { project: Project }) {
                           onClick={() => setCollapsed((s) => { const n = new Set(s); if (n.has(room.id)) n.delete(room.id); else n.add(room.id); return n; })}>
                           {isCollapsed ? '▸' : '▾'} {room.name}
                         </button>
-                        <span className="text-xs text-slate-600">{room.lines.length} lines</span>
+                        <span className="text-xs text-slate-600">{room.lines.length} line{room.lines.length === 1 ? '' : 's'}</span>
                         <span className="ml-auto font-semibold tabular-nums text-navy">{formatInr(roomTotal(room, products))}</span>
                         <span className="flex gap-0.5">
                           <button type="button" className="btn btn-sm" aria-label={`Move ${room.name} up`} disabled={ri === 0} onClick={() => withFloor((rs) => moveItem(rs, ri, ri - 1))}>↑</button>

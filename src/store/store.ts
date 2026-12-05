@@ -236,7 +236,14 @@ export const useStore = create<State>((set, get) => {
       });
     },
 
-    replaceLibrary: (lib) => {
+    replaceLibrary: (incoming) => {
+      const lib = structuredClone(incoming);
+      // Products still used on a line but missing from the imported library are kept.
+      const used = usedCodes(get().projects);
+      const codes = new Set(lib.products.map((p) => p.code));
+      for (const p of get().library.products) {
+        if (!codes.has(p.code) && used.has(p.code)) lib.products.push(p);
+      }
       set({ library: lib });
       void persistLibrary(lib);
     },
