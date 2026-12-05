@@ -1,122 +1,84 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect } from 'react';
+import { useCurrentProject, useStore, type Screen } from './store/store';
+import { ProjectsScreen } from './screens/ProjectsScreen';
+import { SetupScreen } from './screens/SetupScreen';
+import { BoqScreen } from './screens/BoqScreen';
+import { LibraryScreen } from './screens/LibraryScreen';
+import { ImportScreen } from './screens/ImportScreen';
 
-function App() {
-  const [count, setCount] = useState(0)
+const NAV: { id: Screen; label: string; needsProject: boolean }[] = [
+  { id: 'projects', label: 'Projects', needsProject: false },
+  { id: 'setup', label: 'Setup', needsProject: true },
+  { id: 'boq', label: 'BOQ', needsProject: true },
+  { id: 'library', label: 'Library', needsProject: false },
+  { id: 'import', label: 'Import', needsProject: true },
+];
+
+export default function App() {
+  const { ready, init, screen, setScreen, saveState, storageError } = useStore();
+  const project = useCurrentProject();
+
+  useEffect(() => {
+    void init();
+  }, [init]);
+
+  if (!ready) {
+    return <div className="p-8 text-slate-500">Loading BOQ Builder…</div>;
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="flex h-full">
+      <nav aria-label="Main" className="no-print flex w-48 shrink-0 flex-col bg-navy text-white">
+        <div className="px-4 py-4">
+          <div className="text-base font-bold tracking-wide">BOQ Builder</div>
+          <div className="text-xs text-white/70">Scarlett Designs</div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <ul className="flex flex-col gap-0.5 px-2">
+          {NAV.map((n) => {
+            const disabled = n.needsProject && !project;
+            return (
+              <li key={n.id}>
+                <button
+                  type="button"
+                  disabled={disabled}
+                  aria-current={screen === n.id ? 'page' : undefined}
+                  onClick={() => setScreen(n.id)}
+                  className={`w-full rounded px-3 py-2 text-left text-sm ${screen === n.id ? 'bg-white font-semibold text-navy' : 'hover:bg-white/10'} disabled:cursor-not-allowed disabled:opacity-40`}
+                  title={disabled ? 'Open a project first' : undefined}
+                >
+                  {n.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {project && (
+          <div className="mt-auto border-t border-white/20 px-4 py-3 text-xs">
+            <div className="text-white/60">Open project</div>
+            <div className="font-semibold">{project.name}</div>
+            <div className="text-white/70">{project.boqType} · {project.stage}</div>
+          </div>
+        )}
+      </nav>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="no-print flex items-center justify-between border-b border-slate-200 px-6 py-2">
+          <h1 className="text-lg font-semibold text-navy">{NAV.find((n) => n.id === screen)?.label}{project && screen !== 'projects' && screen !== 'library' ? ` — ${project.name}` : ''}</h1>
+          <span role="status" aria-live="polite" className={`text-xs ${saveState === 'error' ? 'text-check' : 'text-slate-500'}`}>
+            {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : 'Not saved'}
+          </span>
+        </header>
+        {storageError && (
+          <div role="alert" className="no-print border-b border-red-200 bg-red-50 px-6 py-2 text-sm text-check">{storageError}</div>
+        )}
+        <main className="print-area min-h-0 flex-1 overflow-auto">
+          {screen === 'projects' && <ProjectsScreen />}
+          {screen === 'setup' && project && <SetupScreen project={project} />}
+          {screen === 'boq' && project && <BoqScreen project={project} />}
+          {screen === 'library' && <LibraryScreen />}
+          {screen === 'import' && project && <ImportScreen project={project} />}
+        </main>
+      </div>
+    </div>
+  );
 }
-
-export default App

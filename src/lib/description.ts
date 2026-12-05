@@ -53,7 +53,7 @@ export function renderDescription(
     const resolved = resolveSpecValue(project.spec[key] ?? '', project.specSlotValues?.[key]);
     text = text.split(token).join(resolved);
   }
-  unfilledCount += (text.match(new RegExp(SENTINEL, 'g')) ?? []).length;
+  // Unfilled spec-level slots are counted once per project (Setup), not per line.
 
   // 2. {SIZE} and {VAR}.
   if (text.includes('{SIZE}')) {
