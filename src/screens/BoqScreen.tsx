@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useId, useState } from 'react';
 import { canRedo, canUndo, useStore } from '../store/store';
 import { useProducts } from '../store/hooks';
 import { formatAmountCell, formatInr } from '../lib/currency';
@@ -11,6 +11,7 @@ import { ProductSearch } from '../components/ProductSearch';
 import { NumberInput } from '../components/ui';
 import { PrintBoq } from '../components/PrintBoq';
 import { ExportButton } from '../components/ExportButton';
+import { confirmDialog, infoDialog, promptDialog } from '../components/dialogStore';
 import type { Line, Product, Project, Room, Stage } from '../types';
 
 type Filter = 'all' | 'notes' | 'measure' | 'unfilled' | 'draft';
@@ -103,7 +104,7 @@ export function BoqScreen({ project }: { project: Project }) {
           <button type="button" className="btn btn-sm" disabled={!undoable} onClick={undo} title="Undo (Ctrl+Z)">↶ Undo</button>
           <button type="button" className="btn btn-sm" disabled={!redoable} onClick={redo} title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
           <div className="ml-auto flex gap-2">
-            <button type="button" className="btn btn-sm" onClick={() => window.print()}>Print / Save as PDF</button>
+            <button type="button" className="btn btn-sm" onClick={() => printBoq()}>Print / Save as PDF</button>
             <ExportButton project={project} />
           </div>
         </div>
@@ -118,14 +119,15 @@ export function BoqScreen({ project }: { project: Project }) {
                 <span className="ml-1 flex gap-0.5">
                   <button type="button" className="btn btn-sm" aria-label={`Move ${f.name} left`} disabled={i === 0} onClick={() => set((p) => moveItem(p.floors, i, i - 1))}>←</button>
                   <button type="button" className="btn btn-sm" aria-label={`Move ${f.name} right`} disabled={i === project.floors.length - 1} onClick={() => set((p) => moveItem(p.floors, i, i + 1))}>→</button>
-                  <button type="button" className="btn btn-sm" onClick={() => {
-                    const name = window.prompt('Rename floor', f.name);
-                    if (name?.trim()) set((p) => { p.floors[i].name = name.trim(); });
+                  <button type="button" className="btn btn-sm" onClick={async () => {
+                    const name = await promptDialog({ title: 'Rename floor', label: 'Floor name', initial: f.name });
+                    if (name?.trim()) set((p) => { const x = p.floors.find((y) => y.id === f.id); if (x) x.name = name.trim(); });
                   }}>Rename</button>
-                  <button type="button" className="btn-danger btn-sm" onClick={() => {
+                  <button type="button" className="btn-danger btn-sm" onClick={async () => {
                     const n = f.rooms.reduce((s, r) => s + r.lines.length, 0);
-                    if (window.confirm(`Delete floor "${f.name}" with ${f.rooms.length} rooms and ${n} lines?`)) {
-                      set((p) => { p.floors.splice(i, 1); });
+                    const ok = await confirmDialog({ title: 'Delete floor', message: `Delete floor "${f.name}" with ${f.rooms.length} rooms and ${n} lines? You can undo this.`, confirmLabel: 'Delete floor', danger: true });
+                    if (ok) {
+                      set((p) => { p.floors = p.floors.filter((y) => y.id !== f.id); });
                       setFloorId(project.floors[i === 0 ? 1 : i - 1]?.id);
                     }
                   }}>Delete</button>
@@ -133,8 +135,8 @@ export function BoqScreen({ project }: { project: Project }) {
               )}
             </div>
           ))}
-          <button type="button" className="btn btn-sm ml-2" onClick={() => {
-            const name = window.prompt('New floor name', 'First Floor');
+          <button type="button" className="btn btn-sm ml-2" onClick={async () => {
+            const name = await promptDialog({ title: 'Add floor', label: 'Floor name', initial: project.floors.length ? 'First Floor' : 'Ground Floor', confirmLabel: 'Add floor' });
             if (!name?.trim()) return;
             const nf = newFloor(name.trim());
             set((p) => { p.floors.push(nf); });
@@ -145,9 +147,9 @@ export function BoqScreen({ project }: { project: Project }) {
 
       <div className="no-print px-6 py-4">
         {!floor ? (
-          <p className="text-slate-500">This project has no floors. Add one with “+ Floor”.</p>
+          <p className="text-slate-600">This project has no floors yet. Add one with <strong>+ Floor</strong> above.</p>
         ) : (
-          <table className="w-full table-fixed border-collapse text-sm">
+          <table className="w-full min-w-[1000px] table-fixed border-collapse text-sm">
             <thead>
               <tr className="bg-navy text-left text-xs uppercase tracking-wide text-white">
                 <th className="w-12 px-2 py-2">Sr. No.</th>
@@ -185,17 +187,18 @@ export function BoqScreen({ project }: { project: Project }) {
                         <span className="flex gap-0.5">
                           <button type="button" className="btn btn-sm" aria-label={`Move ${room.name} up`} disabled={ri === 0} onClick={() => withFloor((rs) => moveItem(rs, ri, ri - 1))}>↑</button>
                           <button type="button" className="btn btn-sm" aria-label={`Move ${room.name} down`} disabled={ri === floor.rooms.length - 1} onClick={() => withFloor((rs) => moveItem(rs, ri, ri + 1))}>↓</button>
-                          <button type="button" className="btn btn-sm" onClick={() => {
-                            const name = window.prompt('Rename room', room.name);
+                          <button type="button" className="btn btn-sm" onClick={async () => {
+                            const name = await promptDialog({ title: 'Rename room', label: 'Room name', initial: room.name });
                             if (name?.trim()) withRoom(room.id, (r) => { r.name = name.trim().toUpperCase(); });
                           }}>Rename</button>
                           <button type="button" className="btn btn-sm" onClick={() => withFloor((rs) => { rs.splice(ri + 1, 0, cloneRoom(room)); })}>Duplicate</button>
-                          <button type="button" className="btn btn-sm" onClick={() => {
-                            const note = window.prompt(`Check note for ${room.name}`, room.check);
+                          <button type="button" className="btn btn-sm" onClick={async () => {
+                            const note = await promptDialog({ title: `Check note for ${room.name}`, label: 'Check note (leave empty to clear)', initial: room.check, multiline: true });
                             if (note !== null) withRoom(room.id, (r) => { r.check = note.trim(); });
                           }}>Note</button>
-                          <button type="button" className="btn-danger btn-sm" onClick={() => {
-                            if (window.confirm(`Delete room "${room.name}" and its ${room.lines.length} lines?`)) withFloor((rs) => { rs.splice(ri, 1); });
+                          <button type="button" className="btn-danger btn-sm" onClick={async () => {
+                            const ok = await confirmDialog({ title: 'Delete room', message: `Delete room "${room.name}" and its ${room.lines.length} lines? You can undo this.`, confirmLabel: 'Delete room', danger: true });
+                            if (ok) withFloor((rs) => { const k = rs.findIndex((x) => x.id === room.id); if (k >= 0) rs.splice(k, 1); });
                           }}>Delete</button>
                         </span>
                       </div>
@@ -236,10 +239,10 @@ export function BoqScreen({ project }: { project: Project }) {
             <tbody>
               <tr>
                 <td colSpan={colCount} className="py-3">
-                  <button type="button" className="btn" onClick={() => {
-                    const name = window.prompt('New room name', 'BEDROOM');
-                    if (name?.trim()) withFloor((rs) => { rs.push(newRoom(name.trim().toUpperCase())); });
-                  }}>+ Room</button>
+                  {floor.rooms.length === 0 && (
+                    <p className="mb-2 text-slate-600">No rooms on {floor.name} yet. Add the first room (for example LIVING ROOM or BEDROOM 1), then pick products into it.</p>
+                  )}
+                  <AddRoom onAdd={(name) => withFloor((rs) => { rs.push(newRoom(name)); })} />
                 </td>
               </tr>
               <tr className="bg-navy font-bold text-white">
@@ -315,8 +318,8 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
               <button type="button" className="btn-danger btn-sm" aria-label={`Resolve check note on line ${serial}`} onClick={() => onChange((l) => { l.check = ''; })}>Resolve</button>
             </div>
           ) : (
-            <button type="button" className="text-xs text-slate-400 hover:text-check" onClick={() => {
-              const note = window.prompt(`Check note for ${label}`);
+            <button type="button" className="text-xs text-slate-500 hover:text-check" onClick={async () => {
+              const note = await promptDialog({ title: `Check note for ${label}`, label: 'Check note', multiline: true, confirmLabel: 'Add note' });
               if (note?.trim()) onChange((l) => { l.check = note.trim(); });
             }}>+ note</button>
           )}
@@ -366,4 +369,35 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
       )}
     </Fragment>
   );
+}
+
+function AddRoom({ onAdd }: { onAdd: (name: string) => void }) {
+  const [name, setName] = useState('');
+  const id = useId();
+  return (
+    <form className="flex max-w-md items-end gap-2" onSubmit={(e) => {
+      e.preventDefault();
+      if (!name.trim()) return;
+      onAdd(name.trim().toUpperCase());
+      setName('');
+    }}>
+      <div className="flex-1">
+        <label htmlFor={id} className="label">New room</label>
+        <input id={id} className="input" placeholder="e.g. LIVING ROOM" value={name} onChange={(e) => setName(e.target.value)} />
+      </div>
+      <button type="submit" className="btn-primary" disabled={!name.trim()}>+ Add room</button>
+    </form>
+  );
+}
+
+function printBoq() {
+  const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  if (framed) {
+    void infoDialog({
+      title: 'Printing is not available here',
+      message: 'This viewer blocks printing. Use Export Excel and print or save as PDF from Excel, or open BOQ Builder in a normal browser tab and print from there.',
+    });
+    return;
+  }
+  window.print();
 }

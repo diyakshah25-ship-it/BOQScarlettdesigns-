@@ -30,6 +30,10 @@ This writes a static site to `dist/`. Upload the contents of `dist/` to any stat
 npm run preview
 ```
 
+## Opening it in the Claude app
+
+The built app is also published as a private Claude artifact (`BOQ Builder — Scarlett Designs`). It works the same there, with two limits: printing is blocked (use Export Excel), and data is saved only in the browser you open it in, so export project JSON to keep a copy. To publish a new build, run `npm run build` and publish the files in `dist/`.
+
 ## Tests
 
 ```bash

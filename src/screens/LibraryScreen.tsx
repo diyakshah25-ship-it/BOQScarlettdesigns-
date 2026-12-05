@@ -4,6 +4,7 @@ import { GROUPS } from '../lib/wizard';
 import { ProductEditor } from '../components/ProductEditor';
 import { NewProductWizard } from '../components/NewProductWizard';
 import { downloadJson } from '../components/download';
+import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Library, Product } from '../types';
 
 const STATUS_STYLE: Record<string, string> = {
@@ -47,7 +48,8 @@ export function LibraryScreen() {
     try {
       const raw = JSON.parse(await file.text());
       if (!isLibrary(raw)) throw new Error('This file does not look like a BOQ library (needs products, units and boqTypes).');
-      if (!window.confirm(`Replace the library with ${raw.products.length} products from "${file.name}"? Products used in your projects are kept even if missing from the file.`)) return;
+      const ok = await confirmDialog({ title: 'Import library', message: `Replace the library with ${raw.products.length} products from "${file.name}"? Products used in your projects are kept even if missing from the file.`, confirmLabel: 'Replace library' });
+      if (!ok) return;
       replaceLibrary(raw);
       setMessage({ kind: 'ok', text: `Library imported: ${raw.products.length} products.` });
     } catch (e) {
@@ -83,12 +85,12 @@ export function LibraryScreen() {
         </label>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary" onClick={() => setWizard(true)}>+ Add product</button>
-          <button type="button" className="btn" onClick={() => downloadJson(library, 'boq-library.json')}>Export library JSON</button>
+          <button type="button" className="btn" onClick={() => downloadJson(library, 'boq-library.json').catch((e) => setMessage({ kind: 'error', text: `Could not export: ${e instanceof Error ? e.message : String(e)}` }))}>Export library JSON</button>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import library JSON…</button>
           <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" aria-label="Import library JSON file"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
-          <button type="button" className="btn-danger" onClick={() => {
-            if (window.confirm('Reset the library to the original seed data? Your edits, approvals and new products will be lost (products used in a project are kept). Export the library first if you may need it.')) {
+          <button type="button" className="btn-danger" onClick={async () => {
+            if (await confirmDialog({ title: 'Reset library to seed', message: 'Reset the library to the original seed data? Your edits, approvals and new products will be lost (products used in a project are kept). Export the library first if you may need it.', confirmLabel: 'Reset library', danger: true })) {
               resetLibrary();
               setMessage({ kind: 'ok', text: 'Library reset to seed.' });
             }

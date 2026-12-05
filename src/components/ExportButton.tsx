@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store/store';
-import { downloadBlob } from './download';
+import { saveFile } from './download';
 import type { Project } from '../types';
 
 export function ExportButton({ project }: { project: Project }) {
@@ -14,7 +14,7 @@ export function ExportButton({ project }: { project: Project }) {
     try {
       const { exportXlsx } = await import('../lib/exportXlsx');
       const { buffer, fileName } = await exportXlsx(project, library);
-      downloadBlob(new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileName);
+      await saveFile(new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileName);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

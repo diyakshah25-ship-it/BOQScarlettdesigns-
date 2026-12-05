@@ -5,6 +5,7 @@ import { templateSlotCount } from '../lib/description';
 import { previewDescription } from '../lib/preview';
 import { imageFileToDataUrl } from './imageResize';
 import { Field, Modal } from './ui';
+import { confirmDialog } from './dialogStore';
 import type { Basis, BoqType, Product, ProductStatus } from '../types';
 
 const BASES: Basis[] = ['Count', 'Area', 'Length', 'Volume', 'Weight'];
@@ -110,8 +111,9 @@ export function ProductEditor({ product, onClose }: { product: Product; onClose:
             title="Hidden from search and import matching; kept on existing lines">Mark obsolete</button>
         )}
         {!used && (
-          <button type="button" className="btn-danger" onClick={() => {
-            if (window.confirm(`Delete ${product.code} from the library? It is not used in any project.`)) { remove(product.code); onClose(); }
+          <button type="button" className="btn-danger" onClick={async () => {
+            const ok = await confirmDialog({ title: 'Delete product', message: `Delete ${product.code} from the library? It is not used in any project.`, confirmLabel: 'Delete', danger: true });
+            if (ok) { remove(product.code); onClose(); }
           }}>Delete</button>
         )}
         <span className="ml-auto flex gap-2">

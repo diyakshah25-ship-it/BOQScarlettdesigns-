@@ -5,6 +5,7 @@ import { grandTotal } from '../lib/quantities';
 import { formatInr } from '../lib/currency';
 import { Field, Modal } from '../components/ui';
 import { downloadJson, safeFileName } from '../components/download';
+import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Stage, UnitSystem } from '../types';
 
 const TYPE_CHOICES: { code: BoqType; name: string; note: string }[] = [
@@ -75,9 +76,10 @@ export function ProjectsScreen() {
                 <div className="flex justify-end gap-1">
                   <button type="button" className="btn btn-sm" onClick={() => openProject(p.id, 'setup')}>Setup</button>
                   <button type="button" className="btn btn-sm" onClick={() => duplicateProject(p.id)}>Duplicate</button>
-                  <button type="button" className="btn btn-sm" onClick={() => downloadJson(p, `${safeFileName(p.name)}.boq.json`)}>Export JSON</button>
-                  <button type="button" className="btn-danger btn-sm" onClick={() => {
-                    if (window.confirm(`Delete project "${p.name}"? This cannot be undone. Export it first if you may need it.`)) deleteProject(p.id);
+                  <button type="button" className="btn btn-sm" onClick={() => downloadJson(p, `${safeFileName(p.name)}.boq.json`).catch((e) => setError(`Could not export: ${e instanceof Error ? e.message : String(e)}`))}>Export JSON</button>
+                  <button type="button" className="btn-danger btn-sm" onClick={async () => {
+                    const ok = await confirmDialog({ title: 'Delete project', message: `Delete project "${p.name}"? This cannot be undone. Export it first if you may need it.`, confirmLabel: 'Delete project', danger: true });
+                    if (ok) deleteProject(p.id);
                   }}>Delete</button>
                 </div>
               </td>

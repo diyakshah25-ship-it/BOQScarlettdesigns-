@@ -4,6 +4,7 @@ import { projectStats } from '../lib/stats';
 import { formatInr } from '../lib/currency';
 import { allLines } from '../lib/projectIO';
 import { Field } from '../components/ui';
+import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Project, SpecKey, Stage, UnitSystem } from '../types';
 
 const SPEC_KEYS: SpecKey[] = ['PLY', 'FOAM', 'VENEER', 'POLISH', 'COATS', 'TOP'];
@@ -39,9 +40,10 @@ export function SetupScreen({ project }: { project: Project }) {
                 <option>Tentative</option><option>Detailed</option>
               </select>)}</Field>
             <Field label="Unit system">{(id) => (
-              <select id={id} className="input" value={project.unitSystem} onChange={(e) => {
+              <select id={id} className="input" value={project.unitSystem} onChange={async (e) => {
                 const v = e.target.value as UnitSystem;
-                if (window.confirm('Unit labels will change on every line. Measured quantities are NOT converted — re-check them after switching. Continue?')) set((p) => { p.unitSystem = v; });
+                const ok = await confirmDialog({ title: 'Change unit system', message: 'Unit labels will change on every line. Measured quantities are NOT converted — re-check them after switching.', confirmLabel: 'Change units' });
+                if (ok) set((p) => { p.unitSystem = v; });
               }}>
                 <option value="imperial">Imperial (Sq ft, Rft, Cft)</option><option value="metric">Metric (Sqm, Rm, Cum)</option>
               </select>)}</Field>

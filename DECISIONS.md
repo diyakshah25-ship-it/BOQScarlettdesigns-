@@ -64,6 +64,15 @@ Where the brief left a choice open, the simplest behaviour that keeps the design
 - The workbook is set to recalculate fully when opened, and every formula also carries its computed value, so totals show correctly even in viewers that do not recalculate.
 - Excel files were checked by re-reading them with ExcelJS and openpyxl and by opening and recalculating them in LibreOffice. Microsoft Excel itself was not available to test the "no repair prompt" item; please confirm on a Mac and a Windows machine.
 
+## Running inside the Claude app
+
+- The app is also published as a private Claude artifact. That viewer ignores the browser's own `prompt()` and `confirm()` pop-ups, blocks printing, and blocks plain downloads. So:
+  - All questions (add/rename floor, rename room, check notes, every delete confirmation, unit-system change) use the app's own dialogs.
+  - New rooms are added with an inline field under the last room, with an empty-state message on a new floor.
+  - Excel and JSON downloads go through the viewer's `downloads` capability, which asks the viewer to confirm the file; outside Claude a normal browser download is used.
+  - **Print / Save as PDF** explains that printing is blocked in the viewer and suggests Export Excel or opening the app in a normal browser tab.
+- Data is still kept in the browser's IndexedDB, per browser and device. In the Claude viewer that storage belongs to the viewer's browser and is not shared with other devices or people, so export project JSON regularly.
+
 ## Print / PDF
 
 - Printing renders a separate print-only table in the 7.1 or 7.2 layout (all floors, one per page, then the totals), rather than printing the editor with its inputs.

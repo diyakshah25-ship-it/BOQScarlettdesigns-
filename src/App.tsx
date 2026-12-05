@@ -5,6 +5,7 @@ import { SetupScreen } from './screens/SetupScreen';
 import { BoqScreen } from './screens/BoqScreen';
 import { LibraryScreen } from './screens/LibraryScreen';
 import { ImportScreen } from './screens/ImportScreen';
+import { DialogHost } from './components/DialogHost';
 
 const NAV: { id: Screen; label: string; needsProject: boolean }[] = [
   { id: 'projects', label: 'Projects', needsProject: false },
@@ -28,7 +29,7 @@ export default function App() {
 
   return (
     <div className="flex h-full">
-      <nav aria-label="Main" className="no-print flex w-48 shrink-0 flex-col bg-navy text-white">
+      <nav aria-label="Main" className="no-print flex w-36 shrink-0 flex-col bg-navy text-white lg:w-48">
         <div className="px-4 py-4">
           <div className="text-base font-bold tracking-wide">BOQ Builder</div>
           <div className="text-xs text-white/70">Scarlett Designs</div>
@@ -71,6 +72,7 @@ export default function App() {
         {storageError && (
           <div role="alert" className="no-print border-b border-red-200 bg-red-50 px-6 py-2 text-sm text-check">{storageError}</div>
         )}
+        <DialogHost />
         <main className="print-area min-h-0 flex-1 overflow-auto">
           {screen === 'projects' && <ProjectsScreen />}
           {screen === 'setup' && project && <SetupScreen project={project} />}
