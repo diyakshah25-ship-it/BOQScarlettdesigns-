@@ -1,0 +1,75 @@
+# Decisions
+
+Where the brief left a choice open, the simplest behaviour that keeps the designer's data safe was chosen. Each one is listed here.
+
+## Seed data
+
+- **No seed wording was changed.** No obvious typos needed fixing. "Springwel" in the FOAM default is a real mattress brand and was left as is.
+- The seed project's rooms use `items` instead of `lines` and have no ids. They are converted on load (ids generated, `null` Nos kept as `null`).
+
+## Descriptions
+
+- **Unfilled project-spec slots** (for example the `[__]` in the default `VENEER` and `COATS`) are filled only from the project's Setup values, never from a line's `slotValues`. On a line they show as a highlighted, read-only `[__]` that points to Setup. They are counted once in the project's unfilled-field total, not on every line's "fields to fill" counter.
+- **"Edit text"** starts the override from the currently generated text, so the designer edits rather than retypes. "Revert to template" deletes the override.
+- **UNMAPPED lines** have no template; in Detailed stage they get a free-text description box (stored as `descriptionOverride`).
+- In the Excel export, the bold size is the line's Size text (or `[size]`) found straight after the first "of size: ". If an edited description no longer contains it, the description is written without bold.
+
+## Quantities and lines
+
+- **A new line starts with Nos = 1.** The designer edits it. Lines from CSV import take Nos from the Count.
+- For **Count** items the Qty cell shows Nos; an empty Nos counts as 0 and is not "to measure".
+- **Lines whose product is missing** from the library (not possible through the UI, but possible after importing an older library) are treated as Count and flagged "Not in library".
+- Sr. No. runs continuously through each floor, matching the office BOQs.
+
+## Undo, autosave and storage
+
+- Undo/redo covers every project edit (not only line edits), up to 50 steps per project. Typing in one field within one second is merged into a single undo step, so 20 steps are 20 meaningful edits rather than 20 keystrokes. History is kept for the session only.
+- Ctrl+Z / Ctrl+Shift+Z run the app's undo only when focus is not in a text box, so the browser's own text undo still works while typing.
+- The last opened project is remembered (in `localStorage`) and reopened after a refresh.
+- If IndexedDB is unavailable, the app still loads the seed in memory and shows a red banner saying changes will not be kept and suggesting JSON export.
+
+## Projects
+
+- **Importing a project JSON** keeps its ids so an export/import round-trip is lossless. If a project with the same id already exists, the import gets fresh ids and is added as a copy, so nothing is overwritten.
+- **BOQ type is locked** on Setup as soon as the project has any line. To change type, start a new project.
+- Switching the unit system asks for confirmation and warns that measured quantities are not converted.
+
+## Library
+
+- **Reset to seed** and **Import library JSON** both keep any product that is still used on a line in some project but is missing from the new library, so no project loses its items.
+- A product's **code and BOQ type are locked** once it is used in a project, so existing lines never point to a code that no longer exists.
+- **Delete** is only offered for products not used in any project. "Mark obsolete" is always available; obsolete products are hidden from code search and CSV matching but still show (with an "Obsolete" tag) on existing lines. They can be restored.
+- The **next code** suggestion is one more than the highest number in the group (not the lowest gap), so a code is never reused.
+- Reference images are re-encoded as JPEG (white background) and shrunk until the data URL is at most 300 KB.
+- The template preview fills slots with the leading number of each hint (for example "18 mm" → 18, because the template already says "mm"), uses sample size "1200 mm x 600 mm", and takes the variant from the "e.g." part of the variant meaning.
+
+## Wizard
+
+- If an answer is Bought-out, the bought-out opening is used and clauses from the other answers are still added in question order.
+- Every question must be answered before moving on (an answer can be an option that adds no clause, such as "No").
+- The CAD block name of a wizard product defaults to its code.
+
+## CSV import
+
+- Imported rooms whose name matches an existing room on the target floor (ignoring case) get the new lines appended. Existing lines are never merged with or changed.
+- Room names are taken from the CSV as written (trimmed).
+- Obsolete products are not matched.
+- Files that are not `.csv` are refused with a message pointing to DATAEXTRACTION.
+
+## Excel export
+
+- The date in the file name is the **export date**; the dates inside the sheets are the project date.
+- The Tentative floor sheet ends with "GRAND TOTAL" for that floor, as in section 7.1. The Summary sheet holds the project total and the grand total × number of units.
+- Detailed reference images are scaled to fit column C (about 5.6 cm wide at width 30) and 7 cm high. That is inside the 28 × 7 cm limit in the brief; an image 28 cm wide would not fit the column.
+- The workbook is set to recalculate fully when opened, and every formula also carries its computed value, so totals show correctly even in viewers that do not recalculate.
+- Excel files were checked by re-reading them with ExcelJS and openpyxl and by opening and recalculating them in LibreOffice. Microsoft Excel itself was not available to test the "no repair prompt" item; please confirm on a Mac and a Windows machine.
+
+## Print / PDF
+
+- Printing renders a separate print-only table in the 7.1 or 7.2 layout (all floors, one per page, then the totals), rather than printing the editor with its inputs.
+
+## Stack
+
+- React 18 (pinned), with current Vite, TypeScript, Tailwind CSS 4, Zustand, Dexie, ExcelJS, Papa Parse, Vitest and React Testing Library.
+- ExcelJS is loaded only when exporting, to keep the first load small.
+- `npm audit` reports moderate advisories in the `uuid` copy bundled inside ExcelJS (the affected functions are not used by the export). The only "fix" offered is downgrading ExcelJS to 3.x, which would lose features, so it was left.

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store/store';
-import { downloadBlob } from './ui';
+import { downloadBlob } from './download';
 import type { Project } from '../types';
 
 export function ExportButton({ project }: { project: Project }) {

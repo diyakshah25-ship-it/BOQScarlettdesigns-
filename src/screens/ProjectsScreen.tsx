@@ -3,7 +3,8 @@ import { useStore } from '../store/store';
 import { useProducts } from '../store/hooks';
 import { grandTotal } from '../lib/quantities';
 import { formatInr } from '../lib/currency';
-import { downloadJson, Field, Modal, safeFileName } from '../components/ui';
+import { Field, Modal } from '../components/ui';
+import { downloadJson, safeFileName } from '../components/download';
 import type { BoqType, Stage, UnitSystem } from '../types';
 
 const TYPE_CHOICES: { code: BoqType; name: string; note: string }[] = [

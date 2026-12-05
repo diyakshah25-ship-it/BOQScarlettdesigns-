@@ -79,8 +79,9 @@ export function BoqScreen({ project }: { project: Project }) {
     withRoom(roomId, (r) => { const l = r.lines.find((x) => x.id === lineId); if (l) mutate(l); }, key);
   }
 
-  let serial = 0;
   const colCount = 10;
+  const serialStarts: number[] = [];
+  floor?.rooms.reduce((n, r) => { serialStarts.push(n); return n + r.lines.length; }, 0);
 
   return (
     <div>
@@ -163,8 +164,7 @@ export function BoqScreen({ project }: { project: Project }) {
             </thead>
             {floor.rooms.map((room, ri) => {
               const visible = room.lines.filter(matches);
-              const startSerial = serial;
-              serial += room.lines.length;
+              const startSerial = serialStarts[ri];
               if (filter !== 'all' && visible.length === 0 && !(filter === 'notes' && room.check.trim())) return null;
               const isCollapsed = collapsed.has(room.id);
               return (

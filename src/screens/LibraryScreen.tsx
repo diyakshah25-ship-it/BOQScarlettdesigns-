@@ -3,7 +3,7 @@ import { useCurrentProject, useStore } from '../store/store';
 import { GROUPS } from '../lib/wizard';
 import { ProductEditor } from '../components/ProductEditor';
 import { NewProductWizard } from '../components/NewProductWizard';
-import { downloadJson } from '../components/ui';
+import { downloadJson } from '../components/download';
 import type { BoqType, Library, Product } from '../types';
 
 const STATUS_STYLE: Record<string, string> = {

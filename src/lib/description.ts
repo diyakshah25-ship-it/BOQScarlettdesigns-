@@ -110,7 +110,7 @@ export function descriptionSegments(product: Product, project: Pick<Project, 'sp
 
   const segments: DescriptionSegment[] = [];
   let slotIndex = 0;
-  const pattern = /(\{SIZE\}|\{VAR\}|\[__\]|\u0000SPEC_SLOT\u0000)/;
+  const pattern = new RegExp(`(\\{SIZE\\}|\\{VAR\\}|\\[__\\]|${SENTINEL})`);
   for (const part of text.split(pattern)) {
     if (part === '{SIZE}') {
       segments.push({ type: 'size', value: line.size });
