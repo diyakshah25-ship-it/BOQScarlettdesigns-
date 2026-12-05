@@ -3,6 +3,7 @@ import { useStore } from '../store/store';
 import { useProducts } from '../store/hooks';
 import { grandTotal } from '../lib/quantities';
 import { formatInr } from '../lib/currency';
+import { stageLabel } from '../lib/format';
 import { Field, Modal } from '../components/ui';
 import { downloadJson, safeFileName } from '../components/download';
 import { confirmDialog } from '../components/dialogStore';
@@ -69,7 +70,7 @@ export function ProjectsScreen() {
               </td>
               <td className="px-3 py-2">{p.client}</td>
               <td className="px-3 py-2">{p.boqType}</td>
-              <td className="px-3 py-2">{p.stage}</td>
+              <td className="px-3 py-2">{stageLabel(p.stage)}</td>
               <td className="px-3 py-2">{new Date(p.updatedAt).toLocaleString('en-IN')}</td>
               <td className="px-3 py-2 text-right tabular-nums">{formatInr(grandTotal(p.floors, products, p.numberOfUnits))}</td>
               <td className="px-3 py-2">
@@ -128,7 +129,7 @@ function NewProjectDialog({ onClose }: { onClose: () => void }) {
           <div className="col-span-2"><Field label="Client">{(id) => <input id={id} className="input" value={client} onChange={(e) => setClient(e.target.value)} />}</Field></div>
           <Field label="Stage">{(id) => (
             <select id={id} className="input" value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
-              <option>Tentative</option><option>Detailed</option>
+              <option value="Tentative">Cost Estimate</option><option value="Detailed">BOQ</option>
             </select>)}</Field>
           <Field label="Unit system">{(id) => (
             <select id={id} className="input" value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as UnitSystem)}>

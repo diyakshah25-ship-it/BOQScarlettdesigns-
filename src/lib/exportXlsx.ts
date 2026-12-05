@@ -3,7 +3,7 @@ import type { Floor, Library, Line, Product, Project, SpecKey } from '../types';
 import { MEASURE, floorTotal, lineAmount, lineQty, roomTotal } from './quantities';
 import { unitLabel } from './units';
 import { renderDescription, resolvedSpecText } from './description';
-import { boqTypeTitle, formatDateDash, formatDateDots } from './format';
+import { boqTypeTitle, documentTitle, formatDateDash, formatDateDots, stageLabel } from './format';
 import { productMap } from './projectIO';
 import { projectStats } from './stats';
 import { parseDataUrlImage } from './imageSize';
@@ -63,7 +63,7 @@ function qtyCell(line: Line, product: Product | undefined): number | string | nu
 
 export function exportFileName(project: Project, today = new Date()): string {
   const d = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const raw = `${project.name} - ${TYPE_NAMES[project.boqType]} BOQ - ${project.stage} - ${d}`;
+  const raw = `${project.name} - ${TYPE_NAMES[project.boqType]} ${stageLabel(project.stage)} - ${d}`;
   return `${raw.replace(/[^A-Za-z0-9 ._-]/g, '').replace(/ {2,}/g, ' ').trim()}.xlsx`;
 }
 
@@ -80,7 +80,7 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
   [7, 12, 30, 7, 8, 11, 12, 14, 48].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
 
   ws.mergeCells('A1:I1');
-  put(ws, 'A1', `${project.name.toUpperCase()} | ${boqTypeTitle(project.boqType)} BOQ: ${floor.name.toUpperCase()} (TENTATIVE)`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
+  put(ws, 'A1', `${project.name.toUpperCase()} | ${documentTitle(project.boqType, project.stage)}: ${floor.name.toUpperCase()}`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
   ws.mergeCells('A2:I2');
   put(ws, 'A2', `Units: ${project.unitSystem === 'imperial' ? 'Imperial' : 'Metric'} | Date: ${formatDateDash(project.date)} | Prepared by: ${project.preparedBy}`,
     { font: { ...FONT, italic: true, color: { argb: 'FF7F7F7F' } } });
@@ -228,7 +228,7 @@ function summarySheet(wb: ExcelJS.Workbook, project: Project, floors: FloorResul
   const section = { font: { ...FONT, bold: true, color: { argb: NAVY } }, fill: fill(BAND) };
 
   ws.mergeCells('A1:B1');
-  put(ws, 'A1', `${project.name.toUpperCase()} | ${boqTypeTitle(project.boqType)} BOQ — SUMMARY`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
+  put(ws, 'A1', `${project.name.toUpperCase()} | ${documentTitle(project.boqType, project.stage)} — SUMMARY`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
   let r = 3;
   const row = (label: string, value: ExcelJS.CellValue, style: Partial<ExcelJS.Style> = {}, labelStyle: Partial<ExcelJS.Style> = {}) => {
     put(ws, `A${r}`, label, { border: BORDER, ...labelStyle });
@@ -247,7 +247,7 @@ function summarySheet(wb: ExcelJS.Workbook, project: Project, floors: FloorResul
   row('Prepared by', project.preparedBy);
   row('Date', formatDateDash(project.date));
   row('BOQ type', TYPE_NAMES[project.boqType]);
-  row('Stage', project.stage);
+  row('Stage', stageLabel(project.stage));
   row('Unit system', project.unitSystem === 'imperial' ? 'Imperial' : 'Metric');
   r++;
   heading('Spec settings');

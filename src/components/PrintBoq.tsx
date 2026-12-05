@@ -5,7 +5,7 @@ import { formatAmountCell, formatInr } from '../lib/currency';
 import { MEASURE, floorTotal, lineAmount, lineQty, projectTotal, roomTotal } from '../lib/quantities';
 import { unitLabel } from '../lib/units';
 import { renderDescription } from '../lib/description';
-import { boqTypeTitle, formatDateDots, formatDateDash } from '../lib/format';
+import { boqTypeTitle, documentTitle, formatDateDots, formatDateDash } from '../lib/format';
 import type { Project } from '../types';
 
 const cell = 'border border-[#BFBFBF] px-1.5 py-0.5 align-top break-words';
@@ -14,7 +14,7 @@ const DETAILED_WIDTHS = [7, 80, 30, 10, 8, 12, 14];
 const TENTATIVE_SUM = TENTATIVE_WIDTHS.reduce((a, b) => a + b, 0);
 const DETAILED_SUM = DETAILED_WIDTHS.reduce((a, b) => a + b, 0);
 
-/** Print-only rendering of the BOQ in the office layouts (7.1 Tentative, 7.2 Detailed). */
+/** Print-only rendering of the BOQ in the office layouts (7.1 Cost Estimate, 7.2 BOQ). */
 export function PrintBoq({ project }: { project: Project }) {
   const products = useProducts();
   const units = useStore((s) => s.library.units);
@@ -34,7 +34,7 @@ export function PrintBoq({ project }: { project: Project }) {
               </div>
             ) : (
               <div className="mb-2">
-                <div className="text-[13pt] font-bold text-navy">{project.name.toUpperCase()} | {boqTypeTitle(project.boqType)} BOQ: {floor.name.toUpperCase()} (TENTATIVE)</div>
+                <div className="text-[13pt] font-bold text-navy">{project.name.toUpperCase()} | {documentTitle(project.boqType, project.stage)}: {floor.name.toUpperCase()}</div>
                 <div className="italic text-slate-500">Units: {project.unitSystem === 'imperial' ? 'Imperial' : 'Metric'} | Date: {formatDateDash(project.date)} | Prepared by: {project.preparedBy}</div>
               </div>
             )}

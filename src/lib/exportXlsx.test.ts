@@ -22,13 +22,13 @@ function formulaOf(cell: ExcelJS.Cell): string | undefined {
   return v && typeof v === 'object' ? v.formula : undefined;
 }
 
-describe('Excel export — Tentative', () => {
+describe('Excel export — Cost Estimate (Tentative)', () => {
   it('has the right sheets, header row, GF grand total formula and FF item rows', async () => {
     const wb = await roundTrip(seedProject());
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Ground Floor', 'First Floor', 'Summary']);
 
     const gf = wb.getWorksheet('Ground Floor')!;
-    expect(gf.getCell('A1').value).toBe('MAMTA VERMA RESIDENCE | FURNITURE BOQ: GROUND FLOOR (TENTATIVE)');
+    expect(gf.getCell('A1').value).toBe('MAMTA VERMA RESIDENCE | FURNITURE COST ESTIMATE: GROUND FLOOR');
     expect((gf.getRow(4).values as unknown[]).slice(1)).toEqual(['SR. NO.', 'CODE', 'ITEM', 'NOS', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK']);
 
     const last = gf.rowCount;
@@ -64,7 +64,7 @@ describe('Excel export — Tentative', () => {
   });
 });
 
-describe('Excel export — Detailed', () => {
+describe('Excel export — BOQ (Detailed)', () => {
   it('has the office header, item rows and a bold size in the description', async () => {
     const p = seedProject();
     p.stage = 'Detailed';
@@ -91,7 +91,7 @@ describe('Excel export — Detailed', () => {
 describe('export file name', () => {
   it('follows the office pattern and strips other characters', () => {
     const p = seedProject();
-    expect(exportFileName(p, new Date(2026, 11, 5))).toBe('Mamta Verma Residence - Furniture BOQ - Tentative - 2026-12-05.xlsx');
-    expect(exportFileName({ ...p, name: 'A/B: "C"', boqType: 'STR' }, new Date(2026, 0, 2))).toBe('AB C - Structure Civil BOQ - Tentative - 2026-01-02.xlsx');
+    expect(exportFileName(p, new Date(2026, 11, 5))).toBe('Mamta Verma Residence - Furniture Cost Estimate - 2026-12-05.xlsx');
+    expect(exportFileName({ ...p, name: 'A/B: "C"', boqType: 'STR' }, new Date(2026, 0, 2))).toBe('AB C - Structure Civil Cost Estimate - 2026-01-02.xlsx');
   });
 });

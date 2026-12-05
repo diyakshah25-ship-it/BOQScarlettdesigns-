@@ -35,9 +35,9 @@ export function SetupScreen({ project }: { project: Project }) {
               <select id={id} className="input" disabled={hasLines} value={project.boqType} onChange={(e) => set((p) => { p.boqType = e.target.value as BoqType; })}>
                 {library.boqTypes.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}
               </select>)}</Field>
-            <Field label="Stage" hint="Switching stage keeps every line.">{(id) => (
+            <Field label="Stage" hint="Cost Estimate or BOQ. Switching keeps every line.">{(id) => (
               <select id={id} className="input" value={project.stage} onChange={(e) => set((p) => { p.stage = e.target.value as Stage; })}>
-                <option>Tentative</option><option>Detailed</option>
+                <option value="Tentative">Cost Estimate</option><option value="Detailed">BOQ</option>
               </select>)}</Field>
             <Field label="Unit system">{(id) => (
               <select id={id} className="input" value={project.unitSystem} onChange={async (e) => {

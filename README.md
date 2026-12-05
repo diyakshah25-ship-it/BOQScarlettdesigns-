@@ -47,8 +47,8 @@ Unit tests cover unit labels, quantity and amount rules, Indian number formattin
 The sidebar has five screens:
 
 - **Projects**: list, create (the dialog asks the BOQ type first), duplicate, delete, and import/export a project as JSON.
-- **Setup**: project details, stage, unit system, number of units, and the spec settings (`PLY`, `FOAM`, `VENEER`, `POLISH`, `COATS`, `TOP`) that fill every description in the project. The summary shows floor totals, project total, grand total (× number of units), lines to measure, unfilled description fields and open check notes.
-- **BOQ**: floors as tabs, rooms as collapsible sections, and lines. Add a line by typing in a room's search box (code, item, group or room; ↑ ↓ Enter). Switch **Tentative / Detailed** at the top; Detailed shows size, variant, the generated description with inline fields, and the reference image. Undo/redo (Ctrl+Z / Ctrl+Shift+Z, or the buttons), filters, **Print / Save as PDF** and **Export Excel** are in the toolbar. Every change is saved automatically ("Saved" in the header).
+- **Setup**: project details, stage (Cost Estimate or BOQ), unit system, number of units, and the spec settings (`PLY`, `FOAM`, `VENEER`, `POLISH`, `COATS`, `TOP`) that fill every description in the project. The summary shows floor totals, project total, grand total (× number of units), lines to measure, unfilled description fields and open check notes.
+- **BOQ**: floors as tabs, rooms as collapsible sections, and lines. Add a line by typing in a room's search box (code, item, group or room; ↑ ↓ Enter). Switch **Cost Estimate / BOQ** at the top (Cost Estimate is the short priced list; BOQ is the full document); BOQ shows size, variant, the generated description with inline fields, and the reference image. Undo/redo (Ctrl+Z / Ctrl+Shift+Z, or the buttons), filters, **Print / Save as PDF** and **Export Excel** are in the toolbar. Every change is saved automatically ("Saved" in the header).
 - **Library**: browse and edit products, approve draft wording, upload reference images, mark products obsolete, add products with the new-product wizard, import/export the library as JSON, and reset it to the seed.
 - **Import**: turn an AutoCAD block-count CSV into BOQ lines (see below).
 
@@ -85,7 +85,7 @@ src/lib/              Business rules as pure functions
   description.ts      Template resolution and inline-field segments
   importCsv.ts        CSV parsing, block matching, room grouping and merging
   wizard.ts           Groups, code validation, next code, wizard template builder
-  exportXlsx.ts       ExcelJS export (Tentative, Detailed, Summary)
+  exportXlsx.ts       ExcelJS export (Cost Estimate, BOQ, Summary)
 src/store/            Zustand store and Dexie (IndexedDB) storage
 src/screens/          The five screens
 src/components/       Shared UI (description editor, product search, print layout, wizard, …)

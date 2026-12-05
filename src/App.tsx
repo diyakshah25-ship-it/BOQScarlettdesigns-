@@ -6,6 +6,7 @@ import { BoqScreen } from './screens/BoqScreen';
 import { LibraryScreen } from './screens/LibraryScreen';
 import { ImportScreen } from './screens/ImportScreen';
 import { DialogHost } from './components/DialogHost';
+import { stageLabel } from './lib/format';
 
 const NAV: { id: Screen; label: string; needsProject: boolean }[] = [
   { id: 'projects', label: 'Projects', needsProject: false },
@@ -57,7 +58,7 @@ export default function App() {
           <div className="mt-auto border-t border-white/20 px-4 py-3 text-xs">
             <div className="text-white/60">Open project</div>
             <div className="font-semibold">{project.name}</div>
-            <div className="text-white/70">{project.boqType} · {project.stage}</div>
+            <div className="text-white/70">{project.boqType} · {stageLabel(project.stage)}</div>
           </div>
         )}
       </nav>

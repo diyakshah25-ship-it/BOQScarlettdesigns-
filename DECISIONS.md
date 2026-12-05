@@ -2,6 +2,12 @@
 
 Where the brief left a choice open, the simplest behaviour that keeps the designer's data safe was chosen. Each one is listed here.
 
+## Stage names
+
+- The two stages are shown as **Cost Estimate** (the brief's "Tentative", layout 7.1) and **BOQ** (the brief's "Detailed", layout 7.2), as the office asked. The stored value in project data and project JSON is still `Tentative` / `Detailed`, so the seed project and earlier exports load unchanged.
+- The Cost Estimate sheet title reads `NAME | FURNITURE COST ESTIMATE: FLOOR` (the "(TENTATIVE)" suffix is dropped). The Summary title and its Stage row use the new name.
+- Export file names are `<Project> - <Type> Cost Estimate - <date>.xlsx` or `<Project> - <Type> BOQ - <date>.xlsx`.
+
 ## Seed data
 
 - **No seed wording was changed.** No obvious typos needed fixing. "Springwel" in the FOAM default is a real mattress brand and was left as is.
@@ -11,7 +17,7 @@ Where the brief left a choice open, the simplest behaviour that keeps the design
 
 - **Unfilled project-spec slots** (for example the `[__]` in the default `VENEER` and `COATS`) are filled only from the project's Setup values, never from a line's `slotValues`. On a line they show as a highlighted, read-only `[__]` that points to Setup. They are counted once in the project's unfilled-field total, not on every line's "fields to fill" counter.
 - **"Edit text"** starts the override from the currently generated text, so the designer edits rather than retypes. "Revert to template" deletes the override.
-- **UNMAPPED lines** have no template; in Detailed stage they get a free-text description box (stored as `descriptionOverride`).
+- **UNMAPPED lines** have no template; in the BOQ stage they get a free-text description box (stored as `descriptionOverride`).
 - In the Excel export, the bold size is the line's Size text (or `[size]`) found straight after the first "of size: ". If an edited description no longer contains it, the description is written without bold.
 
 ## Quantities and lines
@@ -59,8 +65,8 @@ Where the brief left a choice open, the simplest behaviour that keeps the design
 ## Excel export
 
 - The date in the file name is the **export date**; the dates inside the sheets are the project date.
-- The Tentative floor sheet ends with "GRAND TOTAL" for that floor, as in section 7.1. The Summary sheet holds the project total and the grand total × number of units.
-- Detailed reference images are scaled to fit column C (about 5.6 cm wide at width 30) and 7 cm high. That is inside the 28 × 7 cm limit in the brief; an image 28 cm wide would not fit the column.
+- The Cost Estimate floor sheet ends with "GRAND TOTAL" for that floor, as in section 7.1. The Summary sheet holds the project total and the grand total × number of units.
+- BOQ-stage reference images are scaled to fit column C (about 5.6 cm wide at width 30) and 7 cm high. That is inside the 28 × 7 cm limit in the brief; an image 28 cm wide would not fit the column.
 - The workbook is set to recalculate fully when opened, and every formula also carries its computed value, so totals show correctly even in viewers that do not recalculate.
 - Excel files were checked by re-reading them with ExcelJS and openpyxl and by opening and recalculating them in LibreOffice. Microsoft Excel itself was not available to test the "no repair prompt" item; please confirm on a Mac and a Windows machine.
 

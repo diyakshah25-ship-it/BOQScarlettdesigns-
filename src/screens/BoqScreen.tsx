@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useState } from 'react';
 import { canRedo, canUndo, useStore } from '../store/store';
 import { useProducts } from '../store/hooks';
 import { formatAmountCell, formatInr } from '../lib/currency';
+import { stageLabel } from '../lib/format';
 import { MEASURE, floorTotal, isToMeasure, lineAmount, lineQty, roomTotal } from '../lib/quantities';
 import { unitLabel } from '../lib/units';
 import { lineUnfilled } from '../lib/stats';
@@ -92,7 +93,7 @@ export function BoqScreen({ project }: { project: Project }) {
             {(['Tentative', 'Detailed'] as Stage[]).map((s) => (
               <button key={s} type="button" aria-pressed={project.stage === s}
                 className={`px-3 py-1 text-sm ${project.stage === s ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-band/50'}`}
-                onClick={() => set((p) => { p.stage = s; })}>{s}</button>
+                onClick={() => set((p) => { p.stage = s; })}>{stageLabel(s)}</button>
             ))}
           </div>
           <label className="flex items-center gap-1 text-xs text-slate-600">
