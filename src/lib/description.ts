@@ -19,6 +19,11 @@ function collapseSpaces(text: string): string {
   return text.replace(/ {2,}/g, ' ');
 }
 
+/** A spec value with its own [__] filled where the project has values; unfilled ones stay as [__]. */
+export function resolvedSpecText(value: string, slotValues: string[] | undefined): string {
+  return resolveSpecValue(value, slotValues).split(SENTINEL).join(SLOT_TOKEN);
+}
+
 export interface DescriptionResult {
   text: string;
   unfilledCount: number;
