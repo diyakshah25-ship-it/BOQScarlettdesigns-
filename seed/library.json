@@ -1,0 +1,2063 @@
+{
+  "version": 1,
+  "boqTypes": [
+    {
+      "code": "FUR",
+      "name": "Furniture"
+    },
+    {
+      "code": "STR",
+      "name": "Structure & Civil"
+    },
+    {
+      "code": "FIN",
+      "name": "Civil Finishes"
+    },
+    {
+      "code": "MEP",
+      "name": "MEPF (to be added)"
+    }
+  ],
+  "units": {
+    "Count": {
+      "metric": "nos",
+      "imperial": "Nos"
+    },
+    "Area": {
+      "metric": "Sqm",
+      "imperial": "Sq ft"
+    },
+    "Length": {
+      "metric": "Rm",
+      "imperial": "Rft"
+    },
+    "Volume": {
+      "metric": "Cum",
+      "imperial": "Cft"
+    },
+    "Weight": {
+      "metric": "Kg",
+      "imperial": "Kg"
+    }
+  },
+  "projectSpecDefaults": {
+    "PLY": "Green/ Century/ equivalent make",
+    "FOAM": "Sleepwell/ Springwel/ Kurl-on/ equivalent make",
+    "VENEER": "[__] mm thk veneer of approved shade",
+    "POLISH": "melamine polish",
+    "COATS": "[__]",
+    "TOP": "[__] mm thk Kalinga marble"
+  },
+  "projectSpecHints": {
+    "VENEER": [
+      "4 mm"
+    ],
+    "COATS": [
+      "3"
+    ],
+    "TOP": [
+      "15 mm"
+    ]
+  },
+  "brands": [
+    {
+      "material": "Plywood",
+      "makes": "Green/ Century/ equivalent"
+    },
+    {
+      "material": "Foam / mattress",
+      "makes": "Sleepwell/ Springwel/ Kurl-on/ equivalent"
+    },
+    {
+      "material": "Artificial wood",
+      "makes": "RelWOOD/ Vegan Wood/ Indowud or equivalent"
+    },
+    {
+      "material": "Interior paint",
+      "makes": "Asian Paints Royale Touche or equivalent"
+    },
+    {
+      "material": "Roof shingles",
+      "makes": "Saint Gobain"
+    },
+    {
+      "material": "Stone cladding",
+      "makes": "Flexstone or equivalent"
+    }
+  ],
+  "products": [
+    {
+      "code": "FUR-SE-01",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Sofa cum bed",
+      "drawingSymbol": "Long rectangle with cushion squares; open position dashed",
+      "typicalRooms": [
+        "Living",
+        "Loft"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-01",
+      "varMeaning": "Number of seats, e.g. 3 Seater",
+      "template": "Providing and fixing {VAR} Sofa cum Bed of size: {SIZE}. The frame shall be made of teakwood sections as per design. The under structure of the lower back shall be supported with wooden members at equal intervals. The lower back shall be provided with [__] mm thk plywood of {PLY}. The back and hand rest shall have synthetic woven pattern rattan panel with teakwood frame as per design. The Sofa Bed shall be provided with first quality convertible sofa bed mechanism, so as to switch seamlessly between sofa and bed mode, and other hardware of approved make, complete as per instructions given by the Architect. The filling foam shall be of {FOAM} of density [__] kg/m³. Fabric shall be of approved shade as per the Architect's selection. Exposed wooden members shall be finished in {COATS} coats of {POLISH} after staining of approved shade, as per detail drawings and/or instructions given by the Architect. (The rate shall include foam filling and fabric.)",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-02",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Single sofa chair",
+      "drawingSymbol": "Square with a backrest",
+      "typicalRooms": [
+        "Central Hall",
+        "Drawing",
+        "Living"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-02",
+      "varMeaning": "",
+      "template": "Providing and fixing Sofa Chair of size: {SIZE} as per design. The seat shall be made of [__] mm thk plywood of {PLY} padded with high resilience polyurethane foam having density [__] kg/m³ and the back shall be made of plywood padded with high resilience polyurethane foam having density [__] kg/m³. The seat and back shall be upholstered with fabric as per the shade and sample approved by the Architect. The backrest shall be at an adequate angle to the seat in order to provide proper lumbar support. The Sofa Chair shall have wooden fixed armrests completely jointed with seat and back as shown in the design. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "48 kg/m³",
+        "32 kg/m³"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-03",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Study / desk chair",
+      "drawingSymbol": "Small chair shape at a study or dressing table",
+      "typicalRooms": [
+        "Bedrooms",
+        "Walk-in closets"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Study Chair as per design made out of teakwood sections and seat base of [__] mm thk plywood of {PLY}. The seat shall be cladded with [__] mm thk high density PU foam with additional [__] mm thk polyester quilt batting/ wadding and fabric covering as per shade and sample selected, complete as directed by the Architect. The backrest shall be made in woven jute pattern as shown in the design, keeping in mind the natural curvature of the spine for proper back support. All exposed wooden surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "50 mm",
+        "12 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-04",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Sofa (2 / 3 / 4 seater)",
+      "drawingSymbol": "Long rectangle split into 2, 3 or 4 cushion squares, narrow backrest strip",
+      "typicalRooms": [
+        "Living",
+        "Drawing",
+        "Central Hall",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-04",
+      "varMeaning": "Number of seats, e.g. 3 Seater",
+      "template": "Providing and fixing {VAR} Sofa of size: {SIZE} as per design. The frame shall be made of teakwood sections with seat base of [__] mm thk plywood of {PLY}. The seat shall be padded with high resilience polyurethane foam of {FOAM} having density [__] kg/m³ and the back cushions with high resilience polyurethane foam having density [__] kg/m³. Seat and back cushions shall be upholstered with fabric as per the shade and sample approved by the Architect. The backrest shall be at an adequate angle to the seat to provide proper lumbar support. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect. (The rate shall include foam and fabric.)",
+      "slotHints": [
+        "18 mm",
+        "40 kg/m³",
+        "32 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-05",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Rounded armchair / tub chair",
+      "drawingSymbol": "U or horseshoe shape",
+      "typicalRooms": [
+        "Living",
+        "Office",
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-05",
+      "varMeaning": "",
+      "template": "Providing and fixing Rounded Armchair of size: {SIZE} as per design. The curved shell shall be made of [__] mm thk flexible plywood of {PLY} on a teakwood frame and base. The seat shall be padded with high resilience polyurethane foam of {FOAM} having density [__] kg/m³ and the back and arms with foam of density [__] kg/m³. The chair shall be upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "48 kg/m³",
+        "32 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-06",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Lounge chair",
+      "drawingSymbol": "Tilted chair shape",
+      "typicalRooms": [
+        "Living",
+        "Bedrooms",
+        "Lounges",
+        "Balconies"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-06",
+      "varMeaning": "",
+      "template": "Providing and fixing Lounge Chair of size: {SIZE} as per design. The frame shall be made of teakwood sections with a reclined seat and back as per the drawing. The seat and back cushions shall be of high resilience polyurethane foam of {FOAM} having density [__] kg/m³, upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-07",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Office head chair",
+      "drawingSymbol": "Tilted chair shape behind office table",
+      "typicalRooms": [
+        "Office"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-07",
+      "varMeaning": "",
+      "template": "Supplying and placing ergonomic Office Chair of approved make with height adjustment, synchro-tilt mechanism, lumbar support, armrests and castor base, upholstered in fabric/ leatherette as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-08",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Office visitor chair",
+      "drawingSymbol": "Chair shapes facing the office table",
+      "typicalRooms": [
+        "Office"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-08",
+      "varMeaning": "",
+      "template": "Providing and fixing Visitor Chair of size: {SIZE} as per design. The frame shall be made of teakwood sections with seat and back of [__] mm thk plywood of {PLY} padded with high resilience polyurethane foam having density [__] kg/m³, upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-09",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Dining chair",
+      "drawingSymbol": "Small rounded square with a curved back",
+      "typicalRooms": [
+        "Dining",
+        "Games table"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-09",
+      "varMeaning": "",
+      "template": "Providing and fixing Dining Chair of size: {SIZE} as per design. The frame shall be made of teakwood sections with curved back as per the drawing. The seat shall be of [__] mm thk plywood of {PLY} padded with high resilience polyurethane foam having density [__] kg/m³, upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-10",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Bar / island stool",
+      "drawingSymbol": "Small circle or rounded square at kitchen island",
+      "typicalRooms": [
+        "Kitchen"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-10",
+      "varMeaning": "Seat height, e.g. 650 mm seat ht",
+      "template": "Providing and fixing Bar Stool of {VAR} and size: {SIZE} as per design. The frame shall be made of teakwood sections with footrest. The seat shall be of [__] mm thk plywood of {PLY} padded with high resilience polyurethane foam having density [__] kg/m³ and upholstered with fabric/ leatherette as per the sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-11",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Ottoman / pouf",
+      "drawingSymbol": "Small plain circle",
+      "typicalRooms": [
+        "Living",
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-11",
+      "varMeaning": "",
+      "template": "Providing and fixing Ottoman of size: {SIZE} as per design. The base shall be made of [__] mm thk plywood of {PLY} with wooden legs as per the drawing. The top and sides shall be padded with high resilience polyurethane foam of {FOAM} having density [__] kg/m³ and upholstered with fabric as per the shade and sample approved by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-12",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Chaise / daybed",
+      "drawingSymbol": "Long angled rectangle",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-12",
+      "varMeaning": "",
+      "template": "Providing and fixing Chaise Lounge of size: {SIZE} as per design. The frame shall be made of teakwood sections with base of [__] mm thk plywood of {PLY}. The seat and back shall be padded with high resilience polyurethane foam of {FOAM} having density [__] kg/m³ and upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-13",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Toilet bench",
+      "drawingSymbol": "Slatted rectangle",
+      "typicalRooms": [
+        "Toilets"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-13",
+      "varMeaning": "",
+      "template": "Providing and fixing Bench of size: {SIZE} in toilet as per design, made of teakwood slats on teakwood frame with stainless steel fasteners. All wooden surfaces shall be finished with water-resistant PU polish of approved shade suitable for wet areas, complete as per the instructions given by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-14",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Bed bench",
+      "drawingSymbol": "Upholstered rectangle at the foot of the bed",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-14",
+      "varMeaning": "",
+      "template": "Providing and fixing Bed Bench of size: {SIZE} as per design. The frame shall be made of teakwood sections with top of [__] mm thk plywood of {PLY} padded with [__] mm thk high density PU foam and upholstered with fabric as per the shade and sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "50 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-15",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Pooja seating",
+      "drawingSymbol": "Two small squares in the Pooja Room",
+      "typicalRooms": [
+        "Pooja Room"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-15",
+      "varMeaning": "",
+      "template": "Providing and fixing low Pooja Seat (Bajot) of size: {SIZE} as per design, made of teakwood with top cushion of [__] mm thk high density PU foam upholstered with fabric as per the sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "25 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-16",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Recliner chair",
+      "drawingSymbol": "Large chair shape with footrest extension",
+      "typicalRooms": [
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-16",
+      "varMeaning": "Manual / motorised",
+      "template": "Supplying and placing {VAR} Recliner Chair of approved make and model, upholstered in fabric/ leatherette as per the sample approved by the Architect, complete with reclining mechanism as per manufacturer's specifications.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-17",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Floor cushion",
+      "drawingSymbol": "Small square or circle on floor",
+      "typicalRooms": [
+        "Halls",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-17",
+      "varMeaning": "",
+      "template": "Supplying and placing Floor Cushion of size: {SIZE} filled with high resilience polyurethane foam having density [__] kg/m³ with removable fabric cover as per the shade and sample approved by the Architect.",
+      "slotHints": [
+        "32 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-18",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Dressing stool",
+      "drawingSymbol": "Small round stool at a dressing table",
+      "typicalRooms": [
+        "Walk-in wardrobes"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-18",
+      "varMeaning": "",
+      "template": "Providing and fixing Dressing Stool of size: {SIZE} as per design, made of teakwood frame with seat of [__] mm thk plywood of {PLY} padded with high resilience polyurethane foam having density [__] kg/m³ and upholstered with fabric as per the sample approved by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "40 kg/m³"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-01",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Centre table (rectangular)",
+      "drawingSymbol": "Plain rectangle or square in the middle of a seating group",
+      "typicalRooms": [
+        "Living",
+        "Drawing",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-01",
+      "varMeaning": "",
+      "template": "Providing and fixing Centre Table of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY}. The base shall be made of teakwood sections as per the design. The top shall be cladded with {VENEER}. All edges shall have 1st quality BTC teakwood edge beading of thickness of the edges as per design. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-02",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Bedside table (with drawer)",
+      "drawingSymbol": "Small square on each side of the bed",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-02",
+      "varMeaning": "",
+      "template": "Providing and fixing Bedside Table of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY}, cladded with {VENEER}. All edges shall have 1st quality BTC teakwood edge beading of thickness of the edges as per design. Drawers shall be made from [__] mm thk plywood with synthetic woven pattern rattan panel in front as per design. Internal surfaces shall have [__] mm thk liner laminate matching the shade of the outer veneer. The drawers shall be provided with first quality drawer channel system of approved make. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "12 mm",
+        "0.8 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-03",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Bedside table (round, on base)",
+      "drawingSymbol": "Small circle on each side of the bed",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Bedside Table of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY}. The base of the table shall be made of teakwood sections as per the design. The top shall be cladded with {VENEER}. All edges shall have 1st quality BTC teakwood edge beading of thickness of the edges as per design. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-04",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Study table",
+      "drawingSymbol": "Narrow wall-side rectangle with a chair",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-04",
+      "varMeaning": "",
+      "template": "Providing and fixing Study Table with Drawer of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER}. Drawers shall be made from [__] mm thk plywood with {VENEER} on the outer surface and [__] mm thk liner laminate on the internal surface, matching the shade of the outer veneer. The drawers shall be provided with first quality drawer channel system of approved make. The top shall have {TOP} as per selection, duly polished with edges rounded. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "12 mm",
+        "0.8 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-05",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Console",
+      "drawingSymbol": "Narrow rectangle against a wall",
+      "typicalRooms": [
+        "Vestibule",
+        "Drawing",
+        "Central Hall",
+        "Lounges"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-TB-05",
+      "varMeaning": "",
+      "template": "Providing and fixing Console of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER} on all exposed surfaces and [__] mm thk liner laminate on internal surfaces, matching the shade of the outer veneer. All edges shall have 1st quality BTC teakwood edge beading. The unit shall be provided with first quality hardware of approved make. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-06",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Centre table (round / nested set)",
+      "drawingSymbol": "Large circle or overlapping circles",
+      "typicalRooms": [
+        "Living",
+        "Drawing"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-06",
+      "varMeaning": "Single / nested set of 2 or 3",
+      "template": "Providing and fixing Round Centre Table ({VAR}) of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY}. The base shall be made of teakwood sections as per the design. The top shall be cladded with {VENEER} with 1st quality BTC teakwood edge beading on the curved edges. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-07",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Oval centre table",
+      "drawingSymbol": "Oval",
+      "typicalRooms": [
+        "Central Hall"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-07",
+      "varMeaning": "",
+      "template": "Providing and fixing Oval Centre Table of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY}. The base shall be made of teakwood sections as per the design. The top shall be cladded with {VENEER} with 1st quality BTC teakwood edge beading on the curved edges. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-08",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Side / corner table / teapoy",
+      "drawingSymbol": "Small circle or square beside seating",
+      "typicalRooms": [
+        "Living",
+        "Drawing",
+        "Office",
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-08",
+      "varMeaning": "Round / square",
+      "template": "Providing and fixing {VAR} Side Table of size: {SIZE} as per drawing using [__] mm thk plywood of {PLY} on teakwood base. The top shall be cladded with {VENEER} with 1st quality BTC teakwood edge beading. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-09",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Dining table",
+      "drawingSymbol": "Long rectangle with chairs around it",
+      "typicalRooms": [
+        "Dining"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-09",
+      "varMeaning": "Seating, e.g. 10 Seater",
+      "template": "Providing and fixing {VAR} Dining Table of size: {SIZE} as per drawing. The base shall be made of teakwood sections as per the design. The top shall be made of [__] mm thk plywood of {PLY} cladded with {VENEER} with solid teakwood edge lipping as per design. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} of approved make, colour and tint as per details given and samples approved by the Architect.",
+      "slotHints": [
+        "25 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-10",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Office table",
+      "drawingSymbol": "Rectangle with head chair on one side and visitor chairs on the other",
+      "typicalRooms": [
+        "Office"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-10",
+      "varMeaning": "",
+      "template": "Providing and fixing Office Table of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood top and [__] mm thk plywood carcass of {PLY}, cladded with {VENEER} on exposed surfaces and [__] mm thk liner laminate on internal surfaces. The table shall have drawers with first quality drawer channel system, wire management grommets and provision for electrical and data points as per the drawing. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "25 mm",
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-11",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Office side / return table",
+      "drawingSymbol": "Small rectangle beside the office table",
+      "typicalRooms": [
+        "Office"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-TB-11",
+      "varMeaning": "",
+      "template": "Providing and fixing Office Side Table (return unit) of size: {SIZE} as per the design drawing, made from [__] mm thk plywood of {PLY} cladded with {VENEER} on exposed surfaces and [__] mm thk liner laminate on internal surfaces, with shutters and/ or drawers and first quality hardware of approved make. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-12",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Dressing table",
+      "drawingSymbol": "Narrow wall-side rectangle with a round stool",
+      "typicalRooms": [
+        "Bedrooms",
+        "Walk-in wardrobes"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-TB-12",
+      "varMeaning": "",
+      "template": "Providing and fixing Dressing Table of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER} on exposed surfaces and [__] mm thk liner laminate on internal surfaces, with drawers on first quality drawer channel system of approved make. The top shall have {TOP} as per selection, duly polished with edges rounded. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-13",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Games table",
+      "drawingSymbol": "Round or square table with 4 chairs",
+      "typicalRooms": [
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-13",
+      "varMeaning": "Round / square",
+      "template": "Providing and fixing {VAR} Games Table of size: {SIZE} as per drawing, with base of teakwood sections and top of [__] mm thk plywood of {PLY} cladded with {VENEER} and inset felt/ leather panel as per design. All wooden members and veneer shall be polished with {COATS} spray coats of {POLISH} as approved by the Architect.",
+      "slotHints": [
+        "25 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BD-01",
+      "boqType": "FUR",
+      "group": "Beds",
+      "item": "Double bed",
+      "drawingSymbol": "Large rectangle with two small pillow rectangles at the head",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BD-01",
+      "varMeaning": "Mattress size, e.g. 1930 mm x 2030 mm x 200 mm thk",
+      "template": "Providing and fixing Double Bed of size: {SIZE} with teakwood sections as per design. The under structure of the lower back of the bed shall be supported with wooden members at equal intervals. The lower back shall be provided with [__] mm thk plywood of {PLY}. Footboard and side rails shall be made of teakwood members as per design. Footboard and side rail slats/ panels shall be made of [__] mm thk plywood and cladded with either {VENEER} or fabric of approved shade as per design. All exposed wooden members and veneer shall be finished in {COATS} spray coats of {POLISH} after staining of approved shade, as per detail drawings and/or instructions given by the Architect. (The rate shall include foam mattress of specified thickness and as per bed size of {FOAM}.) (Mattress size: {VAR})",
+      "slotHints": [
+        "12 mm",
+        "12 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BD-02",
+      "boqType": "FUR",
+      "group": "Beds",
+      "item": "Bed headboard",
+      "drawingSymbol": "Band along the wall behind the bed",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-BD-02",
+      "varMeaning": "",
+      "template": "Providing and fixing Bed Headboard of size: {SIZE} comprising [__] mm thk plywood base of {PLY}. The plywood base shall be cladded with [__] mm thk high density PU foam with additional [__] mm thk polyester quilt batting/ wadding. The covering upholstery fabric shall be as per the shade and sample approved by the Architect. The headboard shall have teakwood frame as shown in the drawing. All exposed plywood surfaces shall be cladded with {VENEER} as selected by the Architect. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of {POLISH} as approved by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "50 mm",
+        "12 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BD-03",
+      "boqType": "FUR",
+      "group": "Beds",
+      "item": "Single bed",
+      "drawingSymbol": "Single rectangle with one pillow rectangle",
+      "typicalRooms": [
+        "Servants' rooms",
+        "Guest"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BD-03",
+      "varMeaning": "Mattress size, e.g. 900 mm x 1950 mm x 150 mm thk",
+      "template": "Providing and fixing Single Bed of size: {SIZE} with teakwood sections as per design. The base shall be of [__] mm thk plywood of {PLY} supported on wooden members at equal intervals. All exposed wooden members shall be finished in {COATS} spray coats of {POLISH} after staining of approved shade. (The rate shall include foam mattress of {FOAM}.) (Mattress size: {VAR})",
+      "slotHints": [
+        "12 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-01",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Wardrobe",
+      "drawingSymbol": "Long strip with zig-zag hanger marks",
+      "typicalRooms": [
+        "Bedrooms",
+        "Walk-in wardrobes",
+        "Passages",
+        "Servants' rooms"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-SU-01",
+      "varMeaning": "Inclusions, e.g. with locker and luggage rack",
+      "template": "Providing and fixing Wardrobe {VAR} of size: {SIZE} as per design, made of [__] mm thk plywood of {PLY} on front and sides and [__] mm thk plywood on the back. Storage drawers shall be made from [__] mm thk plywood and shelves of [__] mm thk plywood. The unit shall be provided with first quality hardware such as auto-closing hinges, handles, stoppers, drawer channel system, magnetic catch and clothes hanger rod of approved make and finish. All external plywood surfaces shall be covered with {VENEER} and internal surfaces with [__] mm thk liner laminate matching the shade of the outer veneer. All exposed wooden members and veneer surfaces shall be finished with {COATS} coats of first quality {POLISH} after staining with approved shade and tint as per details given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "12 mm",
+        "12 mm",
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-02",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "TV unit",
+      "drawingSymbol": "Narrow rectangle against a wall facing seating",
+      "typicalRooms": [
+        "Drawing",
+        "Living",
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-02",
+      "varMeaning": "",
+      "template": "Providing and fixing T.V. Unit Ledge with Drawer of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER}. Drawers shall be made from [__] mm thk plywood with {VENEER} on the outer surface and [__] mm thk liner laminate on the internal surface, matching the shade of the outer veneer. The drawers shall be provided with first quality drawer channel system of approved make. The top shall have {TOP} as per selection, duly polished with edges rounded. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "12 mm",
+        "0.8 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-03",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Bar cum coffee unit",
+      "drawingSymbol": "Narrow rectangle against a wall",
+      "typicalRooms": [
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Bar cum Coffee Unit of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER} on the outer surface and [__] mm thk liner laminate on the internal surface, matching the shade of the outer veneer. The shutter shall have teakwood louvers for ventilation as per the design. The unit shall have trays made out of [__] mm thk plywood. The unit shall be provided with first quality hardware such as auto-closing hinges, handles, stoppers, drawer channel system, magnetic catch etc. of approved make. The top shall have {TOP} as per selection, duly polished with edges rounded. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm",
+        "12 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-04",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Washbasin counter / vanity",
+      "drawingSymbol": "Rectangle with a small basin symbol inside",
+      "typicalRooms": [
+        "Toilets"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-04",
+      "varMeaning": "",
+      "template": "Providing and fixing Wash Basin Vanity of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER} on all exposed surfaces. The vanity shall have drawers made from [__] mm thk plywood with [__] mm thk liner laminate on the internal surface and shelves of [__] mm thk plywood with wooden edge beading. The counter shall be supported on [__] mm thk kota stone. The top and fascia shall have [__] mm thk leather finished Telephone Black granite as per the drawing. Both the stones and the under structure shall have provision for wash basin, plumbing and electrical cut-outs. The unit shall be provided with first quality hardware such as drawer channel system, etc. of approved make. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect. (Mirror measured separately under FUR-MR-[__].)",
+      "slotHints": [
+        "18 mm",
+        "12 mm",
+        "0.8 mm",
+        "18 mm",
+        "25 mm",
+        "18 mm",
+        "01"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-05",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Shelves",
+      "drawingSymbol": "Thin strip along a wall",
+      "typicalRooms": [
+        "Store",
+        "Pantry"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FUR-SU-05",
+      "varMeaning": "Depth and number of tiers, e.g. 450 mm deep, 5 tiers",
+      "template": "Providing and fixing open Shelves ({VAR}) of size: {SIZE} as per drawing, made of [__] mm thk plywood of {PLY} with [__] mm thk laminate of approved shade on all surfaces and PVC/ wooden edge banding, supported on [__] mm thk plywood verticals or concealed MS brackets as per design, complete with all fixing hardware. (Measured along the length of the shelving.)",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm",
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-06",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Crockery counter",
+      "drawingSymbol": "Long narrow rectangle along the Dining Room wall",
+      "typicalRooms": [
+        "Dining"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-SU-06",
+      "varMeaning": "",
+      "template": "Providing and fixing Crockery Counter of size: {SIZE} as per the design drawing. The base unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER} on the outer surface and [__] mm thk liner laminate on the internal surface, with shutters, drawers and glass-fronted display section as per design. The unit shall be provided with first quality hardware such as auto-closing hinges, handles, drawer channel system and magnetic catch of approved make. The top shall have {TOP} as per selection, duly polished with edges rounded. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-07",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Pooja unit",
+      "drawingSymbol": "Curved unit in the Pooja Room",
+      "typicalRooms": [
+        "Pooja Room"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-SU-07",
+      "varMeaning": "",
+      "template": "Providing and fixing Pooja Unit of size: {SIZE} as per the design drawing. The unit shall be made from [__] mm thk plywood of {PLY} cladded with {VENEER}, with CNC-cut jaali/ carved panels, base drawers for storage on first quality drawer channel system and top of {TOP} as per selection. Provision shall be made for lighting as per the drawing. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-08",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Shoe rack",
+      "drawingSymbol": "Narrow rectangle at the entrance",
+      "typicalRooms": [
+        "Entrance Verandah",
+        "Vestibule"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-SU-08",
+      "varMeaning": "",
+      "template": "Providing and fixing Shoe Rack of size: {SIZE} as per the design drawing, made from [__] mm thk plywood of {PLY} cladded with {VENEER} on exposed surfaces and [__] mm thk liner laminate on internal surfaces, with teakwood louvered shutters for ventilation, adjustable shelves and first quality hardware of approved make. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-09",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Utility counter",
+      "drawingSymbol": "Narrow rectangle along a wall",
+      "typicalRooms": [
+        "Covered Utility"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FUR-SU-09",
+      "varMeaning": "",
+      "template": "Providing and fixing Utility Counter of size: {SIZE} with [__] mm thk granite of approved shade on [__] mm thk kota stone base supported on kota stone verticals, including cut-outs for sink and taps, rounded and polished edges and laminated plywood shutters below as per design. (Measured along the length of the counter.)",
+      "slotHints": [
+        "18 mm",
+        "25 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-PN-01",
+      "boqType": "FUR",
+      "group": "Panelling & trims",
+      "item": "Arched panelling",
+      "drawingSymbol": "Arched outline on wall elevation",
+      "typicalRooms": [
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-PN-01",
+      "varMeaning": "",
+      "template": "Providing and fixing Bed Arched Panelling of size: {SIZE} in arched shape as shown in the drawing. The arch shall be framed with teakwood sections in curved profile and moulding as per the drawing. The area within the wooden frame shall be cladded with rubble masonry cladding, as shown in the design, with Flexstone Cladding or equivalent. The wooden frame shall be finished with {COATS} spray coats of {POLISH} as approved by the Architect. Care shall be taken not to stain or damage the cladding, by duly masking the same.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-PN-02",
+      "boqType": "FUR",
+      "group": "Panelling & trims",
+      "item": "Opening jamb",
+      "drawingSymbol": "Frame lines at a door-less opening",
+      "typicalRooms": [
+        "Vestibules",
+        "Bedrooms"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-PN-02",
+      "varMeaning": "",
+      "template": "Providing and fixing plywood jamb in the opening of size: {SIZE}. The opening shall be framed with [__] mm thk plywood of {PLY} and finished with {VENEER}. All exposed plywood edges shall be finished with [__] mm thk teakwood beading. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm",
+        "6 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-PN-03",
+      "boqType": "FUR",
+      "group": "Panelling & trims",
+      "item": "Curtain pelmet",
+      "drawingSymbol": "Thin line or strip over a window or opening",
+      "typicalRooms": [
+        "Drawing",
+        "Dining",
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FUR-PN-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Curtain Pelmet of size: {SIZE}, box made out of [__] mm thk plywood of {PLY} and teakwood beading as per the drawing given by the Architect. Exposed plywood surfaces shall be cladded with {VENEER} as per the approved sample and shade. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-MR-01",
+      "boqType": "FUR",
+      "group": "Mirrors",
+      "item": "Framed mirror",
+      "drawingSymbol": "Thin rectangle on wall above basin or dresser",
+      "typicalRooms": [
+        "Toilets",
+        "Bedrooms"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-MR-01",
+      "varMeaning": "",
+      "template": "Providing and fixing Mirror with wooden frame of size: {SIZE} as per the drawing. The mirror shall have teakwood frame and stand of size as specified in the drawing. The mirror shall be fixed on [__] mm thk plywood with mirror-safe adhesive. The mirror shall be [__] mm thk tempered for extra strength, with bevelling if specified. The exposed back of the plywood shall be painted with black plywood grade paint after duly preparing the surface. The wooden members shall be finished with {COATS} spray coats of first quality {POLISH} after staining with approved shade and tint as approved by the Architect.",
+      "slotHints": [
+        "12 mm",
+        "6 mm"
+      ],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-KT-01",
+      "boqType": "FUR",
+      "group": "Kitchen",
+      "item": "Kitchen counter",
+      "drawingSymbol": "L-shaped outline along walls with sink and hob",
+      "typicalRooms": [
+        "Kitchen"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FUR-KT-01",
+      "varMeaning": "Counter top, e.g. 20 mm thk quartz",
+      "template": "Providing and fixing Kitchen Counter base units of size: {SIZE} as per the design drawing. The carcass shall be made of [__] mm thk BWP plywood of {PLY} with [__] mm thk laminate on shutters and [__] mm thk liner laminate inside, complete with soft-close hinges, tandem drawer channels, baskets and handles of approved make. The counter top shall be of {VAR} with cut-outs for sink and hob, rounded and polished edges and backsplash as per design. (Measured along the length of the counter.)",
+      "slotHints": [
+        "18 mm",
+        "1 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-KT-02",
+      "boqType": "FUR",
+      "group": "Kitchen",
+      "item": "Kitchen island",
+      "drawingSymbol": "Rectangle with stools on one side",
+      "typicalRooms": [
+        "Kitchen"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FUR-KT-02",
+      "varMeaning": "Counter top, e.g. 20 mm thk quartz",
+      "template": "Providing and fixing Kitchen Island of size: {SIZE} as per the design drawing. The carcass shall be made of [__] mm thk BWP plywood of {PLY} with {VENEER}/ laminate on exposed surfaces, storage shutters and drawers on one side with first quality hardware of approved make, and an overhang for seating on the other. The top shall be of {VAR} with rounded and polished edges.",
+      "slotHints": [
+        "18 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-LD-01",
+      "boqType": "FUR",
+      "group": "Lighting & decor",
+      "item": "Floor lamp",
+      "drawingSymbol": "Circle with a crosshair (+)",
+      "typicalRooms": [
+        "Drawing",
+        "Living",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-LD-01",
+      "varMeaning": "",
+      "template": "Supplying and placing Floor Lamp of approved make and design, of size: {SIZE}, complete with shade, cable and switch, as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-LD-02",
+      "boqType": "FUR",
+      "group": "Lighting & decor",
+      "item": "Rug",
+      "drawingSymbol": "Large thin outline under a seating group or bed",
+      "typicalRooms": [
+        "Drawing",
+        "Living",
+        "Bedrooms",
+        "Lounges"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-LD-02",
+      "varMeaning": "Material, e.g. hand-tufted wool",
+      "template": "Supplying and placing {VAR} Rug of size: {SIZE} of approved make, design and colour as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-MF-01",
+      "boqType": "FUR",
+      "group": "Metal fabrication",
+      "item": "Metal staircase & railing",
+      "drawingSymbol": "Stair outline with arrow",
+      "typicalRooms": [
+        "Loft"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-MF-01",
+      "varMeaning": "",
+      "template": "Providing and fixing Fabricated Metal Staircase and Railing as per details, made of MS sections of sizes as per the structural drawing, with treads as per design, welded and bolted connections, including cutting, hoisting and fixing in position, one coat of red oxide primer and two coats of PU/ powder coat finish of approved shade, complete as per the instructions given by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-01",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Outdoor chair (slatted)",
+      "drawingSymbol": "Round chair with radiating slats around a small table",
+      "typicalRooms": [
+        "Verandahs",
+        "Deck",
+        "Balconies",
+        "Terrace"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-01",
+      "varMeaning": "",
+      "template": "Supplying and placing bought-out Outdoor Chair suitable for exterior use, of size: {SIZE}, as per the sample, make and finish approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-02",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Outdoor round / coffee table",
+      "drawingSymbol": "Small circle at the centre of an outdoor chair group",
+      "typicalRooms": [
+        "Verandahs",
+        "Deck",
+        "Balconies",
+        "Terrace"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-02",
+      "varMeaning": "",
+      "template": "Supplying and placing bought-out Outdoor Table suitable for exterior use, of size: {SIZE}, as per the sample, make and finish approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-03",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Outdoor woven chair / seat",
+      "drawingSymbol": "Single round woven chair",
+      "typicalRooms": [
+        "Rear Verandah",
+        "Balconies"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-03",
+      "varMeaning": "",
+      "template": "Supplying and placing bought-out woven Outdoor Chair suitable for exterior use, of size: {SIZE}, as per the sample, make and finish approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-04",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Outdoor stool",
+      "drawingSymbol": "Small circle on a balcony",
+      "typicalRooms": [
+        "Balconies"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-04",
+      "varMeaning": "",
+      "template": "Supplying and placing bought-out Outdoor Stool suitable for exterior use, of size: {SIZE}, as per the sample, make and finish approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-05",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Bean bag",
+      "drawingSymbol": "Soft irregular circle",
+      "typicalRooms": [
+        "Loft"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-05",
+      "varMeaning": "",
+      "template": "Supplying and placing bought-out Bean Bag of size: {SIZE} with filling and fabric/ leatherette cover as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-BO-06",
+      "boqType": "FUR",
+      "group": "Bought-out",
+      "item": "Swing",
+      "drawingSymbol": "Rectangle with hanging points",
+      "typicalRooms": [
+        "Deck"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-BO-06",
+      "varMeaning": "",
+      "template": "Supplying and installing bought-out Swing of size: {SIZE} including hanging hardware, as per the sample, make and finish approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SP-01",
+      "boqType": "FUR",
+      "group": "Special",
+      "item": "Hair wash station",
+      "drawingSymbol": "Basin unit with reclined chair",
+      "typicalRooms": [
+        "Salon"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SP-01",
+      "varMeaning": "",
+      "template": "Supplying and installing Hair Wash Station of approved make and model, complete with ceramic basin, reclining seat, mixer and hand shower, and plumbing connections, as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SP-02",
+      "boqType": "FUR",
+      "group": "Special",
+      "item": "Salon chair",
+      "drawingSymbol": "Chair shape facing a mirror counter",
+      "typicalRooms": [
+        "Salon"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SP-02",
+      "varMeaning": "",
+      "template": "Supplying and placing hydraulic Salon Chair of approved make and model, upholstered in leatherette as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SP-03",
+      "boqType": "FUR",
+      "group": "Special",
+      "item": "Salon counter",
+      "drawingSymbol": "Long narrow rectangle with mirror over",
+      "typicalRooms": [
+        "Salon"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FUR-SP-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Salon Counter of size: {SIZE} as per the design drawing, made from [__] mm thk plywood of {PLY} cladded with {VENEER} on exposed surfaces and [__] mm thk liner laminate internally, with drawers, electrical provisions and top of {TOP} as per selection. All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect. (Measured along the length of the counter.)",
+      "slotHints": [
+        "18 mm",
+        "0.8 mm"
+      ],
+      "source": "Draft - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-EW-01",
+      "boqType": "STR",
+      "group": "Earthwork",
+      "item": "Excavation for foundation",
+      "drawingSymbol": "Not a drawing symbol: take-off from foundation drawing",
+      "typicalRooms": [
+        "Foundation"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-EW-01",
+      "varMeaning": "Depth band, e.g. up to 1.5 m / from 1.5 m to 3.0 m",
+      "template": "Excavation for foundation for depth {VAR} including sorting out and stacking of useful materials and disposing off the excavated stuff up to 50 m lead.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-EW-02",
+      "boqType": "STR",
+      "group": "Earthwork",
+      "item": "Soil filling",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Foundation",
+        "Plinth"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-EW-02",
+      "varMeaning": "",
+      "template": "Filling available excavated earth in trenches, plinth, sides of foundations etc. in layers not exceeding 20 cm in depth, consolidating each deposited layer by ramming and watering.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-CC-01",
+      "boqType": "STR",
+      "group": "Plain concrete",
+      "item": "PCC",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Foundation",
+        "Plinth"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-CC-01",
+      "varMeaning": "Mix, e.g. M15 (1:2:4)",
+      "template": "Providing and laying cement concrete {VAR} (1 cement : 2 coarse sand : 4 graded stone aggregate of 20 mm nominal size) and curing complete, excluding cost of formwork, in foundation and plinth.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-RC-01",
+      "boqType": "STR",
+      "group": "RCC",
+      "item": "RCC footing",
+      "drawingSymbol": "Not a drawing symbol: take-off from structural drawing",
+      "typicalRooms": [
+        "Foundation"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-RC-01",
+      "varMeaning": "Grade, e.g. M25",
+      "template": "Providing and laying controlled cement concrete {VAR} and curing complete, including the cost of formwork but excluding the cost of reinforcement (measured separately under STR-ST-02), for reinforced concrete work in foundations, footings, base of columns and mass concrete.",
+      "slotHints": [],
+      "source": "Office BOQ - changed to EXCLUDE reinforcement; confirm",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-RC-02",
+      "boqType": "STR",
+      "group": "RCC",
+      "item": "RCC column",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Superstructure"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-RC-02",
+      "varMeaning": "Grade, e.g. M25",
+      "template": "Providing and laying controlled cement concrete {VAR} exposed work with curing etc. complete, including the cost of formwork but excluding the cost of reinforcement, for R.C.C. work in columns.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-RC-03",
+      "boqType": "STR",
+      "group": "RCC",
+      "item": "RCC beam",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Superstructure"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-RC-03",
+      "varMeaning": "Grade, e.g. M25",
+      "template": "Providing and laying controlled cement concrete {VAR} exposed work with curing etc. complete, including the cost of formwork but excluding the cost of reinforcement, for R.C.C. work in beams.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-RC-04",
+      "boqType": "STR",
+      "group": "RCC",
+      "item": "RCC slab",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Superstructure"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-RC-04",
+      "varMeaning": "Grade, e.g. M25",
+      "template": "Providing and laying controlled cement concrete {VAR} exposed work with curing etc. complete, including the cost of formwork but excluding the cost of reinforcement, for R.C.C. work in slabs having thickness {SIZE}.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-RC-05",
+      "boqType": "STR",
+      "group": "RCC",
+      "item": "RCC retaining wall",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Foundation"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-RC-05",
+      "varMeaning": "Grade, e.g. M25",
+      "template": "Providing and laying controlled cement concrete {VAR} and curing complete, including the cost of formwork but excluding the cost of reinforcement (measured separately under STR-ST-02), for reinforced concrete work in walls from top of foundation level up to floor level.",
+      "slotHints": [],
+      "source": "Office BOQ - changed to EXCLUDE reinforcement; confirm",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-ST-01",
+      "boqType": "STR",
+      "group": "Steel",
+      "item": "Structural steel (roof)",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Roof"
+      ],
+      "basis": "Weight",
+      "cadBlockName": "STR-ST-01",
+      "varMeaning": "",
+      "template": "Steel work, riveted in built-up sections, framed work including cutting, hoisting, fixing in position and applying a priming coat of red lead paint, in beams and joists, channels, angles, tees and flats, with connecting plates or angle cleats as in main and cross beams, hip and jack rafters, purlins connected to common rafters and the like.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-ST-02",
+      "boqType": "STR",
+      "group": "Steel",
+      "item": "Reinforcement",
+      "drawingSymbol": "Not a drawing symbol: take-off from bar bending schedule",
+      "typicalRooms": [
+        "All RCC"
+      ],
+      "basis": "Weight",
+      "cadBlockName": "STR-ST-02",
+      "varMeaning": "Grade, e.g. Fe 500/ 500D",
+      "template": "Providing TMT bar {VAR} reinforcement for R.C.C. work including bending, binding and placing in position, complete up to floor two level.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-MS-01",
+      "boqType": "STR",
+      "group": "Masonry",
+      "item": "Brick masonry",
+      "drawingSymbol": "Wall hatch on plan",
+      "typicalRooms": [
+        "Superstructure"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "STR-MS-01",
+      "varMeaning": "Mortar, e.g. 1:6",
+      "template": "Providing and laying brick masonry work, including for elevated pardi/ plumbing duct, using common burnt clay conventional building bricks conforming to IS 1077-1986 having crushing strength not less than 35 kg/cm², in superstructure above plinth, for all floors/ all levels/ all heights in any shape and position, in CM {VAR}, including curing, scaffolding, racking of the joints, making cut-outs as per drawing etc. complete, as directed.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-PL-01",
+      "boqType": "STR",
+      "group": "Plaster",
+      "item": "Plaster, single coat 15 mm",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Interior",
+        "Exterior"
+      ],
+      "basis": "Area",
+      "cadBlockName": "STR-PL-01",
+      "varMeaning": "",
+      "template": "Providing and applying average 15 mm thick cement finished plaster in single coat on brick and concrete walls for interior/ exterior plastering, finished even and smooth, in CM 1:4 (1 cement : 4 coarse river sand), on brickwork, block and concrete surfaces, at all floors, all levels, all heights, in jambs and sills, in all shapes and sizes, with necessary scaffolding, curing, making drip moulds, making grooves, forming pattas and dense hacking to RCC surfaces, and providing and fixing G.I. chicken wire mesh of size 20 mm x 22 gauge at the junction of dissimilar surfaces @ 75 mm on each side, including necessary accessories, all complete as per drawing, specifications, instructions and directions of the Engineer-in-charge.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "STR-PL-02",
+      "boqType": "STR",
+      "group": "Plaster",
+      "item": "Plaster, double coat mala 20 mm",
+      "drawingSymbol": "Not a drawing symbol: take-off",
+      "typicalRooms": [
+        "Interior",
+        "Exterior"
+      ],
+      "basis": "Area",
+      "cadBlockName": "STR-PL-02",
+      "varMeaning": "",
+      "template": "Providing and laying average 20 mm thick double coat mala finish plaster consisting of average 15 mm thick wired finished backing coat of CM 1:4 (1 cement : 4 coarse sand) and average 5-6 mm thick uniform second coat in CM 1:2 (1 cement : 2 sand) finished with steel float, on brickwork, block and concrete surfaces, at all floors, all levels, all heights, in jambs and sills, in all shapes and sizes, with necessary scaffolding, curing, making drip moulds, making grooves, forming pattas and dense hacking to RCC surfaces, and providing and fixing G.I. chicken wire mesh of size 20 mm x 22 gauge at the junction of dissimilar surfaces @ 75 mm on each side, including necessary accessories, all complete as per drawing, specifications, instructions and directions of the Engineer-in-charge.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FL-01",
+      "boqType": "FIN",
+      "group": "Flooring",
+      "item": "Vitrified tile flooring",
+      "drawingSymbol": "Floor finish hatch / room area",
+      "typicalRooms": [
+        "All rooms"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-FL-01",
+      "varMeaning": "Tile, e.g. 800 x 1600 mm, matt",
+      "template": "Providing and laying machine cut and machine polished Vitrified Tile flooring ({VAR}) of approved sample, size, colour, finish and pattern as per the drawings provided by the Architect, on required 20 mm thick underlay/ bedding, with joints grouted with epoxy grout of 2 to 4 mm groove matching the shade of the tile, inclusive of surface preparation and protecting the finished floor with protection sheet, etc. complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FL-02",
+      "boqType": "FIN",
+      "group": "Flooring",
+      "item": "Granite (steps / flooring)",
+      "drawingSymbol": "Stair treads / floor hatch",
+      "typicalRooms": [
+        "Steps",
+        "Staircase"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-FL-02",
+      "varMeaning": "Stone, e.g. leather finish Telephone Black granite",
+      "template": "Providing and laying {VAR}, machine cut, average 18-20 mm thick, for steps as per design and drawing provided by the Architect, in normal pattern straight or staggered joint with square or rectangular pieces, in cement mortar 1:6 bedding of average 35 mm with white cement. The rate shall also include rubbing and polishing (without scratches and marks of emery) with different grades of emery on the edges, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FL-03",
+      "boqType": "FIN",
+      "group": "Flooring",
+      "item": "Laminated wooden flooring",
+      "drawingSymbol": "Floor finish hatch / room area",
+      "typicalRooms": [
+        "Loft",
+        "Bedrooms"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-FL-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Laminated Wooden Flooring of approved make and shade as per the Architect's selection, laid on underlay foam as per manufacturer's specifications, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (expanded) - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FL-04",
+      "boqType": "FIN",
+      "group": "Flooring",
+      "item": "Laminated wooden skirting",
+      "drawingSymbol": "Line along wall base",
+      "typicalRooms": [
+        "Loft",
+        "Bedrooms"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FIN-FL-04",
+      "varMeaning": "",
+      "template": "Providing and fixing Laminated Wooden Skirting of approved make, height and shade matching the flooring as per the Architect's selection, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (corrected) - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WT-01",
+      "boqType": "FIN",
+      "group": "Wall tiles",
+      "item": "Ceramic / highlighter wall tiles",
+      "drawingSymbol": "Wall elevation hatch",
+      "typicalRooms": [
+        "Toilets",
+        "Feature walls"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WT-01",
+      "varMeaning": "",
+      "template": "Providing and fixing 1st quality ceramic glazed/ decorative wall tiles of approved make, colour, shade and size as selected by the Architect (thickness as specified by the manufacturer) in skirting, risers of steps and dados, over 12 mm thick bed of cement mortar 1:3 (1 cement : 3 coarse sand) (polymer-modified cementitious adhesive recommended for better adhesion), jointing with grey cement slurry @ 3.3 kg per sqm, including pointing and pigment-matched epoxy grout of approved shade, inclusive of surface preparation, levelling, soaking of tiles and protecting the finished surface with protection sheet, etc. complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-SN-01",
+      "boqType": "FIN",
+      "group": "Stone work",
+      "item": "Sills & jambs",
+      "drawingSymbol": "Window/door opening edges",
+      "typicalRooms": [
+        "Openings"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-SN-01",
+      "varMeaning": "Stone, e.g. 15 mm thk Kalinga marble",
+      "template": "Providing and laying for sills and jambs {VAR}, laid on Type 4 / C2TES-1 / S-2 white cementitious adhesive for indoor installation and Type 5 / R2T PU adhesive for partial/ outdoor installation. The edges of the jambs shall be half rounded and polished, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-SN-02",
+      "boqType": "FIN",
+      "group": "Stone work",
+      "item": "Sandwich counter (toilet / pantry)",
+      "drawingSymbol": "Counter outline",
+      "typicalRooms": [
+        "Toilets",
+        "Pantry"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-SN-02",
+      "varMeaning": "Stone, e.g. 20 mm thk quartzite",
+      "template": "Providing and laying sandwich platform comprising: (a) {VAR} of approved size, shade and sample on top and 30 mm thick polished kota stone at bottom with 25 mm thick Type 4 / C2TES-1 / S-2 white cementitious adhesive in between, and matching fascia as per design; (b) for pantry counters, wherever required, vertical sandwich supports at centre of two 30 mm thick kota stones with 20 mm CM 1:4 in between, and vertical supports at end walls of the top stone; (c) 75 mm raised platform at bottom with kota on top and 50 mm CM 1:4 below, with skirting as per design and approved sample. The rate shall include rounding, chamfering and mirror polishing of edges and fascias, MS supports including bonding adhesive if required, and making holes and cut-outs for sink, wash basin and taps as directed by the Engineer-in-charge. (Only plan area shall be measured and paid for.)",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-RF-01",
+      "boqType": "FIN",
+      "group": "Roofing",
+      "item": "Roof shingles",
+      "drawingSymbol": "Roof plan hatch",
+      "typicalRooms": [
+        "Roof"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-RF-01",
+      "varMeaning": "",
+      "template": "Providing and applying Saint Gobain roofing shingles of approved shade with shadow ridge and swift starter as per manufacturer's instructions. The structural steel roof framework shall be covered with 12 mm thk cement sheet overlaid with minimum 25 mm cement screed, rendered to a smooth, bone-dry finish. A 7-layer coat of tarfelt waterproofing shall be applied and left till touch-dry. All junctions of the sloping roof with vertical walls or valley gutters shall be lined with one foot wide flashing membrane. The starter course shall be fixed at the eave edge before commencing the shingles, which shall be fastened with approved corrosion-resistant nails at spacing as per manufacturer's specifications, with the front part of each shingle stuck to the next using the self-adhesive tape provided. Ridges shall be fixed once the surface coverage is complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-RF-02",
+      "boqType": "FIN",
+      "group": "Roofing",
+      "item": "Bamboo roof covering",
+      "drawingSymbol": "Roof plan hatch",
+      "typicalRooms": [
+        "Roof"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-RF-02",
+      "varMeaning": "",
+      "template": "Providing and fixing halved bamboo roof covering using split, treated culms in a Spanish-tile-style interlocking pattern (concave/ convex) to shed water, as per design, with rafters spaced at maximum 600 mm. The framework shall be covered with bamboo mat overlaid with a 7-layer coat of tarfelt waterproofing and left till touch-dry. All junctions of the sloping roof with vertical walls or valley gutters shall be lined with one foot wide flashing membrane. The bamboos shall be fastened with approved corrosion-resistant nails at suitable spacing. The ridge shall be capped with wider half-pipe bamboo pieces over waterproof membrane once the surface coverage is complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-RF-03",
+      "boqType": "FIN",
+      "group": "Roofing",
+      "item": "Roof fascia (artificial wood)",
+      "drawingSymbol": "Roof edge line",
+      "typicalRooms": [
+        "Roof"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FIN-RF-03",
+      "varMeaning": "Make, e.g. RelWOOD/ Vegan Wood/ Indowud or equivalent",
+      "template": "Providing and fixing fascia made of artificial wood ({VAR}) as per design and drawings provided by the Architect, including all necessary hardware. The fascia shall be securely fixed to all available roof members, with boards overlapped and provided with drip edge to prevent water damage. All surfaces shall be stained and polished with Monocoat polish as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FC-01",
+      "boqType": "FIN",
+      "group": "Facade & railing",
+      "item": "Facade cladding (artificial wood)",
+      "drawingSymbol": "Elevation hatch",
+      "typicalRooms": [
+        "Facade"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-FC-01",
+      "varMeaning": "Make, e.g. RelWOOD/ Vegan Wood/ Indowud or equivalent",
+      "template": "Providing and fixing facade made of artificial wood ({VAR}) as per design and drawings provided by the Architect, including all necessary hardware. All surfaces shall be stained and polished with Monocoat polish as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FC-02",
+      "boqType": "FIN",
+      "group": "Facade & railing",
+      "item": "Railing (artificial wood)",
+      "drawingSymbol": "Railing line on plan",
+      "typicalRooms": [
+        "Balconies",
+        "Staircase"
+      ],
+      "basis": "Length",
+      "cadBlockName": "FIN-FC-02",
+      "varMeaning": "Make, e.g. RelWOOD/ Vegan Wood/ Indowud or equivalent",
+      "template": "Providing and fixing railing made of artificial wood ({VAR}) as per design and drawings provided by the Architect, including all necessary hardware. All surfaces shall be stained and polished with Monocoat polish as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-DR-01",
+      "boqType": "FIN",
+      "group": "Doors",
+      "item": "Flush door, veneer finish",
+      "drawingSymbol": "Door tag D1, D2... from door schedule",
+      "typicalRooms": [
+        "All doors"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-DR-01",
+      "varMeaning": "Door tag and location, e.g. D1 (Main Door)",
+      "template": "Providing and fixing flush door shutter {VAR} of size: {SIZE}, solid core construction with frame of first class hardwood with cross board and veneer face panels, as per design/ drawings provided by the Architect, including all necessary hardware. The veneer shall have the requisite designs cut in CNC as per the drawing. All wooden and veneer surfaces shall be stained and polished with three coats of {POLISH} as per the sample approved by the Architect.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WN-01",
+      "boqType": "FIN",
+      "group": "Windows",
+      "item": "Aluminium sliding door / window",
+      "drawingSymbol": "Window tag SD1, SD2... from window schedule",
+      "typicalRooms": [
+        "Openings"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WN-01",
+      "varMeaning": "Window tag and type, e.g. SD1 (3-track sliding door with mosquito net)",
+      "template": "Providing and fixing aluminium sliding {VAR} of size: {SIZE} using high-strength 6063 T5/T6 alloy profiles with wall thickness of 1.2 mm to 1.8 mm, anodised in approved shade. The unit shall have one fixed glass panel and 3-track sliding system (1 track for integrated bug mesh), fitted with 8 mm toughened glass and weather-tight EPDM rubber gaskets. All surfaces shall have a uniform smooth finish, free from cracks and seams, with passing joints finished so that no gaps are visible, including all hardware, multi-point locking systems and fasteners, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WN-02",
+      "boqType": "FIN",
+      "group": "Windows",
+      "item": "Aluminium casement window",
+      "drawingSymbol": "Window tag W1, W3... (side hung)",
+      "typicalRooms": [
+        "Toilets"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WN-02",
+      "varMeaning": "Window tag, e.g. W1 (toilet, single shutter)",
+      "template": "Providing and fixing aluminium side-hung casement window {VAR} of size: {SIZE} using high-strength 6063 T5/T6 alloy profiles with wall thickness of 1.2 mm to 1.8 mm, anodised in approved shade, with single glazed shutter of 8 mm toughened/ frosted glass as specified, weather-tight EPDM rubber gaskets, friction hinges, multi-point locking handle and fasteners, complete.",
+      "slotHints": [],
+      "source": "Draft - split from office window item",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WN-03",
+      "boqType": "FIN",
+      "group": "Windows",
+      "item": "Aluminium fixed glass window",
+      "drawingSymbol": "Window tag W2, W4, W5... (fixed)",
+      "typicalRooms": [
+        "Bedroom-toilet partitions",
+        "Loft"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WN-03",
+      "varMeaning": "Window tag, e.g. W2 (between bedroom and toilet)",
+      "template": "Providing and fixing aluminium fixed glass window {VAR} of size: {SIZE} using high-strength 6063 T5/T6 alloy profiles with wall thickness of 1.2 mm to 1.8 mm, anodised in approved shade, glazed with 8 mm toughened glass set in weather-tight EPDM rubber gaskets and silicone sealant, complete.",
+      "slotHints": [],
+      "source": "Draft - split from office window item",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-CL-01",
+      "boqType": "FIN",
+      "group": "False ceiling",
+      "item": "Ceiling: plywood rafters + bamboo mat",
+      "drawingSymbol": "Reflected ceiling plan hatch",
+      "typicalRooms": [
+        "Bedrooms",
+        "Living"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-CL-01",
+      "varMeaning": "",
+      "template": "Providing and fixing false ceiling made of laminated wooden rafters and bamboo mat as per design and drawings provided by the Architect. The rafters shall be made of 12 mm thk BWP plywood with necessary hardware and finished with 1.5 mm thk rough-cut veneer as approved by the Architect. The bamboo mat ceiling shall be made of 12 mm thk BWP plywood with support frame at 600 x 600 mm of 50 x 50 mm wooden sections and necessary hardware, finished with approved sample of bamboo mat. Necessary support shall be provided for fans and electrical fittings, with cut-outs for lights, fans and other fixtures as instructed/ indicated in the drawing.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-CL-02",
+      "boqType": "FIN",
+      "group": "False ceiling",
+      "item": "Ceiling: gypsum board",
+      "drawingSymbol": "Reflected ceiling plan hatch",
+      "typicalRooms": [
+        "Toilets",
+        "Passages"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-CL-02",
+      "varMeaning": "",
+      "template": "Providing and fixing 12 mm gypsum board false ceiling as per design, supported on 22 SWG GI support frame at 600 x 600 mm. Necessary support shall be provided for the ceiling frame, fans and electrical fittings, with cut-outs for lights, fans and other fixtures as instructed/ indicated in the drawing.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WF-01",
+      "boqType": "FIN",
+      "group": "Wall finishes",
+      "item": "Exterior wall texture",
+      "drawingSymbol": "Elevation hatch",
+      "typicalRooms": [
+        "Exterior"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WF-01",
+      "varMeaning": "",
+      "template": "Providing and applying textured homogeneous wall finishing system with applied coating thickness between 1.0 mm and 1.5 mm, on cured, smooth, level plaster without keying, as per the pattern and shade approved by the Architect and as per the manufacturer's instructions, by an approved applicator of the manufacturer, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WF-02",
+      "boqType": "FIN",
+      "group": "Wall finishes",
+      "item": "Interior stucco plaster",
+      "drawingSymbol": "Elevation hatch",
+      "typicalRooms": [
+        "Interior feature walls"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WF-02",
+      "varMeaning": "",
+      "template": "Providing and applying stucco plaster of total system thickness approx. 1.5 mm with recommended coverage of 5 sqft/ kg (two coats). The substrate shall be true, flat and even, free of curing compounds, dust, oil, grease, salts and overspray of other paints; surfaces with uneven absorption shall receive two coats of water-based primer. A smooth base coat shall be applied, followed by 2 thin coats of stucco plaster in successively thinner layers in one day, the first coat 40-60% dry depending on the finish desired. The surface shall be left overnight or until completely dry, and sealer applied as per specification after the surface is 100% dry.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WF-03",
+      "boqType": "FIN",
+      "group": "Wall finishes",
+      "item": "POP punning",
+      "drawingSymbol": "Not a drawing symbol: wall and ceiling area",
+      "typicalRooms": [
+        "Interior"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WF-03",
+      "varMeaning": "",
+      "template": "Providing and applying POP (Plaster of Paris) punning over plaster to create a levelled white surface for painting: (a) thickness generally 2-4 mm for ceilings and 3-5 mm for walls (maximum 10-12 mm in specific cases); (b) sand-cement surfaces cured, dry and cleaned of oil/ dirt, with bonding agent on RCC surfaces; (c) bull marks installed for thickness and level, paste applied with trowel and levelling bars, and finished with a wet brush or float to a smooth matte finish; (d) good quality white POP of approved brand mixed with clean water; (e) surface fully dried, up to 72 hours, before painting; (f) finished surface straight and true to line as approved by the Architect/ EIC.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WF-04",
+      "boqType": "FIN",
+      "group": "Wall finishes",
+      "item": "Interior paint (premium emulsion)",
+      "drawingSymbol": "Not a drawing symbol: wall and ceiling area",
+      "typicalRooms": [
+        "Interior"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WF-04",
+      "varMeaning": "Paint, e.g. Asian Paints Royale Touche or equivalent",
+      "template": "Providing and applying two coats of primer and two or more coats (wherever required) of premium plastic emulsion paint ({VAR}) at all heights on vertical and horizontal surfaces, after cleaning the surface and applying two layers of putty of approved brand, including necessary scaffolding, surface preparation with POP where required, touching up and curing, as per specification, complete as directed.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-WP-01",
+      "boqType": "FIN",
+      "group": "Waterproofing",
+      "item": "Toilet waterproofing (bitumen felt)",
+      "drawingSymbol": "Not a drawing symbol: toilet floor area",
+      "typicalRooms": [
+        "Toilets"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-WP-01",
+      "varMeaning": "",
+      "template": "Providing and fixing five-course waterproofing treatment with bitumen felt, consisting of second and fourth courses of blown or residual bitumen applied hot at 1.2 kg per sqm for each course, first course of fibre base self bitumen saturated underlay, third course of fibre base self finished felt type 2 grade, and fifth and final course of 6 mm and down size stone grit or pea-sized gravel spread at 0.008 cum/ sqm, including preparation of surface and excluding grading, complete.",
+      "slotHints": [],
+      "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "MEP-XX-00",
+      "boqType": "MEP",
+      "group": "To be added",
+      "item": "MEPF items to be added from office MEPF BOQ",
+      "drawingSymbol": "-",
+      "typicalRooms": [],
+      "basis": "Count",
+      "cadBlockName": "MEP-XX-00",
+      "varMeaning": "",
+      "template": "MEPF templates will be added once a sample office MEPF BOQ is provided.",
+      "slotHints": [],
+      "source": "Pending",
+      "status": "pending",
+      "referenceImage": null
+    }
+  ]
+}

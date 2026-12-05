@@ -1,0 +1,2399 @@
+{
+  "id": "mamta-verma-residence",
+  "name": "Mamta Verma Residence",
+  "client": "Mamta Verma",
+  "preparedBy": "Scarlett Designs",
+  "date": "2026-12-05",
+  "boqType": "FUR",
+  "stage": "Tentative",
+  "unitSystem": "imperial",
+  "numberOfUnits": 1,
+  "spec": {
+    "PLY": "Green/ Century/ equivalent make",
+    "FOAM": "Sleepwell/ Springwel/ Kurl-on/ equivalent make",
+    "VENEER": "[__] mm thk veneer of approved shade",
+    "POLISH": "melamine polish",
+    "COATS": "[__]",
+    "TOP": "[__] mm thk Kalinga marble"
+  },
+  "specSlotValues": {},
+  "notes": [
+    "Servants' Rooms, Servants' Toilets and Pantry on the first floor have no furniture drawn and are not listed."
+  ],
+  "floors": [
+    {
+      "name": "Ground Floor",
+      "rooms": [
+        {
+          "name": "ENTRANCE VERANDAH",
+          "check": "Legend shows outdoor chair groups on the Verandahs and Deck; none are listed. Count from drawing.",
+          "items": [
+            {
+              "code": "FUR-SU-08",
+              "label": "Shoe Rack",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "VESTIBULE",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-TB-05",
+              "label": "Console",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "OFFICE",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-TB-10",
+              "label": "Office Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-11",
+              "label": "Private Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-08",
+              "label": "Office Chairs (visitor)",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-07",
+              "label": "Office Head Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Armchairs",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Teapoy",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "POOJA ROOM",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-07",
+              "label": "Pooja Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-15",
+              "label": "Pooja Seating",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "DRAWING ROOM",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SE-04",
+              "label": "4-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "3-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-02",
+              "label": "Sofa Chair",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Square Side Table",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-06",
+              "label": "Round Centre Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-05",
+              "label": "Console",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-01",
+              "label": "Floor Lamp",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Merged from 'Floor Lamp 1' and 'Floor Lamp 2'"
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "CENTRAL HALL",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-TB-07",
+              "label": "Oval Centre Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "3-Seater Sofa",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Corner Round Table",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-05",
+              "label": "Console",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "4 consoles: measure each"
+            },
+            {
+              "code": "FUR-SE-02",
+              "label": "Sofa Chair",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "POWDER ROOM",
+          "check": "No items listed. Confirm whether a vanity or mirror is needed.",
+          "items": []
+        },
+        {
+          "name": "LIVING ROOM",
+          "check": "Legend lists a floor lamp in the Living Room; none is listed.",
+          "items": [
+            {
+              "code": "FUR-SE-04",
+              "label": "3-Seater Sofa",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Qty 3 from original BOQ: confirm"
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "2-Seater Sofa",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Qty 3 from original BOQ: confirm"
+            },
+            {
+              "code": "FUR-TB-06",
+              "label": "Centre Table (nested set)",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Merged from 3 separate 'Centre Table' lines"
+            },
+            {
+              "code": "FUR-SE-02",
+              "label": "Sofa Chair",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Rounded Armchair",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-11",
+              "label": "Ottoman",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "DINING ROOM",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-TB-09",
+              "label": "Dining Table (10 seater)",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-09",
+              "label": "Dining Chair",
+              "nos": 10,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-06",
+              "label": "Crockery Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "HAND WASH",
+          "check": "No items listed. Confirm whether a vanity or mirror is needed.",
+          "items": []
+        },
+        {
+          "name": "PANTRY 1",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": null,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "No quantity in original BOQ"
+            }
+          ]
+        },
+        {
+          "name": "KITCHEN",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-KT-01",
+              "label": "Kitchen Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-KT-02",
+              "label": "Kitchen Island",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-10",
+              "label": "Island Stool",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "ADDED: legend shows 3 stools at the island; missing from original BOQ"
+            }
+          ]
+        },
+        {
+          "name": "STORE 1",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": null,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "No quantity in original BOQ"
+            }
+          ]
+        },
+        {
+          "name": "COVERED UTILITY",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-09",
+              "label": "Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "STORE 2",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "PANTRY 2",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": null,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "No quantity in original BOQ"
+            }
+          ]
+        },
+        {
+          "name": "SERVANTS ROOM 1",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BD-03",
+              "label": "Single Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "SERVANTS TOILET 1",
+          "check": "No items listed.",
+          "items": []
+        },
+        {
+          "name": "SERVANTS ROOM 2",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BD-03",
+              "label": "Single Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "SERVANTS TOILET 2",
+          "check": "No items listed.",
+          "items": []
+        },
+        {
+          "name": "BEDROOM 1",
+          "check": "Legend shows a chaise and a lounge chair in Bedroom 1; neither is listed.",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 1 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Unit changed from Nos to area, to match all other wardrobes"
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 2",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Armchair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-11",
+              "label": "Ottoman",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 2 (WALK-IN CLOSET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "2 wardrobes: measure each"
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 2 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "First Floor",
+      "rooms": [
+        {
+          "name": "MASTER BALCONY",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BO-01",
+              "label": "Outdoor Chairs",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BO-02",
+              "label": "Outdoor Round Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BO-03",
+              "label": "Round Outdoor Seat",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Label guessed from drawing"
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 1",
+          "check": "Room name assumed in earlier chat: rename if needed (west suite)",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-14",
+              "label": "Bed Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Rounded Armchairs",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Drawing shows dashed curtain line only: confirm"
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 1 (WALK-IN WARDROBE)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-18",
+              "label": "Stool",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 1 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "MASTER LOUNGE",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SE-04",
+              "label": "3-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "2-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Armchair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-11",
+              "label": "Ottoman",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-01",
+              "label": "Centre Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Square Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-06",
+              "label": "Lounge Chairs",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-13",
+              "label": "Round Table (Games)",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-09",
+              "label": "Chairs (Games Table)",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-01",
+              "label": "Floor Lamp",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-05",
+              "label": "Console",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Drawing shows dashed curtain line only: confirm"
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 2",
+          "check": "Room name assumed in earlier chat: rename if needed (east suite)",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-14",
+              "label": "Bed Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-06",
+              "label": "Lounge Chairs",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Drawing shows dashed curtain line only: confirm"
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 2 (WALK-IN WARDROBE)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-18",
+              "label": "Stool",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "MASTER BEDROOM 2 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "STORE 1",
+          "check": "Room name assumed in earlier chat: rename if needed (next to walk-in wardrobe)",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "SALON TOILET",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "SALON",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SP-01",
+              "label": "Hair Wash Station",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Label guessed from drawing"
+            },
+            {
+              "code": "FUR-SP-02",
+              "label": "Salon Chairs",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Label guessed from drawing"
+            },
+            {
+              "code": "FUR-SP-03",
+              "label": "Salon Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Label guessed from drawing"
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "2-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-06",
+              "label": "Lounge Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-05",
+              "label": "Console",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "SIDE BALCONY",
+          "check": "Room name assumed in earlier chat: rename if needed",
+          "items": [
+            {
+              "code": "FUR-SE-06",
+              "label": "Lounge Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "DOUBLE HEIGHT CENTRAL HALL",
+          "check": "Open to the floor below: may duplicate the GF Central Hall. Confirm.",
+          "items": [
+            {
+              "code": "FUR-SE-04",
+              "label": "2-Seater Sofa",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-01",
+              "label": "Centre Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-17",
+              "label": "Floor Cushions",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "STORE 2",
+          "check": "Room name assumed in earlier chat: rename if needed (beside the Salon)",
+          "items": [
+            {
+              "code": "FUR-SU-05",
+              "label": "Shelves",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "KITCHEN",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-KT-01",
+              "label": "Kitchen Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "LOUNGE",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SE-16",
+              "label": "Recliner Chairs",
+              "nos": 4,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Label guessed from drawing"
+            },
+            {
+              "code": "FUR-SE-05",
+              "label": "Armchairs",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "PASSAGES",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "2 wardrobes: measure each"
+            }
+          ]
+        },
+        {
+          "name": "BALCONY",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BO-04",
+              "label": "Outdoor Stools",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 3",
+          "check": "Room name assumed in earlier chat: rename if needed (west)",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-06",
+              "label": "Lounge Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Round Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Drawing shows dashed curtain line only: confirm"
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 3 (WALK-IN WARDROBE)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-18",
+              "label": "Stool",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 3 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 4",
+          "check": "Room name assumed in earlier chat: rename if needed (east)",
+          "items": [
+            {
+              "code": "FUR-BD-01",
+              "label": "Bed",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BD-02",
+              "label": "Bed Headboard",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-02",
+              "label": "Bedside Table",
+              "nos": 2,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-14",
+              "label": "Bed Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-04",
+              "label": "2-Seater Sofa",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-02",
+              "label": "Sofa Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-08",
+              "label": "Square Side Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-LD-02",
+              "label": "Rug",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-04",
+              "label": "Study Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-03",
+              "label": "Chair",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SU-02",
+              "label": "TV Unit",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-PN-03",
+              "label": "Pelmet",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": "Drawing shows dashed curtain line only: confirm"
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 4 (WALK-IN WARDROBE)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-01",
+              "label": "Wardrobe",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-TB-12",
+              "label": "Dressing Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-18",
+              "label": "Stool",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "BEDROOM 4 (TOILET)",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-SU-04",
+              "label": "Washbasin Counter",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-SE-13",
+              "label": "Bench",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-MR-01",
+              "label": "Mirror",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        },
+        {
+          "name": "TERRACE",
+          "check": "",
+          "items": [
+            {
+              "code": "FUR-BO-01",
+              "label": "Outdoor Chairs",
+              "nos": 3,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            },
+            {
+              "code": "FUR-BO-02",
+              "label": "Outdoor Round Table",
+              "nos": 1,
+              "size": "",
+              "variant": "",
+              "slotValues": [],
+              "rate": null,
+              "measuredQty": null,
+              "check": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

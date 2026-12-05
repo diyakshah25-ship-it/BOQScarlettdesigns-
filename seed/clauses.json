@@ -1,0 +1,301 @@
+{
+  "opening": {
+    "made": "Providing and fixing {ITEM} of size: {SIZE} as per the design drawing.",
+    "boughtOut": "Supplying and placing bought-out {ITEM} of size: {SIZE}, as per the sample, make and finish approved by the Architect."
+  },
+  "clauses": [
+    {
+      "id": "frame_teak",
+      "part": "Frame",
+      "text": "The frame shall be made of teakwood sections as per design."
+    },
+    {
+      "id": "base_teak",
+      "part": "Base",
+      "text": "The base shall be made of teakwood sections as per the design."
+    },
+    {
+      "id": "carcass_ply",
+      "part": "Carcass",
+      "text": "The unit shall be made from [__] mm thk plywood of {PLY}.",
+      "hints": [
+        "18 mm"
+      ]
+    },
+    {
+      "id": "veneer_ext",
+      "part": "External finish",
+      "text": "All exposed surfaces shall be cladded with {VENEER}."
+    },
+    {
+      "id": "liner_int",
+      "part": "Internal finish",
+      "text": "Internal surfaces shall have [__] mm thk liner laminate matching the shade of the outer veneer.",
+      "hints": [
+        "0.8 mm"
+      ]
+    },
+    {
+      "id": "edge_beading",
+      "part": "Edges",
+      "text": "All edges shall have 1st quality BTC teakwood edge beading of thickness of the edges as per design."
+    },
+    {
+      "id": "drawers",
+      "part": "Drawers",
+      "text": "Drawers shall be made from [__] mm thk plywood and provided with first quality drawer channel system of approved make.",
+      "hints": [
+        "12 mm"
+      ]
+    },
+    {
+      "id": "shutters_plain",
+      "part": "Shutters",
+      "text": "The unit shall be provided with first quality hardware such as auto-closing hinges, handles, stoppers and magnetic catch of approved make."
+    },
+    {
+      "id": "shutters_louvered",
+      "part": "Shutters",
+      "text": "The shutters shall have teakwood louvers for ventilation as per the design, with first quality hardware of approved make."
+    },
+    {
+      "id": "rattan_panel",
+      "part": "Panels",
+      "text": "The panels shall have synthetic woven pattern rattan with teakwood frame as per design."
+    },
+    {
+      "id": "top_stone",
+      "part": "Top",
+      "text": "The top shall have {TOP} as per selection, duly polished with edges rounded."
+    },
+    {
+      "id": "top_veneer",
+      "part": "Top",
+      "text": "The top shall be cladded with {VENEER}."
+    },
+    {
+      "id": "seat_foam",
+      "part": "Seat",
+      "text": "The seat shall be made of [__] mm thk plywood padded with high resilience polyurethane foam of {FOAM} having density [__] kg/m³.",
+      "hints": [
+        "18 mm",
+        "48 kg/m³"
+      ]
+    },
+    {
+      "id": "back_foam",
+      "part": "Back",
+      "text": "The back shall be padded with high resilience polyurethane foam having density [__] kg/m³.",
+      "hints": [
+        "32 kg/m³"
+      ]
+    },
+    {
+      "id": "back_jute",
+      "part": "Back",
+      "text": "The backrest shall be made in woven jute pattern as shown in the design, keeping in mind the natural curvature of the spine for proper back support."
+    },
+    {
+      "id": "upholstery",
+      "part": "Upholstery",
+      "text": "The seat and back shall be upholstered with fabric as per the shade and sample approved by the Architect."
+    },
+    {
+      "id": "finish_polish",
+      "part": "Finish",
+      "text": "All exposed wooden and veneer surfaces shall be finished with {COATS} spray coats of first quality {POLISH} of approved shade and tint, complete as per the instructions given by the Architect."
+    },
+    {
+      "id": "finish_wet",
+      "part": "Finish",
+      "text": "All wooden surfaces shall be finished with water-resistant PU polish of approved shade suitable for wet areas."
+    }
+  ],
+  "questionSets": {
+    "Seating": [
+      {
+        "q": "Frame material?",
+        "options": {
+          "Teakwood frame": [
+            "frame_teak"
+          ],
+          "Bought-out": "BOUGHT_OUT"
+        }
+      },
+      {
+        "q": "Seat construction?",
+        "options": {
+          "Plywood + HR foam": [
+            "seat_foam"
+          ],
+          "Wooden / slatted": []
+        }
+      },
+      {
+        "q": "Back construction?",
+        "options": {
+          "HR foam": [
+            "back_foam"
+          ],
+          "Woven jute": [
+            "back_jute"
+          ],
+          "Rattan panel": [
+            "rattan_panel"
+          ],
+          "None": []
+        }
+      },
+      {
+        "q": "Upholstered?",
+        "options": {
+          "Yes": [
+            "upholstery"
+          ],
+          "No": []
+        }
+      },
+      {
+        "q": "Finish?",
+        "options": {
+          "Polish": [
+            "finish_polish"
+          ],
+          "Wet-area PU": [
+            "finish_wet"
+          ]
+        }
+      }
+    ],
+    "Tables": [
+      {
+        "q": "Base?",
+        "options": {
+          "Teakwood base": [
+            "base_teak"
+          ],
+          "Plywood carcass": [
+            "carcass_ply"
+          ],
+          "Bought-out": "BOUGHT_OUT"
+        }
+      },
+      {
+        "q": "Top?",
+        "options": {
+          "Veneer": [
+            "carcass_ply",
+            "top_veneer"
+          ],
+          "Stone": [
+            "top_stone"
+          ]
+        }
+      },
+      {
+        "q": "Edge beading?",
+        "options": {
+          "Yes": [
+            "edge_beading"
+          ],
+          "No": []
+        }
+      },
+      {
+        "q": "Drawers?",
+        "options": {
+          "Yes": [
+            "drawers",
+            "liner_int"
+          ],
+          "No": []
+        }
+      },
+      {
+        "q": "Finish?",
+        "options": {
+          "Polish": [
+            "finish_polish"
+          ]
+        }
+      }
+    ],
+    "Storage & units": [
+      {
+        "q": "Carcass?",
+        "options": {
+          "Plywood": [
+            "carcass_ply"
+          ]
+        }
+      },
+      {
+        "q": "External finish?",
+        "options": {
+          "Veneer": [
+            "veneer_ext"
+          ]
+        }
+      },
+      {
+        "q": "Internal finish?",
+        "options": {
+          "Liner laminate": [
+            "liner_int"
+          ]
+        }
+      },
+      {
+        "q": "Drawers?",
+        "options": {
+          "Yes": [
+            "drawers"
+          ],
+          "No": []
+        }
+      },
+      {
+        "q": "Shutters?",
+        "options": {
+          "Plain": [
+            "shutters_plain"
+          ],
+          "Louvered": [
+            "shutters_louvered"
+          ],
+          "Open, none": []
+        }
+      },
+      {
+        "q": "Stone top?",
+        "options": {
+          "Yes": [
+            "top_stone"
+          ],
+          "No": []
+        }
+      },
+      {
+        "q": "Finish?",
+        "options": {
+          "Polish": [
+            "finish_polish"
+          ]
+        }
+      }
+    ],
+    "_default": [
+      {
+        "q": "Made or bought-out?",
+        "options": {
+          "Made to design": [
+            "carcass_ply",
+            "veneer_ext",
+            "finish_polish"
+          ],
+          "Bought-out": "BOUGHT_OUT"
+        }
+      }
+    ]
+  }
+}
