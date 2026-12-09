@@ -17,10 +17,14 @@ export const GROUPS: Record<BoqType, { letters: string; name: string }[]> = {
     { letters: 'WN', name: 'Windows' }, { letters: 'CL', name: 'False ceiling' }, { letters: 'WF', name: 'Wall finishes' },
     { letters: 'WP', name: 'Waterproofing' },
   ],
+  LND: [
+    { letters: 'SL', name: 'Soft landscape' }, { letters: 'HL', name: 'Hard landscape' }, { letters: 'WF', name: 'Water features' },
+    { letters: 'IR', name: 'Irrigation' }, { letters: 'FT', name: 'Features' },
+  ],
   MEP: [{ letters: 'XX', name: 'To be added' }],
 };
 
-export const CODE_PATTERN = /^(FUR|STR|FIN|MEP)-[A-Z]{2}-\d{2}$/;
+export const CODE_PATTERN = /^(FUR|STR|FIN|LND|MEP)-[A-Z]{2}-\d{2}$/;
 
 export function groupLetters(boqType: BoqType, group: string): string | undefined {
   return GROUPS[boqType].find((g) => g.name === group)?.letters;
@@ -28,7 +32,7 @@ export function groupLetters(boqType: BoqType, group: string): string | undefine
 
 /** Returns an error message, or null when the code is valid and not used by another product. */
 export function validateCode(code: string, products: Product[], ownCode?: string): string | null {
-  if (!CODE_PATTERN.test(code)) return 'Code must look like FUR-SU-01: type (FUR, STR, FIN or MEP), two capital letters, two digits.';
+  if (!CODE_PATTERN.test(code)) return 'Code must look like FUR-SU-01: type (FUR, STR, FIN, LND or MEP), two capital letters, two digits.';
   if (code !== ownCode && products.some((p) => p.code === code)) return `${code} is already used by another product.`;
   return null;
 }

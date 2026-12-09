@@ -3,6 +3,7 @@ import type { BoqType, Library, Product, Project, Stage, UnitSystem } from '../t
 import { deleteProjectRecord, loadAll, saveLibrary, saveProject } from './db';
 import { seedLibrary, seedProject } from '../lib/seedData';
 import { normalizeProject } from '../lib/projectIO';
+import { upgradeLibrary } from '../lib/libraryUpgrade';
 import { newId } from '../lib/ids';
 
 export type Screen = 'projects' | 'setup' | 'boq' | 'library' | 'import';
@@ -106,7 +107,9 @@ export const useStore = create<State>((set, get) => {
 
     init: async () => {
       try {
-        const { library, projects } = await loadAll();
+        const loaded = await loadAll();
+        const { projects } = loaded;
+        let library = loaded.library;
         if (!library) {
           const lib = seedLibrary();
           const proj = seedProject();
@@ -114,6 +117,12 @@ export const useStore = create<State>((set, get) => {
           await saveProject(proj);
           set({ library: lib, projects: [proj], ready: true });
         } else {
+          // A newer seed library (new BOQ types or products) is merged in once; the office's own edits are kept.
+          const upgraded = upgradeLibrary(library, seedLibrary());
+          if (upgraded) {
+            library = upgraded.library;
+            await saveLibrary(library);
+          }
           const last = recallProject();
           const open = projects.some((p) => p.id === last) ? last : null;
           set({ library, projects, ready: true, currentProjectId: open, screen: open ? 'boq' : 'projects' });

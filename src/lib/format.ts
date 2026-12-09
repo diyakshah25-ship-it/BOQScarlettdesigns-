@@ -4,6 +4,7 @@ const TITLES: Record<BoqType, string> = {
   FUR: 'FURNITURE',
   STR: 'STRUCTURE & CIVIL',
   FIN: 'CIVIL FINISHES',
+  LND: 'LANDSCAPE',
   MEP: 'MEPF',
 };
 

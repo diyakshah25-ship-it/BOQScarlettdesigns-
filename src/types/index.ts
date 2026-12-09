@@ -1,4 +1,4 @@
-export type BoqType = 'FUR' | 'STR' | 'FIN' | 'MEP';
+export type BoqType = 'FUR' | 'STR' | 'FIN' | 'LND' | 'MEP';
 export type Basis = 'Count' | 'Area' | 'Length' | 'Volume' | 'Weight';
 export type UnitSystem = 'metric' | 'imperial';
 export type Stage = 'Tentative' | 'Detailed';

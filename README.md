@@ -46,7 +46,7 @@ Unit tests cover unit labels, quantity and amount rules, Indian number formattin
 
 The sidebar has five screens:
 
-- **Projects**: list, create (the dialog asks the BOQ type first), duplicate, delete, and import/export a project as JSON.
+- **Projects**: list, create (the dialog asks the BOQ type first: Furniture, Structure & Civil, Civil Finishes, Landscape or MEPF), duplicate, delete, and import/export a project as JSON.
 - **Setup**: project details, stage (Cost Estimate or BOQ), unit system, number of units, and the spec settings (`PLY`, `FOAM`, `VENEER`, `POLISH`, `COATS`, `TOP`) that fill every description in the project. The summary shows floor totals, project total, grand total (× number of units), lines to measure, unfilled description fields and open check notes.
 - **BOQ**: floors as tabs, rooms as collapsible sections, and lines. Add a line by typing in a room's search box (code, item, group or room; ↑ ↓ Enter). Switch **Cost Estimate / BOQ** at the top (Cost Estimate is the short priced list; BOQ is the full document); BOQ shows size, variant, the generated description with inline fields, and the reference image. Undo/redo (Ctrl+Z / Ctrl+Shift+Z, or the buttons), filters, **Print / Save as PDF** and **Export Excel** are in the toolbar. Every change is saved automatically ("Saved" in the header).
 - **Library**: browse and edit products, approve draft wording, upload reference images, mark products obsolete, add products with the new-product wizard, import/export the library as JSON, and reset it to the seed.
@@ -72,6 +72,7 @@ PDFs, images and DWG files are not read.
 
 The seed files in `seed/` are the factory-reset source and are never changed by the app.
 
+- **New seed library**: when `seed/library.json` gets a higher `version`, the app adds the new BOQ types and products to each browser's stored library the next time it opens. Existing products and the office's edits are left as they are, so no reset is needed.
 - **Library only**: Library screen → **Reset to seed**. Products you added that are still used on a BOQ line are kept so no project loses its items.
 - **Everything** (all projects and the library): clear this site's data in the browser (for example Chrome: Settings → Privacy and security → Site settings → View permissions and data stored across sites → find the site → Delete data), then reload. The library and the Mamta Verma test project are loaded again on first run. Export any projects you want to keep first.
 
@@ -85,6 +86,7 @@ src/lib/              Business rules as pure functions
   description.ts      Template resolution and inline-field segments
   importCsv.ts        CSV parsing, block matching, room grouping and merging
   wizard.ts           Groups, code validation, next code, wizard template builder
+  libraryUpgrade.ts   Merges a newer seed library into a stored one
   exportXlsx.ts       ExcelJS export (Cost Estimate, BOQ, Summary)
 src/store/            Zustand store and Dexie (IndexedDB) storage
 src/screens/          The five screens

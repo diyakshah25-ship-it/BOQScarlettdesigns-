@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "boqTypes": [
     {
       "code": "FUR",
@@ -12,6 +12,10 @@
     {
       "code": "FIN",
       "name": "Civil Finishes"
+    },
+    {
+      "code": "LND",
+      "name": "Landscape"
     },
     {
       "code": "MEP",
@@ -83,6 +87,10 @@
     {
       "material": "Stone cladding",
       "makes": "Flexstone or equivalent"
+    },
+    {
+      "material": "Pool mosaic tiles",
+      "makes": "Piccolo"
     }
   ],
   "products": [
@@ -1383,6 +1391,311 @@
       "referenceImage": null
     },
     {
+      "code": "FUR-SE-19",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Revolving high back chair (ergonomic)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Admin",
+        "Reception",
+        "Meeting Room"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-19",
+      "varMeaning": "",
+      "template": "1) Revolving chair with Back & Seat: Ply base Construction with High Density foam & high grade Leatherette Upholstery with height adjustment, Providing and supplying a high back chair with ergonomic design, comfortable & aesthetically appealing. The seat shall be made of [__] mm thick hot pressed commercial plywood padded with high resilience polyurethane foam having density [__] kg/m³ and the back shall be made of plywood padded with high resilience polyurethane foam having density [__] kg/m³. The seat and back shall be upholstered with leatherite tapestry [__] mm thick and 535 GSM. The backrest shall be made by keeping the natural curvature of the spine which helps to provide full back support as well as head support. 2) Arm Rest: Wooden Fixed Armrest with leatherite padded, the chair shall be supplied with hard wood with polish cushion arm having leatherite top completely joint with seat & back. 3) Mechanism: Multi Locking synchronized Tilt; For seating durability the chair shall have torsion Bar 360 degree revolving mechanism and tilt tension adjustment which provides back strength for the chair. The pneumatic seat height adjustment for healthy seating, user can adjust seat height up to 100mm with BIFMA standard class-3 gas-lift to suit them using the lever under the seat. 4) Base: Five Star wooden base. 5) Castors: Dual Castors Nylon/ABS finish, The Pedestal should have five legged made of wooden. Base having pitch circle dia. 700 mm fitted with 5 nos. twin wheel castors. The castors of the chair should be injection moulded in black 30% glass filled nylon having self-lubricating property for friction free movement, conforming to ANSI/BIFMA standards. 6) Colour/ shade can be finalized after communication with the indenter prior bid submission.",
+      "slotHints": [
+        "15 mm",
+        "48 kg/m³",
+        "32 kg/m³",
+        "0.7 mm"
+      ],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw), Sheet2 spec - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-20",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Chair with woven jute back",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Meeting Room",
+        "Restaurant"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-20",
+      "varMeaning": "",
+      "template": "Providing and supplying chair with ergonomic design, comfortable & aesthetically appealing, as per the design given by the Architect. The seat shall be made of [__] mm thk plywood padded with high resilience polyurethane foam having density [__] kg/m³, Upholstery Fabric as per the approved shade and sample, and the back shall be made of teakwood frame with woven jute pattern as shown in the design. The backrest shall be made by keeping the natural curvature of the spine which helps to provide full back support.",
+      "slotHints": [
+        "18 mm",
+        "48 kg/m³"
+      ],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw), Sheet2 spec - review",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-21",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Circular sofa",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Lounge"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-21",
+      "varMeaning": "",
+      "template": "Providing and fixing Circular Shape Sofa of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-22",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Dressing chair",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Bedroom",
+        "Cottage"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-22",
+      "varMeaning": "",
+      "template": "Providing and fixing Dressing Chair of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SE-23",
+      "boqType": "FUR",
+      "group": "Seating",
+      "item": "Pool lounger",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Bar",
+        "Deck"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SE-23",
+      "varMeaning": "",
+      "template": "Providing and fixing Pool Lounger of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-14",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Breakfast table",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Living & Dining"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-14",
+      "varMeaning": "",
+      "template": "Providing and fixing Breakfast Table of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-15",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Bar table",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Gazebo Seating",
+        "Lounge"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-15",
+      "varMeaning": "",
+      "template": "Providing and fixing Bar Table of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-16",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Reception table",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Reception"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-16",
+      "varMeaning": "",
+      "template": "Providing and fixing Reception Table of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-TB-17",
+      "boqType": "FUR",
+      "group": "Tables",
+      "item": "Booking table",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Deck"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-TB-17",
+      "varMeaning": "",
+      "template": "Providing and fixing Booking Table of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-10",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Storage unit",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Spa",
+        "Admin"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-10",
+      "varMeaning": "",
+      "template": "Providing and fixing Storage Unit of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-11",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Counter (pantry / restaurant)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Pantry/ Preparation Area",
+        "Restaurant"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-11",
+      "varMeaning": "",
+      "template": "Providing and fixing Counter of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-12",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Bar back preparation counter",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Lounge",
+        "Bar"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-12",
+      "varMeaning": "",
+      "template": "Providing and fixing Bar Back Preparation Counter of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-13",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "Bar counter",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Bar"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-13",
+      "varMeaning": "",
+      "template": "Providing and fixing Bar Counter of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SU-14",
+      "boqType": "FUR",
+      "group": "Storage & units",
+      "item": "TV unit, coffee cum bar & study table",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Suite Room"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SU-14",
+      "varMeaning": "",
+      "template": "Providing and fixing TV Unit, Coffee cum Bar & Study Table of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-KT-03",
+      "boqType": "FUR",
+      "group": "Kitchen",
+      "item": "Pantry platform",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Living & Dining"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-KT-03",
+      "varMeaning": "",
+      "template": "Providing and fixing Pantry Platform of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "FUR-SP-04",
+      "boqType": "FUR",
+      "group": "Special",
+      "item": "Spa bed",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Single Spa"
+      ],
+      "basis": "Count",
+      "cadBlockName": "FUR-SP-04",
+      "varMeaning": "",
+      "template": "Providing and fixing Spa Bed of size: {SIZE} as per design.",
+      "slotHints": [],
+      "source": "Furniture BOQ 21.04.2026 (Nongkhlaw) - name and size only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
       "code": "STR-EW-01",
       "boqType": "STR",
       "group": "Earthwork",
@@ -2040,6 +2353,383 @@
       "template": "Providing and fixing five-course waterproofing treatment with bitumen felt, consisting of second and fourth courses of blown or residual bitumen applied hot at 1.2 kg per sqm for each course, first course of fibre base self bitumen saturated underlay, third course of fibre base self finished felt type 2 grade, and fifth and final course of 6 mm and down size stone grit or pea-sized gravel spread at 0.008 cum/ sqm, including preparation of surface and excluding grading, complete.",
       "slotHints": [],
       "source": "Office BOQ (Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "FIN-FL-05",
+      "boqType": "FIN",
+      "group": "Flooring",
+      "item": "Swimming pool flooring & dado (mosaic)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Swimming Pool"
+      ],
+      "basis": "Area",
+      "cadBlockName": "FIN-FL-05",
+      "varMeaning": "",
+      "template": "Swimming Pool Flooring and Dado: Porcelain Mosaic Tiles (Piccolo Make)",
+      "slotHints": [],
+      "source": "Civil Finishes basic rates 14.04.2026 (Nongkhlaw) - name only; wording needed",
+      "status": "draft",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-01",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Soil work / dressing of soil",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area",
+        "General Resort Area",
+        "Internal Road",
+        "Water Body",
+        "Constructed Wetlands",
+        "Trail Garden",
+        "Sky Deck"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-SL-01",
+      "varMeaning": "",
+      "template": "Soil work / Dressing of soil by making it free of rocks & any other civil debris",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-02",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Garden soil + manure",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area",
+        "General Resort Area",
+        "Constructed Wetlands",
+        "Trail Garden"
+      ],
+      "basis": "Volume",
+      "cadBlockName": "LND-SL-02",
+      "varMeaning": "",
+      "template": "Garden Soil + Manure",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-03",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Shrubbery",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area",
+        "General Resort Area",
+        "Constructed Wetlands",
+        "Trail Garden"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-SL-03",
+      "varMeaning": "",
+      "template": "Shrubbery",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-04",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Lawn",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "General Resort Area"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-SL-04",
+      "varMeaning": "",
+      "template": "Lawn",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-05",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Trees",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area",
+        "General Resort Area",
+        "Constructed Wetlands"
+      ],
+      "basis": "Count",
+      "cadBlockName": "LND-SL-05",
+      "varMeaning": "",
+      "template": "Trees",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-SL-06",
+      "boqType": "LND",
+      "group": "Soft landscape",
+      "item": "Palms",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "General Resort Area"
+      ],
+      "basis": "Count",
+      "cadBlockName": "LND-SL-06",
+      "varMeaning": "",
+      "template": "Palms",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-HL-01",
+      "boqType": "LND",
+      "group": "Hard landscape",
+      "item": "Hardscape: driveway + parking lot",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-HL-01",
+      "varMeaning": "",
+      "template": "Hardscapes (Driveway + Parking Lot)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-HL-02",
+      "boqType": "LND",
+      "group": "Hard landscape",
+      "item": "Trails (lime + surkhi + ramming)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "General Resort Area"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-HL-02",
+      "varMeaning": "",
+      "template": "Trails (lime + surkhi + ramming)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-HL-03",
+      "boqType": "LND",
+      "group": "Hard landscape",
+      "item": "Internal road, cobbled finish",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Internal Road"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-HL-03",
+      "varMeaning": "",
+      "template": "Hardscapes (Soil Ramming + Soling + WBM + PCC + Local Stone Cobbles)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-HL-04",
+      "boqType": "LND",
+      "group": "Hard landscape",
+      "item": "Hardscape: walkways + plazas",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Trail Garden"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-HL-04",
+      "varMeaning": "",
+      "template": "Hardscapes (Walkways + Plazas)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-HL-05",
+      "boqType": "LND",
+      "group": "Hard landscape",
+      "item": "Board walk (RCC)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Constructed Wetlands"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-HL-05",
+      "varMeaning": "",
+      "template": "Board Walk (RCC Planks with RCC Column & Beam)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-WF-01",
+      "boqType": "LND",
+      "group": "Water features",
+      "item": "Water body",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Water Body"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-WF-01",
+      "varMeaning": "",
+      "template": "Water Body (RCC Walls + Tiles + Water Proofing + Pump + Fountain)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-WF-02",
+      "boqType": "LND",
+      "group": "Water features",
+      "item": "HDPE sheet lining",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Constructed Wetlands"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-WF-02",
+      "varMeaning": "",
+      "template": "Lining with HDPE Sheet with thermoplasting / thermofusing joints.",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-WF-03",
+      "boqType": "LND",
+      "group": "Water features",
+      "item": "Sluice valve / gate",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Constructed Wetlands"
+      ],
+      "basis": "Count",
+      "cadBlockName": "LND-WF-03",
+      "varMeaning": "",
+      "template": "Sluice Valve / Gate and allied plumbing",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-IR-01",
+      "boqType": "LND",
+      "group": "Irrigation",
+      "item": "Irrigation",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Parking Area",
+        "General Resort Area",
+        "Constructed Wetlands",
+        "Trail Garden"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-IR-01",
+      "varMeaning": "",
+      "template": "Irrigation",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-FT-01",
+      "boqType": "LND",
+      "group": "Features",
+      "item": "Aesthetical rock works",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Constructed Wetlands"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-FT-01",
+      "varMeaning": "",
+      "template": "Aesthetical Rock Works",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-FT-02",
+      "boqType": "LND",
+      "group": "Features",
+      "item": "Stone boulders + stone chips",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Water Body"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-FT-02",
+      "varMeaning": "",
+      "template": "Stone Boulders + Stone Chips",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-FT-03",
+      "boqType": "LND",
+      "group": "Features",
+      "item": "Feature installation",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Sky Deck"
+      ],
+      "basis": "Count",
+      "cadBlockName": "LND-FT-03",
+      "varMeaning": "Name of the feature, e.g. The Nest",
+      "template": "{VAR} (Feature Installation)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
+      "status": "approved",
+      "referenceImage": null
+    },
+    {
+      "code": "LND-FT-04",
+      "boqType": "LND",
+      "group": "Features",
+      "item": "Sky deck (canopy level deck)",
+      "drawingSymbol": "",
+      "typicalRooms": [
+        "Sky Deck"
+      ],
+      "basis": "Area",
+      "cadBlockName": "LND-FT-04",
+      "varMeaning": "",
+      "template": "Sky Deck (Canopy Level Deck)",
+      "slotHints": [],
+      "source": "Landscape estimate 16.04.2026 (Eco Resort, Nongkhlaw)",
       "status": "approved",
       "referenceImage": null
     },

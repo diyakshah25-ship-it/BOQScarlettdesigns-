@@ -21,7 +21,7 @@ describe('New project dialog', () => {
 
     expect(screen.getByRole('group', { name: 'BOQ type' })).toBeInTheDocument();
     expect(screen.queryByLabelText('Project name')).not.toBeInTheDocument();
-    for (const t of ['Furniture', 'Structure & Civil', 'Civil Finishes', 'MEPF']) {
+    for (const t of ['Furniture', 'Structure & Civil', 'Civil Finishes', 'Landscape', 'MEPF']) {
       expect(screen.getByRole('button', { name: new RegExp(t) })).toBeInTheDocument();
     }
 

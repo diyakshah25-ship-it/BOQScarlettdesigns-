@@ -21,7 +21,7 @@ const BORDER: Partial<ExcelJS.Borders> = {
   right: { style: 'thin', color: { argb: GREY_BORDER } },
 };
 const SPEC_KEYS: SpecKey[] = ['PLY', 'FOAM', 'VENEER', 'POLISH', 'COATS', 'TOP'];
-const TYPE_NAMES = { FUR: 'Furniture', STR: 'Structure & Civil', FIN: 'Civil Finishes', MEP: 'MEPF' } as const;
+const TYPE_NAMES = { FUR: 'Furniture', STR: 'Structure & Civil', FIN: 'Civil Finishes', LND: 'Landscape', MEP: 'MEPF' } as const;
 
 function fill(argb: string): ExcelJS.Fill {
   return { type: 'pattern', pattern: 'solid', fgColor: { argb } };

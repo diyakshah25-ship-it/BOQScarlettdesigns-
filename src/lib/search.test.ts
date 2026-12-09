@@ -9,7 +9,7 @@ describe('product search', () => {
   });
   it('only returns products of the project BOQ type', () => {
     const all = searchProducts(library.products, 'FIN', '', 1000);
-    expect(all.length).toBe(23);
+    expect(all.length).toBe(24);
     expect(all.every((p) => p.boqType === 'FIN')).toBe(true);
   });
   it('hides obsolete products', () => {

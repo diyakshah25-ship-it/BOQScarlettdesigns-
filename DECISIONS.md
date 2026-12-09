@@ -13,6 +13,24 @@ Where the brief left a choice open, the simplest behaviour that keeps the design
 - **No seed wording was changed.** No obvious typos needed fixing. "Springwel" in the FOAM default is a real mattress brand and was left as is.
 - The seed project's rooms use `items` instead of `lines` and have no ids. They are converted on load (ids generated, `null` Nos kept as `null`).
 
+## Library update, December 2026 (seed library version 2)
+
+Sources: *Furniture BOQ* (21.04.2026, Nongkhlaw), *NOK Civil Finishes basic rates* (14.04.2026) and the *Landscape Broad Estimate, Eco Resort Nongkhlaw* (16.04.2026; the with-cost, without-cost and PDF copies hold the same items, so the with-cost workbook was used). 36 products were added (98 → 134). No existing product's wording was changed.
+
+- **New BOQ type LND (Landscape)**, between Civil Finishes and MEPF, with groups Soft landscape (SL), Hard landscape (HL), Water features (WF), Irrigation (IR) and Features (FT). 19 products, wording taken from the estimate's Description column, status approved. Sq.M → Area, Cu.M → Volume, Nos. → Count. Items repeated across the estimate's areas (soil work, shrubbery, irrigation…) are one product each; the areas are listed as typical rooms.
+- **Rates are not stored.** The basic-rates sheet and the estimate carry rates, but the library keeps descriptions only, as decided by the office; rates are entered per line.
+- **Civil Finishes:** 9 of the 10 basic-rate items already exist (FIN-FL-01, FL-02, SN-01, SN-02 for both the granite pantry platform and the quartzite counter, RF-01, WF-01, WF-02, WT-01). The new one, FIN-FL-05 *Swimming pool flooring & dado (mosaic)*, has only the sheet's name as wording and is a draft. Piccolo was added to the brands list.
+- **Furniture:** the 20 items with full descriptions in the BOQ are already in the library (this library was built from the same project), so none were added or changed. Items that appear by name and size only map to existing products where they are clearly the same thing: 2/3 seater sofa → FUR-SE-04, corner table → TB-08, table for 2/4/6 and circular tables → TB-09 (variant = seats), chair(s) → SE-09, breakfast and bar chairs → SE-10, receptionist and admin chairs → SE-07, visitor's chairs → SE-08, admin table → TB-10, pouffe → SE-11, coffee cum bar table → SU-03, wardrobe with luggage rack → SU-01 (its variant), vanity with mirror → SU-04 + MR-01.
+- **14 furniture items with no wording** (circular sofa, dressing chair, pool lounger, breakfast table, bar table, reception table, booking table, storage unit, counter, bar back preparation counter, bar counter, combined TV unit / coffee cum bar / study table, pantry platform, spa bed) were added as **drafts** with only the opening "Providing and fixing <Item> of size: {SIZE} as per design." Their source says "wording needed", so the office can supply the specification and approve them.
+- **Two chair specifications from Sheet2** were added as drafts for review: FUR-SE-19 *Revolving high back chair (ergonomic)* and FUR-SE-20 *Chair with woven jute back*. Line breaks from the sheet were joined, and plywood thicknesses, foam densities and the leatherette thickness became `[__]` slots with the sheet's values as hints, as in the rest of the library. The sofa-bed "Key Features" note on Sheet2 is a supplier's spec sheet, not BOQ wording, and was not used.
+- **Obvious typos fixed in the new wording:**
+  - "Garden Soil + Mannure" → "Garden Soil + Manure" (LND-SL-02).
+  - "lime +surkhi" → "lime + surkhi" (LND-HL-02).
+  - "confirming to ANSI/BIFMA standards" → "conforming to" (FUR-SE-19); also a full stop instead of the comma after "Five Star wooden base" and at the end of item 6.
+  - FUR-SE-20: "…density 48kg/m³ Upholstery Fabric as per the approved shade and sample.  and the back…" → "…density [__] kg/m³, Upholstery Fabric as per the approved shade and sample, and the back…".
+  - "Tree" and "Trees" are one product, *Trees*. "The Nest (Feature Installation)" became `{VAR} (Feature Installation)` with the variant "e.g. The Nest", so the product is not tied to one project.
+- **Existing libraries are upgraded automatically.** When the app opens a stored library older than the seed, it adds the BOQ types, products and brands it is missing (matched by code) and saves it. Nothing already there is changed or removed, so the office's edits and its own products stay. One side effect: a seed product that someone deleted comes back once on upgrade (it can be deleted again).
+
 ## Descriptions
 
 - **Unfilled project-spec slots** (for example the `[__]` in the default `VENEER` and `COATS`) are filled only from the project's Setup values, never from a line's `slotValues`. On a line they show as a highlighted, read-only `[__]` that points to Setup. They are counted once in the project's unfilled-field total, not on every line's "fields to fill" counter.

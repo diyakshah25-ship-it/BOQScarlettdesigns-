@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useStore } from './store';
-import { db, loadAll } from './db';
+import { db, loadAll, saveLibrary } from './db';
+import { seedLibrary } from '../lib/seedData';
 import { normalizeProject } from '../lib/projectIO';
 
 async function freshStore() {
@@ -17,12 +18,30 @@ describe('store', () => {
 
   it('seeds the library and the test project on first run', async () => {
     const s = useStore.getState();
-    expect(s.library.products).toHaveLength(98);
+    expect(s.library.products).toHaveLength(134);
     expect(s.projects).toHaveLength(1);
     expect(s.projects[0].name).toBe('Mamta Verma Residence');
     const stored = await loadAll();
-    expect(stored.library?.products).toHaveLength(98);
+    expect(stored.library?.products).toHaveLength(134);
     expect(stored.projects).toHaveLength(1);
+  });
+
+  it('upgrades a stored version 1 library once, keeping the office edits', async () => {
+    const seed = seedLibrary();
+    const v1 = structuredClone(seed);
+    v1.version = 1;
+    v1.boqTypes = v1.boqTypes.filter((t) => t.code !== 'LND');
+    v1.products = v1.products.filter((p) => p.boqType !== 'LND' && p.code !== 'FUR-SP-04');
+    v1.products.find((p) => p.code === 'FUR-SE-01')!.item = 'Sofa cum bed (office edit)';
+    await saveLibrary(v1);
+    useStore.setState({ ready: false, projects: [], history: {} });
+    await useStore.getState().init();
+    const lib = useStore.getState().library;
+    expect(lib.version).toBe(seed.version);
+    expect(lib.boqTypes.map((t) => t.code)).toEqual(['FUR', 'STR', 'FIN', 'LND', 'MEP']);
+    expect(lib.products).toHaveLength(134);
+    expect(lib.products.find((p) => p.code === 'FUR-SE-01')!.item).toBe('Sofa cum bed (office edit)');
+    expect((await loadAll()).library?.products.some((p) => p.code === 'LND-SL-01')).toBe(true);
   });
 
   it('keeps at least 20 undo steps and redoes them', () => {
@@ -79,6 +98,6 @@ describe('store', () => {
     const codes = useStore.getState().library.products.map((p) => p.code);
     expect(codes).toContain('FUR-SP-90');
     expect(codes).not.toContain('FUR-SP-91');
-    expect(codes).toHaveLength(99);
+    expect(codes).toHaveLength(135);
   });
 });
