@@ -21,6 +21,21 @@ export interface Product {
   source: string;
   status: ProductStatus;
   referenceImage: string | null;
+  /** Extra text tags that mean this product on a drawing (Drawing → BOQ, Method A), e.g. ["SOFA-3"]. */
+  drawingTags?: string[];
+  /** Taught symbol crops for Drawing → BOQ symbol matching (Method C). */
+  symbolSamples?: SymbolSample[];
+}
+
+export interface SymbolSample {
+  id: string;
+  /** Greyscale PNG data URL of the crop, at renderDpi. */
+  imagePng: string;
+  widthPx: number;
+  heightPx: number;
+  renderDpi: number;
+  sourceDrawing: string;
+  createdAt: string;
 }
 
 export interface Line {
@@ -35,6 +50,10 @@ export interface Line {
   slotValues: string[];
   descriptionOverride?: string;
   check: string;
+  /** Set on lines made by Drawing → BOQ. */
+  sourceDrawing?: { fileName: string; page: number; importedAt: string; sessionId?: string };
+  detectionIds?: string[];
+  detectionSummary?: string;
 }
 
 export interface Room {

@@ -12,14 +12,18 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@techstark/opencv-js": "^4.12.0-release.1",
     "dexie": "^4.4.7",
     "exceljs": "^4.4.0",
     "papaparse": "^5.7.1",
+    "pdfjs-dist": "^5.7.284",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -33,6 +37,7 @@
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
+    "pdf-lib": "^1.17.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",

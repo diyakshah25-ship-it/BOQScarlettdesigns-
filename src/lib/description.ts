@@ -4,6 +4,26 @@ const SLOT_TOKEN = '[__]';
 const SENTINEL = '\u0000SPEC_SLOT\u0000';
 const SPEC_KEYS: SpecKey[] = ['PLY', 'FOAM', 'VENEER', 'POLISH', 'COATS', 'TOP'];
 
+/** What a description shows for a spec placeholder whose project value is empty. */
+export const SPEC_BLANKS: Record<SpecKey, string> = {
+  PLY: '[plywood make]',
+  FOAM: '[foam make]',
+  VENEER: '[veneer]',
+  POLISH: '[polish type]',
+  COATS: '[no. of coats]',
+  TOP: '[top material]',
+};
+const BLANK_MARK = '\u0001';
+
+function isEmptySpec(value: string | undefined): boolean {
+  return (value ?? '').trim() === '';
+}
+
+/** The text used for {VAR} when the line has no variant. */
+export function variantBlank(varMeaning: string): string {
+  return varMeaning.trim() ? `[variant: ${varMeaning.trim()}]` : '[variant]';
+}
+
 /** Fill a spec value's own [__] slots from the project's specSlotValues; unfilled ones become a sentinel. */
 function resolveSpecValue(value: string, slotValues: string[] | undefined): string {
   let i = 0;
@@ -33,6 +53,7 @@ export interface DescriptionResult {
 export function countSpecUnfilled(spec: Record<SpecKey, string>, specSlotValues: Record<string, string[]>): number {
   let count = 0;
   for (const key of SPEC_KEYS) {
+    if (isEmptySpec(spec[key])) { count++; continue; }
     const resolved = resolveSpecValue(spec[key] ?? '', specSlotValues?.[key]);
     count += (resolved.match(new RegExp(SENTINEL, 'g')) ?? []).length;
   }
@@ -55,7 +76,7 @@ export function renderDescription(
   for (const key of SPEC_KEYS) {
     const token = `{${key}}`;
     if (!text.includes(token)) continue;
-    const resolved = resolveSpecValue(project.spec[key] ?? '', project.specSlotValues?.[key]);
+    const resolved = isEmptySpec(project.spec[key]) ? SPEC_BLANKS[key] : resolveSpecValue(project.spec[key], project.specSlotValues?.[key]);
     text = text.split(token).join(resolved);
   }
   // Unfilled spec-level slots are counted once per project (Setup), not per line.
@@ -67,8 +88,9 @@ export function renderDescription(
     text = text.split('{SIZE}').join(sizeText);
   }
   if (text.includes('{VAR}')) {
-    const varText = line.variant.trim() !== '' ? line.variant : '[variant]';
-    if (varText === '[variant]') unfilledCount++;
+    const empty = line.variant.trim() === '';
+    const varText = empty ? variantBlank(product.varMeaning) : line.variant;
+    if (empty) unfilledCount++;
     text = text.split('{VAR}').join(varText);
   }
 
@@ -95,7 +117,8 @@ export type DescriptionSegment =
   | { type: 'size'; value: string }
   | { type: 'variant'; value: string; placeholder: string }
   | { type: 'slot'; value: string; hint: string; slotIndex: number }
-  | { type: 'specSlot' };
+  | { type: 'specSlot' }
+  | { type: 'specBlank'; key: SpecKey; label: string };
 
 /** Like renderDescription, but returns segments so the editor can render inline inputs for unfilled fields. */
 export function descriptionSegments(product: Product, project: Pick<Project, 'spec' | 'specSlotValues'>, line: Line): DescriptionSegment[] {
@@ -104,13 +127,13 @@ export function descriptionSegments(product: Product, project: Pick<Project, 'sp
   for (const key of SPEC_KEYS) {
     const token = `{${key}}`;
     if (!text.includes(token)) continue;
-    const resolved = resolveSpecValue(project.spec[key] ?? '', project.specSlotValues?.[key]);
+    const resolved = isEmptySpec(project.spec[key]) ? `${BLANK_MARK}${key}${BLANK_MARK}` : resolveSpecValue(project.spec[key], project.specSlotValues?.[key]);
     text = text.split(token).join(resolved);
   }
 
   const segments: DescriptionSegment[] = [];
   let slotIndex = 0;
-  const pattern = new RegExp(`(\\{SIZE\\}|\\{VAR\\}|\\[__\\]|${SENTINEL})`);
+  const pattern = new RegExp(`(\\{SIZE\\}|\\{VAR\\}|\\[__\\]|${SENTINEL}|${BLANK_MARK}[A-Z]+${BLANK_MARK})`);
   for (const part of text.split(pattern)) {
     if (part === '{SIZE}') {
       segments.push({ type: 'size', value: line.size });
@@ -121,6 +144,9 @@ export function descriptionSegments(product: Product, project: Pick<Project, 'sp
       slotIndex++;
     } else if (part === SENTINEL) {
       segments.push({ type: 'specSlot' });
+    } else if (part.startsWith(BLANK_MARK) && part.endsWith(BLANK_MARK) && part.length > 2) {
+      const key = part.slice(1, -1) as SpecKey;
+      segments.push({ type: 'specBlank', key, label: SPEC_BLANKS[key] });
     } else if (part !== '') {
       segments.push({ type: 'text', value: collapseSpaces(part) });
     }

@@ -23,6 +23,9 @@ function normalizeLine(raw: any): Line {
     check: String(raw.check ?? ''),
   };
   if (typeof raw.descriptionOverride === 'string') line.descriptionOverride = raw.descriptionOverride;
+  if (raw.sourceDrawing && typeof raw.sourceDrawing === 'object') line.sourceDrawing = { ...raw.sourceDrawing };
+  if (Array.isArray(raw.detectionIds)) line.detectionIds = raw.detectionIds.map(String);
+  if (typeof raw.detectionSummary === 'string') line.detectionSummary = raw.detectionSummary;
   return line;
 }
 

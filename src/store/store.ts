@@ -5,8 +5,9 @@ import { seedLibrary, seedProject } from '../lib/seedData';
 import { normalizeProject } from '../lib/projectIO';
 import { upgradeLibrary } from '../lib/libraryUpgrade';
 import { newId } from '../lib/ids';
+import { addToFloor, type GeneratedRoom } from '../drawing/generate';
 
-export type Screen = 'projects' | 'setup' | 'boq' | 'library' | 'import';
+export type Screen = 'projects' | 'setup' | 'boq' | 'drawing' | 'drawingHelp' | 'library' | 'import';
 export type SaveState = 'saved' | 'saving' | 'error';
 
 const HISTORY_LIMIT = 50;
@@ -37,11 +38,15 @@ interface State {
   currentProjectId: string | null;
   screen: Screen;
   history: Record<string, History>;
+  /** Floor the BOQ screen should open on (set by Drawing → BOQ). */
+  boqFloorId: string | null;
 
   init: () => Promise<void>;
   setScreen: (s: Screen) => void;
   openProject: (id: string, screen?: Screen) => void;
-  createProject: (input: NewProjectInput) => string;
+  createProject: (input: NewProjectInput, opts?: { emptySpec?: boolean; open?: boolean }) => string;
+  /** Write Drawing → BOQ rooms into a floor, switch the project to the BOQ (Detailed) stage and open it there. */
+  applyDrawing: (projectId: string, floorId: string, rooms: GeneratedRoom[]) => void;
   duplicateProject: (id: string) => void;
   deleteProject: (id: string) => void;
   importProject: (raw: unknown) => string;
@@ -104,6 +109,7 @@ export const useStore = create<State>((set, get) => {
     currentProjectId: null,
     screen: 'projects',
     history: {},
+    boqFloorId: null,
 
     init: async () => {
       try {
@@ -138,18 +144,35 @@ export const useStore = create<State>((set, get) => {
       set({ currentProjectId: id, screen });
     },
 
-    createProject: (input) => {
+    createProject: (input, opts = {}) => {
       const lib = get().library;
+      // Drawing → BOQ starts with every spec empty: the office defaults only show as hints on Setup.
+      const spec = opts.emptySpec
+        ? { PLY: '', FOAM: '', VENEER: '', POLISH: '', COATS: '', TOP: '' }
+        : { ...lib.projectSpecDefaults };
       const p = normalizeProject({
         ...input,
         preparedBy: 'Scarlett Designs',
-        spec: { ...lib.projectSpecDefaults },
+        spec,
         floors: [{ name: 'Ground Floor', rooms: [] }],
       });
       addProject(p);
-      rememberProject(p.id);
-      set({ currentProjectId: p.id, screen: 'setup' });
+      if (opts.open !== false) {
+        rememberProject(p.id);
+        set({ currentProjectId: p.id, screen: 'setup' });
+      }
       return p.id;
+    },
+
+    applyDrawing: (projectId, floorId, rooms) => {
+      get().updateProject(projectId, (p) => {
+        const floor = p.floors.find((f) => f.id === floorId) ?? p.floors[0];
+        if (!floor) return;
+        addToFloor(floor, rooms);
+        p.stage = 'Detailed';
+      });
+      rememberProject(projectId);
+      set({ currentProjectId: projectId, screen: 'boq', boqFloorId: floorId });
     },
 
     duplicateProject: (id) => {

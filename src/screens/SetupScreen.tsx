@@ -5,6 +5,7 @@ import { formatInr } from '../lib/currency';
 import { allLines } from '../lib/projectIO';
 import { Field } from '../components/ui';
 import { confirmDialog } from '../components/dialogStore';
+import { SPEC_BLANKS } from '../lib/description';
 import type { BoqType, Project, SpecKey, Stage, UnitSystem } from '../types';
 
 const SPEC_KEYS: SpecKey[] = ['PLY', 'FOAM', 'VENEER', 'POLISH', 'COATS', 'TOP'];
@@ -58,7 +59,7 @@ export function SetupScreen({ project }: { project: Project }) {
           <p className="mb-3 text-xs text-slate-500">These fill {'{PLY}'}, {'{FOAM}'} etc. in every description of this project. Fill the [__] fields once here.</p>
           <div className="space-y-4">
             {SPEC_KEYS.map((key) => (
-              <SpecRow key={key} specKey={key} project={project} hints={library.projectSpecHints[key] ?? []} onChange={set} />
+              <SpecRow key={key} specKey={key} project={project} hints={library.projectSpecHints[key] ?? []} officeDefault={library.projectSpecDefaults[key] ?? ''} onChange={set} />
             ))}
           </div>
         </section>
@@ -91,8 +92,8 @@ export function SetupScreen({ project }: { project: Project }) {
   );
 }
 
-function SpecRow({ specKey, project, hints, onChange }: {
-  specKey: SpecKey; project: Project; hints: string[]; onChange: (m: (p: Project) => void, key?: string) => void;
+function SpecRow({ specKey, project, hints, officeDefault, onChange }: {
+  specKey: SpecKey; project: Project; hints: string[]; officeDefault: string; onChange: (m: (p: Project) => void, key?: string) => void;
 }) {
   const text = project.spec[specKey] ?? '';
   const parts = text.split('[__]');
@@ -100,8 +101,17 @@ function SpecRow({ specKey, project, hints, onChange }: {
   return (
     <div className="rounded border border-slate-200 p-3">
       <Field label={SPEC_LABELS[specKey]}>{(id) => (
-        <input id={id} className="input" value={text} onChange={(e) => onChange((p) => { p.spec[specKey] = e.target.value; }, `spec:${specKey}`)} />
+        <input id={id} className="input" value={text} placeholder={officeDefault ? `Office default: ${officeDefault}` : undefined}
+          onChange={(e) => onChange((p) => { p.spec[specKey] = e.target.value; }, `spec:${specKey}`)} />
       )}</Field>
+      {text.trim() === '' && (
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-measure">
+          Empty: descriptions show {SPEC_BLANKS[specKey]}.
+          {officeDefault && (
+            <button type="button" className="text-navy underline" onClick={() => onChange((p) => { p.spec[specKey] = officeDefault; })}>Use office default</button>
+          )}
+        </p>
+      )}
       {parts.length > 1 && (
         <p className="mt-2 leading-8">
           <span className="mr-1 text-xs text-slate-500">Reads as:</span>

@@ -1,4 +1,4 @@
-import { descriptionSegments, renderDescription } from '../lib/description';
+import { descriptionSegments, renderDescription, variantBlank } from '../lib/description';
 import type { Line, Product, Project } from '../types';
 
 function width(value: string, placeholder: string): number {
@@ -44,6 +44,9 @@ export function DescriptionEditor({ product, project, line, onChange, coalesce }
           if (seg.type === 'specSlot') {
             return <span key={i} className="rounded-sm bg-amber-100 px-0.5 text-slate-500" title="Fill this on the Setup screen (project spec)">[__]</span>;
           }
+          if (seg.type === 'specBlank') {
+            return <span key={i} className="rounded-sm bg-amber-100 px-0.5 text-slate-500" title="Fill this once on the Setup screen (project spec)">{seg.label}</span>;
+          }
           if (seg.type === 'size') {
             return (
               <input key={i} aria-label="Size" className={`slot-input font-semibold ${seg.value ? 'filled' : ''}`} placeholder="[size]"
@@ -54,7 +57,7 @@ export function DescriptionEditor({ product, project, line, onChange, coalesce }
           if (seg.type === 'variant') {
             return (
               <input key={i} aria-label={`Variant${seg.placeholder ? ` (${seg.placeholder})` : ''}`} className={`slot-input ${seg.value ? 'filled' : ''}`}
-                placeholder="[variant]" title={seg.placeholder} size={width(seg.value, '[variant]')} value={seg.value}
+                placeholder={variantBlank(seg.placeholder)} title={seg.placeholder} size={width(seg.value, variantBlank(seg.placeholder))} value={seg.value}
                 onChange={(e) => onChange((l) => { l.variant = e.target.value; }, `${coalesce}:variant`)} />
             );
           }

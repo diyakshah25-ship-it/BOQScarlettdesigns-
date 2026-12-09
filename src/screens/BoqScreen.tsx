@@ -33,7 +33,18 @@ export function BoqScreen({ project }: { project: Project }) {
   const redoable = useStore(canRedo);
   const library = useStore((s) => s.library);
   const products = useProducts();
-  const [floorId, setFloorId] = useState<string | undefined>(project.floors[0]?.id);
+  const requestedFloor = useStore((s) => s.boqFloorId);
+  const [floorId, setFloorId] = useState<string | undefined>(
+    project.floors.some((f) => f.id === requestedFloor) ? requestedFloor ?? undefined : project.floors[0]?.id);
+  // A floor asked for from elsewhere (Drawing → BOQ opens the floor it filled): switch to it once, then forget it.
+  const [seenRequest, setSeenRequest] = useState(requestedFloor);
+  if (requestedFloor !== seenRequest) {
+    setSeenRequest(requestedFloor);
+    if (requestedFloor && project.floors.some((f) => f.id === requestedFloor)) setFloorId(requestedFloor);
+  }
+  useEffect(() => {
+    if (requestedFloor) useStore.setState({ boqFloorId: null });
+  }, [requestedFloor]);
   const [filter, setFilter] = useState<Filter>('all');
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [dragRoom, setDragRoom] = useState<number | null>(null);

@@ -99,10 +99,10 @@ describe('description resolution', () => {
     expect(slots.every((s) => s.type === 'slot' && s.value === '')).toBe(true);
   });
 
-  it('empty variant shows [variant]', () => {
+  it('empty variant shows [variant: <meaning>]', () => {
     const sofaBed = products.get('FUR-SE-01')!;
     const { text } = renderDescription(sofaBed, { spec, specSlotValues: {} }, makeLine({ code: 'FUR-SE-01' }));
-    expect(text.startsWith('Providing and fixing [variant] Sofa cum Bed of size: [size].')).toBe(true);
+    expect(text.startsWith('Providing and fixing [variant: Number of seats, e.g. 3 Seater] Sofa cum Bed of size: [size].')).toBe(true);
   });
 
   it('spec [__] are filled from specSlotValues, not from line slots', () => {

@@ -9,7 +9,7 @@ import type { Basis, BoqType, Product } from '../types';
 const STEPS = ['Type & group', 'Details', 'Questions', 'Preview & save'];
 const BASES: Basis[] = ['Count', 'Area', 'Length', 'Volume', 'Weight'];
 
-export function NewProductWizard({ onClose, initialType }: { onClose: () => void; initialType: BoqType }) {
+export function NewProductWizard({ onClose, initialType, onSaved, lockType }: { onClose: () => void; initialType: BoqType; onSaved?: (code: string) => void; lockType?: boolean }) {
   const library = useStore((s) => s.library);
   const upsert = useStore((s) => s.upsertProduct);
   const [step, setStep] = useState(0);
@@ -70,7 +70,7 @@ export function NewProductWizard({ onClose, initialType }: { onClose: () => void
       {step === 0 && (
         <div className="grid grid-cols-3 gap-3">
           <Field label="BOQ type">{(id) => (
-            <select id={id} className="input" value={boqType} onChange={(e) => {
+            <select id={id} className="input" value={boqType} disabled={lockType} onChange={(e) => {
               const t = e.target.value as BoqType;
               setBoqType(t); setGroup(GROUPS[t][0].name); setCodeEdit(null); setAnswers({});
             }}>
@@ -140,7 +140,7 @@ export function NewProductWizard({ onClose, initialType }: { onClose: () => void
         {step < 3 ? (
           <button type="button" className="btn-primary" disabled={!canNext} onClick={next}>Next</button>
         ) : (
-          <button type="button" className="btn-primary" disabled={!canNext || !!codeError} onClick={() => { upsert(product); setSaved(product.code); }}>Save draft product</button>
+          <button type="button" className="btn-primary" disabled={!canNext || !!codeError} onClick={() => { upsert(product); setSaved(product.code); onSaved?.(product.code); }}>Save draft product</button>
         )}
       </div>
     </Modal>
