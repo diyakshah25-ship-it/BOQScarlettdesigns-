@@ -81,6 +81,10 @@ export interface DrawingSession {
   detections: Detection[];
   threshold: number;
   scan: ScanReport | null;
+  /** Page and crop the exact scan and room candidates were made for (see workflow.scanKey). */
+  scanKey?: string;
+  /** Check notes edited on the Review step, by "ROOM|CODE". */
+  rowNotes?: Record<string, string>;
   /** Filled after Generate. */
   projectId?: string;
   floorId?: string;

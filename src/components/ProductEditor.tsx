@@ -6,6 +6,7 @@ import { previewDescription } from '../lib/preview';
 import { imageFileToDataUrl } from './imageResize';
 import { Field, Modal } from './ui';
 import { confirmDialog } from './dialogStore';
+import { TeachFromPdf } from './TeachFromPdf';
 import type { Basis, BoqType, Product, ProductStatus } from '../types';
 
 const BASES: Basis[] = ['Count', 'Area', 'Length', 'Volume', 'Weight'];
@@ -18,6 +19,8 @@ export function ProductEditor({ product, onClose }: { product: Product; onClose:
   const remove = useStore((s) => s.deleteProduct);
   const [draft, setDraft] = useState<Product>(structuredClone(product));
   const [imgError, setImgError] = useState<string | null>(null);
+  const [teaching, setTeaching] = useState(false);
+  const [tagsText, setTagsText] = useState((product.drawingTags ?? []).join(', '));
   const used = usedCodes(projects).has(product.code);
   const codeError = validateCode(draft.code, library.products, product.code);
   const slots = templateSlotCount(draft.template);
@@ -65,6 +68,12 @@ export function ProductEditor({ product, onClose }: { product: Product; onClose:
             onChange={(e) => setField('typicalRooms', e.target.value.split(',').map((s) => s.trim()).filter(Boolean))} />)}</Field>
         <Field label="Source">{(id) => <input id={id} className="input" value={draft.source} onChange={(e) => setField('source', e.target.value)} />}</Field>
         <div className="col-span-3"><Field label="Drawing symbol">{(id) => <input id={id} className="input" value={draft.drawingSymbol} onChange={(e) => setField('drawingSymbol', e.target.value)} />}</Field></div>
+        <div className="col-span-3"><Field label="Drawing tags" hint="Other texts that mean this product on a drawing (Drawing → BOQ), separated by commas, e.g. SOFA-3, S3. Matched exactly, ignoring case.">{(id) => (
+          <input id={id} className="input font-mono" value={tagsText} onChange={(e) => {
+            setTagsText(e.target.value);
+            const tags = [...new Set(e.target.value.split(',').map((t) => t.trim()).filter(Boolean))];
+            setField('drawingTags', tags.length ? tags : undefined);
+          }} />)}</Field></div>
         <div className="col-span-3"><Field label="Variant meaning">{(id) => <input id={id} className="input" value={draft.varMeaning} onChange={(e) => setField('varMeaning', e.target.value)} />}</Field></div>
         <div className="col-span-2">
           <Field label="Template" hint="Placeholders: {SIZE} {VAR} {PLY} {FOAM} {VENEER} {POLISH} {COATS} {TOP}, and [__] for per-line numbers.">{(id) => (
@@ -80,6 +89,26 @@ export function ProductEditor({ product, onClose }: { product: Product; onClose:
           <div className="mb-1 text-xs font-semibold text-slate-600">Preview with sample values</div>
           <p className="text-sm leading-relaxed">{previewDescription({ ...draft, slotHints: draft.slotHints.filter((h) => h.trim()) }, library)}</p>
         </div>
+        <section className="col-span-3 rounded border border-slate-200 p-3" aria-label="Symbol samples">
+          <div className="mb-2 flex items-center gap-2">
+            <h3 className="text-xs font-semibold text-slate-600">Symbol samples ({draft.symbolSamples?.length ?? 0})</h3>
+            <span className="text-xs text-slate-500">Used by Drawing → BOQ to find this symbol on drawings without tags or layers.</span>
+            <button type="button" className="btn btn-sm ml-auto" onClick={() => setTeaching(true)}>Teach from a PDF…</button>
+          </div>
+          {!draft.symbolSamples?.length && <p className="text-xs text-slate-400">No symbol sample yet.</p>}
+          <ul className="flex flex-wrap gap-3">
+            {draft.symbolSamples?.map((sm) => (
+              <li key={sm.id} className="w-36 rounded border border-slate-200 p-1.5 text-xs">
+                <img src={sm.imagePng} alt={`Symbol sample from ${sm.sourceDrawing}`} className="mx-auto h-20 max-w-full object-contain" />
+                <div className="mt-1 truncate" title={sm.sourceDrawing}>{sm.sourceDrawing}</div>
+                <div className="text-slate-500">{sm.widthPx}×{sm.heightPx} px · {sm.renderDpi} DPI</div>
+                <div className="text-slate-500">{new Date(sm.createdAt).toLocaleDateString('en-IN')}</div>
+                <button type="button" className="btn-danger btn-sm mt-1" aria-label={`Delete symbol sample from ${sm.sourceDrawing}`}
+                  onClick={() => setField('symbolSamples', draft.symbolSamples!.filter((x) => x.id !== sm.id))}>Delete</button>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className="col-span-3 flex items-start gap-4">
           {draft.referenceImage
             ? <img src={draft.referenceImage} alt={`Reference for ${draft.item}`} className="h-28 rounded border border-slate-200 object-contain" />
@@ -121,6 +150,10 @@ export function ProductEditor({ product, onClose }: { product: Product; onClose:
           <button type="button" className="btn-primary" disabled={!!codeError} onClick={() => save()}>Save</button>
         </span>
       </div>
+      {teaching && (
+        <TeachFromPdf code={draft.code} onClose={() => setTeaching(false)}
+          onAdd={(sm) => setDraft((d) => ({ ...d, symbolSamples: [...(d.symbolSamples ?? []), sm] }))} />
+      )}
     </Modal>
   );
 }

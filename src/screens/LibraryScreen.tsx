@@ -3,7 +3,7 @@ import { useCurrentProject, useStore } from '../store/store';
 import { GROUPS } from '../lib/wizard';
 import { ProductEditor } from '../components/ProductEditor';
 import { NewProductWizard } from '../components/NewProductWizard';
-import { downloadJson } from '../components/download';
+import { saveFile } from '../components/download';
 import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Library, Product } from '../types';
 
@@ -13,6 +13,9 @@ const STATUS_STYLE: Record<string, string> = {
   pending: 'bg-slate-200 text-slate-700',
   obsolete: 'bg-slate-200 text-slate-500 line-through',
 };
+
+/** Warn before exporting a library file bigger than this. */
+const EXPORT_WARN_BYTES = 20 * 1024 * 1024;
 
 function isLibrary(x: unknown): x is Library {
   const l = x as Library;
@@ -29,6 +32,8 @@ export function LibraryScreen() {
   const [group, setGroup] = useState('ALL');
   const [query, setQuery] = useState('');
   const [showObsolete, setShowObsolete] = useState(false);
+  const [noSample, setNoSample] = useState(false);
+  const setScreen = useStore((s) => s.setScreen);
   const [editing, setEditing] = useState<Product | null>(null);
   const [wizard, setWizard] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -40,8 +45,9 @@ export function LibraryScreen() {
       (type === 'ALL' || p.boqType === type)
       && (group === 'ALL' || p.group === group)
       && (showObsolete || p.status !== 'obsolete')
+      && (!noSample || !p.symbolSamples?.length)
       && (!q || [p.code, p.item, p.group, p.drawingSymbol, ...p.typicalRooms].join(' ').toLowerCase().includes(q)));
-  }, [library.products, type, group, query, showObsolete]);
+  }, [library.products, type, group, query, showObsolete, noSample]);
 
   async function onImport(file: File) {
     setMessage(null);
@@ -54,6 +60,22 @@ export function LibraryScreen() {
       setMessage({ kind: 'ok', text: `Library imported: ${raw.products.length} products.` });
     } catch (e) {
       setMessage({ kind: 'error', text: `Could not import library: ${e instanceof Error ? e.message : String(e)}` });
+    }
+  }
+
+  async function onExport() {
+    setMessage(null);
+    try {
+      // Symbol samples and drawing tags are part of the library, so they travel with the export.
+      const blob = new Blob([JSON.stringify(library, null, 2)], { type: 'application/json' });
+      if (blob.size > EXPORT_WARN_BYTES) {
+        const mb = (blob.size / 1024 / 1024).toFixed(1);
+        const ok = await confirmDialog({ title: 'Large library file', message: `This library export is ${mb} MB, mostly symbol samples and reference images. Large files are slow to share and import. Export anyway?`, confirmLabel: 'Export' });
+        if (!ok) return;
+      }
+      await saveFile(blob, 'boq-library.json');
+    } catch (e) {
+      setMessage({ kind: 'error', text: `Could not export: ${e instanceof Error ? e.message : String(e)}` });
     }
   }
 
@@ -83,9 +105,12 @@ export function LibraryScreen() {
         <label className="flex items-center gap-1.5 pb-1.5 text-xs">
           <input type="checkbox" checked={showObsolete} onChange={(e) => setShowObsolete(e.target.checked)} /> Show obsolete
         </label>
+        <label className="flex items-center gap-1.5 pb-1.5 text-xs">
+          <input type="checkbox" checked={noSample} onChange={(e) => setNoSample(e.target.checked)} /> Products with no symbol sample
+        </label>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary" onClick={() => setWizard(true)}>+ Add product</button>
-          <button type="button" className="btn" onClick={() => downloadJson(library, 'boq-library.json').catch((e) => setMessage({ kind: 'error', text: `Could not export: ${e instanceof Error ? e.message : String(e)}` }))}>Export library JSON</button>
+          <button type="button" className="btn" onClick={() => void onExport()}>Export library JSON</button>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import library JSON…</button>
           <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" aria-label="Import library JSON file"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
@@ -99,7 +124,10 @@ export function LibraryScreen() {
       </div>
       {message && <p role={message.kind === 'error' ? 'alert' : 'status'} className={`mb-3 text-sm ${message.kind === 'error' ? 'text-check' : 'text-green-700'}`}>{message.text}</p>}
 
-      <p className="mb-2 text-xs text-slate-500">{rows.length} products. Click a code to view or edit.</p>
+      <p className="mb-2 flex flex-wrap gap-x-3 text-xs text-slate-500">
+        <span>{rows.length} products. Click a code to view or edit.</span>
+        <button type="button" className="text-navy underline" onClick={() => setScreen('drawingHelp')}>Preparing drawings for Drawing → BOQ</button>
+      </p>
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="bg-navy text-left text-xs uppercase tracking-wide text-white">
@@ -110,6 +138,7 @@ export function LibraryScreen() {
             <th className="px-2 py-2">Source</th>
             <th className="px-2 py-2">Typical rooms</th>
             <th className="px-2 py-2">Drawing symbol</th>
+            <th className="px-2 py-2">Symbol samples</th>
           </tr>
         </thead>
         <tbody>
@@ -121,7 +150,12 @@ export function LibraryScreen() {
               <td className="px-2 py-1.5"><span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[p.status] ?? ''}`}>{p.status}</span></td>
               <td className="px-2 py-1.5 text-xs text-slate-600">{p.source}</td>
               <td className="px-2 py-1.5 text-xs">{p.typicalRooms.join(', ')}</td>
-              <td className="px-2 py-1.5 text-xs text-slate-600">{p.drawingSymbol}</td>
+              <td className="px-2 py-1.5 text-xs text-slate-600">{p.drawingSymbol}{p.drawingTags?.length ? <div className="text-slate-400">Tags: {p.drawingTags.join(', ')}</div> : null}</td>
+              <td className="px-2 py-1.5">
+                {p.symbolSamples?.length
+                  ? <span className="flex items-center gap-1"><img src={p.symbolSamples[0].imagePng} alt="" className="h-8 max-w-14 border border-slate-200 object-contain" /><span className="text-xs text-slate-500">{p.symbolSamples.length}</span></span>
+                  : <span className="text-xs text-slate-400">none</span>}
+              </td>
             </tr>
           ))}
         </tbody>

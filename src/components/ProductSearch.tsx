@@ -2,12 +2,14 @@ import { useId, useMemo, useState } from 'react';
 import { searchProducts } from '../lib/search';
 import type { BoqType, Product } from '../types';
 
-export function ProductSearch({ products, boqType, onPick, label = 'Add line: search code, item, group or room', autoFocus }: {
+export function ProductSearch({ products, boqType, onPick, label = 'Add line: search code, item, group or room', autoFocus, inline }: {
   products: Product[];
   boqType: BoqType;
   onPick: (p: Product) => void;
   label?: string;
   autoFocus?: boolean;
+  /** Show the results in the page flow (inside dialogs and narrow panels) instead of a floating list. */
+  inline?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -48,7 +50,7 @@ export function ProductSearch({ products, boqType, onPick, label = 'Add line: se
         }}
       />
       {open && results.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded border border-slate-300 bg-white shadow-lg">
+        <ul id={listId} role="listbox" className={`${inline ? 'relative max-h-56' : 'absolute z-20 max-h-72 shadow-lg'} mt-1 w-full overflow-auto rounded border border-slate-300 bg-white`}>
           {results.map((p, i) => (
             <li
               key={p.code}
@@ -57,11 +59,11 @@ export function ProductSearch({ products, boqType, onPick, label = 'Add line: se
               aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); pick(p); }}
               onMouseEnter={() => setActive(i)}
-              className={`flex cursor-pointer items-baseline gap-3 px-3 py-1.5 ${i === active ? 'bg-band' : ''}`}
+              className={`flex cursor-pointer items-baseline gap-3 px-3 py-1.5 ${inline ? 'flex-wrap gap-x-2 gap-y-0' : ''} ${i === active ? 'bg-band' : ''}`}
             >
               <span className="w-24 shrink-0 font-mono text-xs text-navy">{p.code}</span>
               <span className="font-medium">{p.item}</span>
-              <span className="ml-auto text-xs text-slate-500">{p.group} · {p.basis}{p.status === 'draft' ? ' · draft' : ''}</span>
+              {!inline && <span className="ml-auto text-xs text-slate-500">{p.group} · {p.basis}{p.status === 'draft' ? ' · draft' : ''}</span>}
             </li>
           ))}
         </ul>

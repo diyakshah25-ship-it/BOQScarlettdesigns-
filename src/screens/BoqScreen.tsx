@@ -14,6 +14,8 @@ import { PrintBoq } from '../components/PrintBoq';
 import { ExportButton } from '../components/ExportButton';
 import { confirmDialog, infoDialog, promptDialog } from '../components/dialogStore';
 import type { Line, Product, Project, Room, Stage } from '../types';
+import { useDrawingStore } from '../drawing/sessionStore';
+import { PlanViewerDialog } from './drawing/PlanViewerDialog';
 
 type Filter = 'all' | 'notes' | 'measure' | 'unfilled' | 'draft';
 
@@ -116,6 +118,10 @@ export function BoqScreen({ project }: { project: Project }) {
           <button type="button" className="btn btn-sm" disabled={!undoable} onClick={undo} title="Undo (Ctrl+Z)">↶ Undo</button>
           <button type="button" className="btn btn-sm" disabled={!redoable} onClick={redo} title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
           <div className="ml-auto flex gap-2">
+            <button type="button" className="btn btn-sm" onClick={() => {
+              useDrawingStore.getState().begin({ kind: 'existing', projectId: project.id, floorId: floor?.id ?? project.floors[0]?.id ?? '' });
+              useStore.getState().setScreen('drawing');
+            }}>Add from drawing (PDF)</button>
             <button type="button" className="btn btn-sm" onClick={() => printBoq()}>Print / Save as PDF</button>
             <ExportButton project={project} />
           </div>
@@ -291,9 +297,11 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
   const amount = lineAmount(line, basis);
   const k = `line:${line.id}`;
   const label = line.label || product?.item || line.code;
+  const [planOpen, setPlanOpen] = useState(false);
 
   return (
     <Fragment>
+      {planOpen && <PlanViewerDialog line={line} onClose={() => setPlanOpen(false)} />}
       <tr className={`border-b border-slate-200 align-top hover:bg-slate-50 ${detailed ? 'border-b-0' : ''}`}>
         <td className="px-2 py-1.5 text-slate-500 tabular-nums">{serial}</td>
         <td className="px-2 py-1.5 font-mono text-xs">
@@ -301,6 +309,10 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
           {product?.status === 'draft' && <div><span className="mt-0.5 inline-block whitespace-nowrap rounded bg-amber-100 px-1 font-sans text-[10px] font-semibold text-amber-800">Draft wording</span></div>}
           {product?.status === 'obsolete' && <div><span className="mt-0.5 inline-block rounded bg-slate-200 px-1 text-[10px] font-semibold text-slate-700">Obsolete</span></div>}
           {line.code !== 'UNMAPPED' && !product && <div className="text-[10px] text-check">Not in library</div>}
+          {line.detectionIds?.length ? (
+            <div><button type="button" className="mt-0.5 whitespace-nowrap font-sans text-[10px] text-navy underline" title={line.detectionSummary}
+              aria-label={`Show line ${serial} on the drawing`} onClick={() => setPlanOpen(true)}>On drawing</button></div>
+          ) : null}
         </td>
         <td className="px-2 py-1">
           <input aria-label={`Item name, line ${serial}`} className="input" value={line.label} placeholder={product?.item}

@@ -8,19 +8,19 @@ import { Field, Modal } from '../components/ui';
 import { downloadJson, safeFileName } from '../components/download';
 import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Stage, UnitSystem } from '../types';
+import { TYPE_CHOICES } from '../lib/boqTypes';
+import { useDrawingStore } from '../drawing/sessionStore';
+import { TIP_TEXT } from '../drawing/helpText';
 
-const TYPE_CHOICES: { code: BoqType; name: string; note: string }[] = [
-  { code: 'FUR', name: 'Furniture', note: 'Loose and built-in furniture, joinery' },
-  { code: 'STR', name: 'Structure & Civil', note: 'Earthwork, concrete, steel, masonry, plaster' },
-  { code: 'FIN', name: 'Civil Finishes', note: 'Flooring, tiles, doors, windows, ceilings' },
-  { code: 'LND', name: 'Landscape', note: 'Soil work, planting, hardscape, water features, irrigation' },
-  { code: 'MEP', name: 'MEPF', note: 'Placeholder: items to be added' },
-];
 
 export function ProjectsScreen() {
   const projects = useStore((s) => s.projects);
   const { openProject, duplicateProject, deleteProject, importProject } = useStore();
   const products = useProducts();
+  const setScreen = useStore((s) => s.setScreen);
+  const drawings = useDrawingStore((s) => s.sessions);
+  const { begin, resume, discard, tipDismissed, dismissTip, loaded: drawingsLoaded } = useDrawingStore();
+  const inProgress = drawings.filter((d) => d.status === 'in-progress').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const [showNew, setShowNew] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -40,8 +40,15 @@ export function ProjectsScreen() {
 
   return (
     <div className="p-6">
+      {drawingsLoaded && !tipDismissed && (
+        <div role="note" className="mb-4 flex items-center gap-3 rounded border border-navy/30 bg-band/50 px-4 py-2 text-sm text-navy">
+          <span className="flex-1">{TIP_TEXT}</span>
+          <button type="button" className="btn btn-sm" onClick={dismissTip}>Dismiss</button>
+        </div>
+      )}
       <div className="mb-4 flex flex-wrap gap-2">
         <button type="button" className="btn-primary" onClick={() => setShowNew(true)}>+ New project</button>
+        <button type="button" className="btn-primary" onClick={() => { begin(null); setScreen('drawing'); }}>New BOQ from drawing (PDF)</button>
         <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import project JSON…</button>
         <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" aria-label="Import project JSON file"
           onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
@@ -61,7 +68,31 @@ export function ProjectsScreen() {
           </tr>
         </thead>
         <tbody>
-          {sorted.length === 0 && (
+          {inProgress.map((d) => (
+            <tr key={d.id} className="border-b border-slate-200 bg-amber-50/60">
+              <td className="px-3 py-2">
+                <button type="button" className="font-semibold text-navy hover:underline" onClick={() => { resume(d.id); setScreen('drawing'); }}>
+                  {d.target?.kind === 'new' ? d.target.name || d.fileName : d.fileName}
+                </button>
+                <div className="text-xs text-slate-500">{d.fileName}</div>
+              </td>
+              <td className="px-3 py-2">{d.target?.kind === 'new' ? d.target.client : projects.find((p) => d.target?.kind === 'existing' && p.id === d.target.projectId)?.client}</td>
+              <td className="px-3 py-2">{d.target?.kind === 'new' ? d.target.boqType : projects.find((p) => d.target?.kind === 'existing' && p.id === d.target.projectId)?.boqType}</td>
+              <td className="px-3 py-2 font-semibold text-measure">Drawing in progress</td>
+              <td className="px-3 py-2">{new Date(d.updatedAt).toLocaleString('en-IN')}</td>
+              <td className="px-3 py-2 text-right text-slate-500">step {d.step + 1} of 6</td>
+              <td className="px-3 py-2">
+                <div className="flex justify-end gap-1">
+                  <button type="button" className="btn btn-sm" onClick={() => { resume(d.id); setScreen('drawing'); }}>Resume</button>
+                  <button type="button" className="btn-danger btn-sm" onClick={async () => {
+                    const ok = await confirmDialog({ title: 'Discard drawing', message: `Discard the drawing "${d.fileName}" and everything done on it? Taught symbols stay in the library.`, confirmLabel: 'Discard', danger: true });
+                    if (ok) void discard(d.id);
+                  }}>Discard</button>
+                </div>
+              </td>
+            </tr>
+          ))}
+          {sorted.length === 0 && inProgress.length === 0 && (
             <tr><td colSpan={7} className="px-3 py-6 text-center text-slate-500">No projects yet. Create one to start.</td></tr>
           )}
           {sorted.map((p) => (
@@ -81,7 +112,11 @@ export function ProjectsScreen() {
                   <button type="button" className="btn btn-sm" onClick={() => downloadJson(p, `${safeFileName(p.name)}.boq.json`).catch((e) => setError(`Could not export: ${e instanceof Error ? e.message : String(e)}`))}>Export JSON</button>
                   <button type="button" className="btn-danger btn-sm" onClick={async () => {
                     const ok = await confirmDialog({ title: 'Delete project', message: `Delete project "${p.name}"? This cannot be undone. Export it first if you may need it.`, confirmLabel: 'Delete project', danger: true });
-                    if (ok) deleteProject(p.id);
+                    if (ok) {
+                      deleteProject(p.id);
+                      // The drawings this project was made from go too (they were kept for the line plan view).
+                      for (const d of drawings) if (d.status === 'done' && d.projectId === p.id) void discard(d.id);
+                    }
                   }}>Delete</button>
                 </div>
               </td>

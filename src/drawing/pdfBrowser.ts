@@ -50,14 +50,14 @@ export function matchDpi(page: PDFPageProxy): number {
   return Math.max(vp.width, vp.height) > MAX_SIDE_PX ? LARGE_PAGE_DPI : MATCH_DPI;
 }
 
-export async function renderToCanvas(page: PDFPageProxy, scale: number, canvas: HTMLCanvasElement | OffscreenCanvas = document.createElement('canvas')) {
+export async function renderToCanvas(page: PDFPageProxy, scale: number, canvas: HTMLCanvasElement = document.createElement('canvas')) {
   const viewport = page.getViewport({ scale });
   canvas.width = Math.ceil(viewport.width);
   canvas.height = Math.ceil(viewport.height);
   const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvas: canvas as HTMLCanvasElement, canvasContext: ctx, viewport }).promise;
+  await page.render({ canvas, canvasContext: ctx, viewport }).promise;
   return { canvas, viewport, ctx };
 }
 

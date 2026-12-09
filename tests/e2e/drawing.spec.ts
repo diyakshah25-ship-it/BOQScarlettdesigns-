@@ -1,0 +1,109 @@
+import { expect, test, type Request } from '@playwright/test';
+import ExcelJS from 'exceljs';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { makeTagged } from '../fixtures/make-fixtures';
+
+test('Drawing to BOQ: six steps on tagged.pdf, BOQ editor result and xlsx export', async ({ page }, testInfo) => {
+  // The drawing must never leave the browser: record every request the page makes.
+  const requests: Request[] = [];
+  page.on('request', (r) => requests.push(r));
+
+  // A plain temporary path: Playwright's output folder name would carry the test title.
+  const pdfPath = join(await mkdtemp(join(tmpdir(), 'boq-e2e-')), 'tagged.pdf');
+  await writeFile(pdfPath, await makeTagged());
+
+  await page.goto('/');
+  const start = page.getByRole('button', { name: 'New BOQ from drawing (PDF)' });
+  await expect(start).toBeInViewport();
+  await expect(page.getByRole('button', { name: /Drawing → BOQ/ })).toBeVisible();
+  await expect(page.getByText("New: upload a floor plan PDF and get a BOQ from your library symbols.")).toBeVisible();
+  await start.click();
+
+  // Step 1 · Upload
+  await expect(page.getByText('How this step works')).toBeVisible();
+  await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+  await expect(page.getByText('1 page', { exact: false })).toBeVisible();
+  await page.getByLabel('Project name').fill('Tagged plan test');
+  await page.getByLabel('Client').fill('Test client');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 2 · Page & area
+  await expect(page.getByText('Found 5 code tags. Exact counting available.')).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 3 · Rooms: the two room labels, and no title block or scale note
+  await expect(page.getByLabel('Name of LIVING ROOM')).toBeVisible();
+  await expect(page.getByLabel('Name of BEDROOM 1')).toBeVisible();
+  await expect(page.getByLabel(/SCALE/)).toHaveCount(0);
+  await expect(page.getByLabel(/GROUND FLOOR PLAN/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 4 · Symbols
+  await expect(page.getByText(/5 exact · .* 0 likely · .* 0 to check · .* 1 not in library/)).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 5 · Review
+  const rows = page.locator('table tbody tr');
+  await expect(rows).toHaveCount(3);
+  const row = (code: string) => rows.filter({ has: page.locator(`select[aria-label^="Code for ${code}"]`) });
+  await expect(row('FUR-SE-04').locator('td').nth(3)).toHaveText('2');
+  await expect(row('FUR-TB-01').locator('td').nth(3)).toHaveText('1');
+  await expect(row('FUR-SU-01').locator('td').nth(3)).toHaveText('2');
+  await expect(row('FUR-SU-01').getByLabel(/Check note/)).toHaveValue(/Measure from drawing/);
+  const nil = page.getByRole('region', { name: 'Not in library' });
+  await expect(nil.getByText('Not in library (1)')).toBeVisible();
+  await expect(nil.getByText(/XX-99/)).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 6 · Generate
+  await page.getByRole('button', { name: 'Generate BOQ', exact: true }).click();
+
+  // BOQ editor at that floor, BOQ (Detailed) stage, blanks visible
+  await expect(page.getByRole('heading', { name: /BOQ — Tagged plan test/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'BOQ', pressed: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '▾ LIVING ROOM' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '▾ BEDROOM 1' })).toBeVisible();
+  await expect(page.getByText('[plywood make]').first()).toBeVisible();
+  await expect(page.getByText('Measure from drawing').first()).toBeVisible();
+  await expect(page.getByText(/XX-99/)).toHaveCount(0);
+
+  // The line links back to the drawing (read-only plan view)
+  await page.getByRole('button', { name: /Show line 1 on the drawing/ }).click();
+  await expect(page.getByText(/symbols? highlighted/)).toBeVisible();
+  await page.getByRole('button', { name: 'Close' }).last().click();
+
+  // Excel export
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Export Excel/ }).click()]);
+  const xlsxPath = testInfo.outputPath('boq.xlsx');
+  await download.saveAs(xlsxPath);
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(xlsxPath);
+  // The Detailed export lists lines by item name, with the description in the row below.
+  const library = JSON.parse(await readFile('seed/library.json', 'utf8')) as { products: { code: string; item: string }[] };
+  const item = (code: string) => library.products.find((p) => p.code === code)!.item;
+  const ws = wb.getWorksheet('Ground Floor')!;
+  const text = (v: unknown): string => (v == null ? '' : typeof v === 'object' && v && 'richText' in v ? (v as { richText: { text: string }[] }).richText.map((t) => t.text).join('') : String(v));
+  const sheet: string[][] = [];
+  ws.eachRow((r) => sheet.push((r.values as unknown[]).slice(1).map(text)));
+  const lineOf = (code: string) => {
+    const i = sheet.findIndex((r) => r[1] === item(code));
+    expect(i, `${code} in the export`).toBeGreaterThan(-1);
+    return { row: sheet[i], description: sheet[i + 1][1] };
+  };
+  expect(lineOf('FUR-SE-04').row[3]).toBe('2');
+  expect(lineOf('FUR-TB-01').row[3]).toBe('1');
+  expect(lineOf('FUR-SU-01').row[3]).toBe('MEASURE');
+  expect(lineOf('FUR-SE-04').description).toContain('[plywood make]');
+  expect(lineOf('FUR-SE-04').description).toContain('[size]');
+  expect(sheet.some((r) => r.join('|').includes('XX-99'))).toBe(false);
+
+  // No request went anywhere but the local app, and none carried a body (the PDF was never uploaded).
+  const origin = new URL(page.url()).origin;
+  for (const r of requests) {
+    const url = r.url();
+    expect(url.startsWith(origin) || url.startsWith('blob:') || url.startsWith('data:'), url).toBe(true);
+    expect(r.postDataBuffer()?.length ?? 0, `${r.method()} ${url}`).toBe(0);
+  }
+});

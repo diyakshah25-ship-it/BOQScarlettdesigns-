@@ -101,8 +101,37 @@ Sources: *Furniture BOQ* (21.04.2026, Nongkhlaw), *NOK Civil Finishes basic rate
 
 - Printing renders a separate print-only table in the 7.1 or 7.2 layout (all floors, one per page, then the totals), rather than printing the editor with its inputs.
 
+## Drawing → BOQ (December 2026)
+
+Changes to the original brief (`CODEX_PROMPT.md`), as the feature brief asks:
+
+- **Section 6.5** said "Do not attempt to read PDFs". PDF reading is now in scope, through Drawing → BOQ only. The CSV import is unchanged.
+- **Section 12** listed reading PDF/DWG/image drawings as out of scope. PDF is now in scope. DWG files and photos stay out of scope.
+
+Choices made where the feature brief left room:
+
+- **Not in library** lists code-shaped text or layers that are not eligible library codes (no such code, obsolete, or another BOQ type, with the reason) and symbols the designer marks by hand with "Mark not in library". In `tagged.pdf`, `XX-99` is listed there but never counted, which is how "XX-99 is ignored" is met. Taught-symbol matching never reports unknown shapes, as the brief requires.
+- A "Not in library" symbol given a code (assigned, or after adding a new product) becomes an accepted detection with status *reviewed*. An amber match the designer accepts also shows as *reviewed* in the status mix (e.g. "3 likely, 1 reviewed").
+- The match threshold slider only hides or shows matches: matching keeps everything scoring 0.60 or more, so moving the slider does not need another run. Matches under the threshold are never counted.
+- Exact detections (tags, layers) win over symbol matches at the same spot. Of two products claiming one spot, the higher score is kept and the other is recorded as the runner-up.
+- On Review, rows are edited through their detections: changing a row's room or code moves or recodes all its symbols, and ✕ rejects them. Nos is always the number of accepted symbols, so it is not typed here (it can be changed in the BOQ afterwards). Check notes can be edited and are written to the lines.
+- Generated rooms go into the chosen floor: lines join a room with the same name (ignoring case), otherwise a new room is added. Symbols with no room label within 40% of the page width go to `UNASSIGNED`.
+- A new project is created only at the Generate step, so abandoned drawings leave no empty projects. Its stage is BOQ (Detailed), with all six specifications empty.
+- Changing the page or plan area after step 2 finds rooms and symbols again (earlier choices on that drawing are cleared). Changing the BOQ type does the same.
+- Finished drawings are kept in IndexedDB so **On drawing** can show a line's symbols later. Deleting the project deletes its drawings. Discarding a drawing in progress deletes the stored PDF; taught symbols stay in the library.
+- Password-protected PDFs cannot be opened at all, so they are stopped at step 1 with the "no vector drawing data" message and a password note, instead of at step 2. PDFs with no vector paths (scans) are stopped at step 2.
+- Symbol samples are greyscale PNGs cut from the page as rendered for matching (150 DPI, or 100 DPI for very large pages, with the colour filter applied if one is set). A sample taught at another DPI is scaled to match.
+- The step 6 help text says "The BOQ opens in Detailed view", as worded in the brief; in this app the Detailed stage is labelled **BOQ**.
+
+Performance and engine notes:
+
+- pdf.js (worker build) and OpenCV.js are loaded only when the feature is used. OpenCV runs in classic Web Workers (its loader does not work in module workers); matching is shared across up to 4 workers (one per spare core).
+- Matching is coarse-to-fine: every orientation and scales 0.8–1.25 (0.1 apart) are matched on a page downscaled so the template's short side is about 12 px (with lines thickened first so they survive), then each candidate is re-scored at full resolution at the nearest 0.05 scale and its neighbours.
+- Measured in this build's cloud container (2.3 GHz Xeon, 4 cores) on a synthetic A1 page at 150 DPI with 30 taught samples, 400 placed symbols and 120 long lines: 16 s with 4 workers, including OpenCV start-up (40 s on one core). This was not measured on a 2021 MacBook Air; its cores are generally faster, so it should be within the 20 s target, but please confirm on a real office drawing.
+- Cancel stops the workers outright (matching inside a worker cannot be interrupted part-way); nothing from the cancelled run is kept.
+
 ## Stack
 
-- React 18 (pinned), with current Vite, TypeScript, Tailwind CSS 4, Zustand, Dexie, ExcelJS, Papa Parse, Vitest and React Testing Library.
+- React 18 (pinned), with current Vite, TypeScript, Tailwind CSS 4, Zustand, Dexie, ExcelJS, Papa Parse, Vitest and React Testing Library. Drawing → BOQ adds pdfjs-dist and @techstark/opencv-js (both lazy-loaded), and pdf-lib, @napi-rs/canvas and Playwright for tests only.
 - ExcelJS is loaded only when exporting, to keep the first load small.
 - `npm audit` reports moderate advisories in the `uuid` copy bundled inside ExcelJS (the affected functions are not used by the export). The only "fix" offered is downgrading ExcelJS to 3.x, which would lose features, so it was left.

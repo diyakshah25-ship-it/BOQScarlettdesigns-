@@ -6,12 +6,17 @@ import { BoqScreen } from './screens/BoqScreen';
 import { LibraryScreen } from './screens/LibraryScreen';
 import { ImportScreen } from './screens/ImportScreen';
 import { DialogHost } from './components/DialogHost';
+import { DrawingScreen } from './screens/drawing/DrawingScreen';
+import { DrawingHelpScreen } from './screens/DrawingHelpScreen';
+import { useDrawingStore } from './drawing/sessionStore';
+import { PREPARING_TITLE } from './drawing/helpText';
 import { stageLabel } from './lib/format';
 
-const NAV: { id: Screen; label: string; needsProject: boolean }[] = [
+const NAV: { id: Screen; label: string; needsProject: boolean; tag?: string }[] = [
   { id: 'projects', label: 'Projects', needsProject: false },
   { id: 'setup', label: 'Setup', needsProject: true },
   { id: 'boq', label: 'BOQ', needsProject: true },
+  { id: 'drawing', label: 'Drawing → BOQ', needsProject: false, tag: 'PDF' },
   { id: 'library', label: 'Library', needsProject: false },
   { id: 'import', label: 'Import', needsProject: true },
 ];
@@ -22,6 +27,7 @@ export default function App() {
 
   useEffect(() => {
     void init();
+    void useDrawingStore.getState().load();
   }, [init]);
 
   if (!ready) {
@@ -44,11 +50,20 @@ export default function App() {
                   type="button"
                   disabled={disabled}
                   aria-current={screen === n.id ? 'page' : undefined}
-                  onClick={() => setScreen(n.id)}
+                  onClick={() => {
+                    if (n.id === 'drawing') {
+                      // Continue the drawing in progress, or start a new one.
+                      const d = useDrawingStore.getState();
+                      const active = d.sessions.find((x) => x.id === d.activeId);
+                      if (!active || active.status === 'done') d.begin(null);
+                    }
+                    setScreen(n.id);
+                  }}
                   className={`w-full rounded px-3 py-2 text-left text-sm ${screen === n.id ? 'bg-white font-semibold text-navy' : 'hover:bg-white/10'} disabled:cursor-not-allowed disabled:opacity-40`}
                   title={disabled ? 'Open a project first' : undefined}
                 >
                   {n.label}
+                  {n.tag && <span className={`ml-1.5 rounded px-1 py-px text-[10px] font-bold ${screen === n.id ? 'bg-navy text-white' : 'bg-white/20'}`}>{n.tag}</span>}
                 </button>
               </li>
             );
@@ -65,7 +80,7 @@ export default function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="no-print flex items-center justify-between border-b border-slate-200 px-6 py-2">
-          <h1 className="text-lg font-semibold text-navy">{NAV.find((n) => n.id === screen)?.label}{project && screen !== 'projects' && screen !== 'library' ? ` — ${project.name}` : ''}</h1>
+          <h1 className="text-lg font-semibold text-navy">{screen === 'drawingHelp' ? PREPARING_TITLE : NAV.find((n) => n.id === screen)?.label}{project && !['projects', 'library', 'drawing', 'drawingHelp'].includes(screen) ? ` — ${project.name}` : ''}</h1>
           <span role="status" aria-live="polite" className={`text-xs ${saveState === 'error' ? 'text-check' : 'text-slate-500'}`}>
             {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : 'Not saved'}
           </span>
@@ -80,7 +95,9 @@ export default function App() {
           {screen === 'boq' && project && <BoqScreen project={project} />}
           {screen === 'library' && <LibraryScreen />}
           {screen === 'import' && project && <ImportScreen project={project} />}
+          {screen === 'drawingHelp' && <DrawingHelpScreen />}
         </main>
+        {screen === 'drawing' && <DrawingScreen />}
       </div>
     </div>
   );
