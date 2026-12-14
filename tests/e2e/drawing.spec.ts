@@ -3,7 +3,7 @@ import ExcelJS from 'exceljs';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { makeTagged } from '../fixtures/make-fixtures';
+import { makeTagged, makeUntagged } from '../fixtures/make-fixtures';
 import { SAFARI_GAPS } from './safari-gaps';
 
 test('Drawing to BOQ: six steps on tagged.pdf, BOQ editor result and xlsx export', async ({ page }, testInfo) => {
@@ -161,3 +161,50 @@ test('Safari: pages are read without the stream and Map features Safari lacks', 
   await expect(page.getByLabel('Name of LIVING ROOM')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+for (const safari of [false, true]) {
+  test(`Symbols step: teach one chair and find all six${safari ? ' (Safari mode)' : ''}`, async ({ page }) => {
+    if (safari) await page.addInitScript(SAFARI_GAPS);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const pdfPath = join(await mkdtemp(join(tmpdir(), 'boq-e2e-')), 'untagged.pdf');
+    await writeFile(pdfPath, await makeUntagged());
+
+    await page.goto('/');
+    await page.getByRole('button', { name: 'New BOQ from drawing (PDF)' }).click();
+    await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+    await expect(page.getByAltText('Page 1')).toBeVisible();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByText('No tags or layers found. You will need to teach symbols in step 4.')).toBeVisible();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByLabel('Name of DINING ROOM')).toBeVisible();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+    // Step 4: nothing found until a symbol is taught.
+    await page.getByRole('button', { name: 'Find matches' }).click();
+    await expect(page.getByText('No symbols have been taught for this BOQ type yet.', { exact: false })).toBeVisible();
+
+    // Teach: drag a box around the first chair (PDF box 140–182 × 494–536 on a 600 × 700 page).
+    await page.getByRole('radio', { name: 'Teach symbol' }).click();
+    const plan = page.getByTestId('plan').locator('img');
+    await expect(plan).toBeVisible();
+    const b = (await plan.boundingBox())!;
+    const at = (x: number, y: number) => [b.x + (x / 600) * b.width, b.y + ((700 - y) / 700) * b.height] as const;
+    const [x1, y1] = at(140, 536), [x2, y2] = at(182, 494);
+    await page.mouse.move(x1, y1); await page.mouse.down(); await page.mouse.move(x2, y2, { steps: 5 }); await page.mouse.up();
+    await expect(page.getByAltText('Taught symbol')).toBeVisible();
+    await page.getByPlaceholder(/library code for this symbol/).fill('FUR-SE-01');
+    await page.getByRole('option').first().click();
+    await expect(page.getByText('Symbol saved to FUR-SE-01', { exact: false })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Find matches' }).click();
+    await expect(page.getByText(/Found 6 matches at the current threshold/)).toBeVisible({ timeout: 60000 });
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    // Review: all six counted as FUR-SE-01 and nothing from the round table. The three lower chairs are
+    // further from the only room label than the room limit (0.4 × page width), so they are left unassigned.
+    await expect(page.getByRole('row', { name: /^DINING ROOM FUR-SE-01 .* 3 Nos 3 likely/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /^UNASSIGNED FUR-SE-01 .* 3 Nos 3 likely/ })).toBeVisible();
+    await expect(page.getByRole('row')).toHaveCount(3);
+    expect(errors).toEqual([]);
+  });
+}
