@@ -83,7 +83,7 @@ Six steps, saved as you go (a half-done drawing shows on Projects as "Drawing in
 
 1. **Upload**: one PDF, up to 50 MB. Remove the pages you don't need with the × on their thumbnails (Restore brings one back); removed pages are not offered at step 2. Choose a new project (BOQ type, name, client, units) or a floor of an existing project.
 2. **Page & area**: pick the page, draw a box round the plan to leave out the title block and notes, and optionally pick the furniture colour. The app says whether it found code tags or library layers.
-3. **Rooms**: tick the room names found on the drawing, fix spellings, merge, or click the plan to add one.
+3. **Rooms**: tick the room names found on the drawing, fix spellings, merge, or click the plan to add one. A furniture name taken for a room (KING SIZE BED, SIDE TABLE) has **Furniture…**: pick its library product and the label becomes a drawing tag on that product, so every copy on the plan, and on later drawings, is counted exactly; or mark it as not in the library. Labels split into words or written on two or three lines are read as one.
 4. **Symbols**: every find is drawn on the plan (green exact, blue likely, amber check, red not in library). Teach a symbol by boxing one example and choosing its code, then **Find matches**. Accept, reject, change code or room, or box-select many; keys A, R, N.
 5. **Review**: the lines before anything is written, with the **Not in library** panel (assign a code, add a new product, or ignore).
 6. **Generate BOQ**: writes one line per code per room and opens the BOQ editor at that floor, at the BOQ stage.

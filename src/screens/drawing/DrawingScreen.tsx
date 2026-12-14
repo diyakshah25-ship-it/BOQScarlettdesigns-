@@ -51,7 +51,8 @@ export function DrawingScreen() {
     try {
       if (step === 1) {
         // Find exact symbols (tags and layers) and room names for this page and plan area, unless already done.
-        const key = `${scanKey(session)}|${boqType}`;
+        // "labels2": rooms and tags read with labels joined across words and lines (December 2026).
+        const key = `${scanKey(session)}|${boqType}|labels2`;
         if (session.scanKey !== key) {
           const data = await getPageData(session.id, session.page);
           const exact = scanExact(data, library.products, boqType, session.crop);

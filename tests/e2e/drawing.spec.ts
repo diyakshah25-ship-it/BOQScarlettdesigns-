@@ -208,3 +208,56 @@ for (const safari of [false, true]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('Rooms step: furniture names taken for rooms are linked to library products and counted', async ({ page }) => {
+  const { PDFDocument, StandardFonts } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const p = doc.addPage([800, 600]);
+  p.drawRectangle({ x: 40, y: 40, width: 700, height: 500, borderWidth: 1 });
+  p.drawText('BEDROOM', { x: 300, y: 500, size: 16, font });
+  for (const x of [120, 560]) { // two side tables, each labelled on two lines
+    p.drawRectangle({ x, y: 300, width: 40, height: 40, borderWidth: 1 });
+    p.drawText('SIDE', { x: x + 4, y: 322, size: 8, font });
+    p.drawText('TABLE', { x: x + 4, y: 312, size: 8, font });
+  }
+  p.drawRectangle({ x: 250, y: 250, width: 200, height: 180, borderWidth: 1 });
+  p.drawText('KING SIZE BED', { x: 300, y: 340, size: 8, font });
+  const pdfPath = join(await mkdtemp(join(tmpdir(), 'boq-e2e-')), 'labelled.pdf');
+  await writeFile(pdfPath, await doc.save());
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New BOQ from drawing (PDF)' }).click();
+  await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('No tags or layers found.', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 3: the furniture labels come up as rooms ("SIDE" over "TABLE" read as one).
+  await expect(page.getByLabel('Name of SIDE TABLE')).toHaveCount(2);
+  await expect(page.getByLabel('Name of KING SIZE BED')).toBeVisible();
+  await page.getByRole('button', { name: 'SIDE TABLE is furniture' }).first().click();
+  await page.getByPlaceholder(/library code for this label/).fill('FUR-TB-08');
+  await page.getByRole('dialog').getByRole('option').first().click();
+  await expect(page.getByText('"SIDE TABLE" is now a drawing tag of FUR-TB-08: 2 found on this plan.', { exact: false })).toBeVisible();
+  await expect(page.getByLabel('Name of SIDE TABLE')).toHaveCount(0);
+  await page.getByRole('button', { name: 'KING SIZE BED is furniture' }).click();
+  await page.getByRole('button', { name: 'It is not in the library' }).click();
+  await expect(page.getByLabel('Name of KING SIZE BED')).toHaveCount(0);
+  await expect(page.getByLabel('Name of BEDROOM')).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // Step 4 and 5: two exact side tables in the bedroom; the bed waits under Not in library.
+  await expect(page.getByText(/2 exact/)).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('row', { name: /^BEDROOM FUR-TB-08 .* 2 Nos/ })).toBeVisible();
+  await expect(page.getByText('Not in library (1)')).toBeVisible();
+
+  // The label is now a drawing tag in the library: the same drawing again is counted at step 2.
+  await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'New BOQ from drawing (PDF)' }).click();
+  await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('Found 2 code tags. Exact counting available.')).toBeVisible();
+});

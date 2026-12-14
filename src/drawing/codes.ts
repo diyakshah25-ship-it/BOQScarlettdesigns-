@@ -27,6 +27,11 @@ export interface TagIndex {
   lookup(text: string): TagResult;
 }
 
+/** How drawing tags are compared: capitals, with runs of spaces (and spaces around / and -) made one. */
+export function tagKey(text: string): string {
+  return text.trim().toUpperCase().replace(/\s*([/-])\s*/g, '$1').replace(/\s+/g, ' ');
+}
+
 /**
  * Method A lookup. Exact (case-insensitive) matches only, no fuzzy matching:
  * - a full library code (FUR-SE-04),
@@ -39,7 +44,7 @@ export function buildTagIndex(products: Product[], boqType: BoqType): TagIndex {
   const aliases = new Map<string, string>();
   for (const p of eligibleProducts(products, boqType)) {
     for (const t of p.drawingTags ?? []) {
-      const k = t.trim().toUpperCase();
+      const k = tagKey(t);
       if (k && !aliases.has(k)) aliases.set(k, p.code);
     }
   }
@@ -47,7 +52,7 @@ export function buildTagIndex(products: Product[], boqType: BoqType): TagIndex {
     lookup(text: string): TagResult {
       const t = text.trim().toUpperCase();
       if (!t) return null;
-      const alias = aliases.get(t);
+      const alias = aliases.get(tagKey(t));
       if (alias) return { kind: 'code', code: alias };
       let full: string | null = null;
       if (FULL_CODE.test(t)) full = t;

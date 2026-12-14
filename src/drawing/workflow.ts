@@ -3,7 +3,8 @@ import { newId } from '../lib/ids';
 import type { BoqType, Product, Project, UnitSystem } from '../types';
 import { combineWithExact, countTags, detectLayers, detectTags, libraryLayerNames, mergeExact, statusForScore, suppress } from './detect';
 import { countable, checkNote, detectionSummary, UNASSIGNED } from './generate';
-import { normBox } from './geometry';
+import { iou, normBox } from './geometry';
+import { tagKey } from './codes';
 import type { RawHit } from './matcher';
 import type { PageData } from './pdfRead';
 import { LIKELY_SCORE, type BBox, type Detection, type DrawingSession, type DrawingTarget, type RoomLabel } from './types';
@@ -160,6 +161,24 @@ export function warnings(dets: Detection[], rooms: RoomLabel[], products: Map<st
     unassigned: counted.filter((d) => !d.roomId || !rooms.some((r) => r.id === d.roomId && r.confirmed)).length,
     notInLibrary: notInLibrary(visible).length,
   };
+}
+
+/**
+ * A label taken for a room is furniture: rooms with that name go, and each place the label is on the plan
+ * becomes a symbol, exact for `code`, or "not in library" without one. With no place found, the room's point is used.
+ */
+export function markFurniture(s: DrawingSession, room: RoomLabel, boxes: BBox[], code: string | null): void {
+  const key = tagKey(room.name);
+  const gone = s.rooms.filter((r) => tagKey(r.name) === key || r.id === room.id);
+  s.rooms = s.rooms.filter((r) => !gone.includes(r));
+  const places = boxes.length ? boxes : gone.map((r): BBox => [r.x - 4, r.y - 4, r.x + 4, r.y + 4]);
+  for (const bbox of places) {
+    const same = s.detections.find((d) => d.method === 'A' && iou(d.bbox, bbox) > 0.8);
+    if (same) s.detections = s.detections.filter((d) => d !== same);
+    s.detections.push(code
+      ? { id: newId(), page: s.page, bbox, code, method: 'A', score: 1, status: 'exact', roomId: null, accepted: true }
+      : { id: newId(), page: s.page, bbox, code: null, method: 'A', score: 1, status: 'unmatched', roomId: null, accepted: false, label: `${room.name} (label on the drawing)` });
+  }
 }
 
 /** Merge room labels: the first keeps its name and position, the others go, and their symbols move to it. */

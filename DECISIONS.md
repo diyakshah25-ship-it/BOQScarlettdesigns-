@@ -139,3 +139,12 @@ Performance and engine notes:
 ## Safari support for pdf.js (December 2026)
 
 pdf.js 5.7's modern build calls features Safari lacks or only has in its newest versions (`Map.prototype.getOrInsertComputed`, `Math.sumPrecise`, `Promise.try`, and `for await` over a `ReadableStream` when reading page text). In Safari this showed as "undefined is not a function (near '...e of t...')" on step 2. The app now loads pdf.js's **legacy build**, which bundles core-js polyfills, in the page and in its worker (`src/drawing/pdf.worker.ts`). `src/drawing/streamPolyfill.ts` adds the stream iterator that core-js does not cover. The e2e test "Safari: …" removes these features from Chromium to keep this covered; WebKit itself is not installed in the test environment.
+
+## Furniture labelled by name (December 2026)
+
+Real drawings often label furniture by name ("KING SIZE BED", "SIDE TABLE") rather than by code. Those labels were read as room names and nothing was counted. Library item names rarely match drawing wording exactly ("CENTER TABLE" against "Centre table (rectangular)"), and the brief rules out fuzzy matching, so names are not guessed:
+
+- Text is read as labels: words on one line and up to three stacked lines of the same text height are joined ("SIDE" over "TABLE" → "SIDE TABLE"). Drawing tags are compared in capitals with spacing evened out.
+- A label that is a drawing tag of an eligible product is counted exactly (Method A) and is never a room.
+- On the Rooms step, **Furniture…** on a room name links it to a library product: the label is added to the product's drawing tags in the library, every copy of it on the plan becomes an exact symbol, and later drawings are counted without asking. "It is not in the library" lists each copy under Not in library instead.
+- The scan key gained a version (`labels2`), so a drawing in progress is read again the next time step 2 is left.

@@ -1,6 +1,6 @@
 import { newId } from '../lib/ids';
 import type { Product, BoqType } from '../types';
-import { buildTagIndex, layerCode, looksLikeCode } from './codes';
+import { buildTagIndex, layerCode, looksLikeCode, tagKey, type TagResult } from './codes';
 import { centre, groupTouching, iou, multiply, normBox, pointInBox, transformBox } from './geometry';
 import type { BBox, Detection, RoomLabel } from './types';
 
@@ -29,13 +29,108 @@ function detection(partial: Omit<Detection, 'id' | 'roomId' | 'accepted'> & { ac
 
 // ---------------------------------------------------------------- Method A: code tags in the text layer
 
-export function detectTags(items: PdfTextItem[], products: Product[], boqType: BoqType, page: number, crop: BBox | null): Detection[] {
+/**
+ * Text labels: every text item, plus labels written on two or three stacked lines ("SIDE" over "TABLE")
+ * joined into one ("SIDE TABLE"). `parts` are the indexes of the items a label is made of.
+ */
+export interface TextLabel { item: PdfTextItem; parts: number[] }
+
+function wordsOnly(s: string): boolean {
+  const t = s.trim();
+  return t.length > 0 && !/\d/.test(t) && /[A-Za-z]/.test(t);
+}
+
+function union(items: PdfTextItem[], idx: number[]): TextLabel {
+  const parts = idx.map((j) => items[j]);
+  const x0 = Math.min(...parts.map((t) => t.x)), x1 = Math.max(...parts.map((t) => t.x + t.w));
+  const y0 = Math.min(...parts.map((t) => t.y)), y1 = Math.max(...parts.map((t) => t.y + t.h));
+  return { item: { str: parts.map((t) => t.str.trim()).join(' '), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, parts: [...idx] };
+}
+
+function similarHeight(a: PdfTextItem, b: PdfTextItem): boolean {
+  return Math.abs(a.h - b.h) <= 0.3 * Math.max(a.h, b.h, 0.1);
+}
+
+export function textLabels(items: PdfTextItem[]): TextLabel[] {
+  const out: TextLabel[] = items.map((item, i) => ({ item, parts: [i] }));
+  const words = items.map((t) => wordsOnly(t.str));
+  // The next word on the same line: same baseline, similar height, a small gap to the right.
+  const right = items.map((a, i) => {
+    if (!words[i]) return -1;
+    let best = -1, bestGap = Infinity;
+    items.forEach((b, j) => {
+      if (j === i || !words[j] || !similarHeight(a, b)) return;
+      const h = Math.max(a.h, b.h, 0.1);
+      if (Math.abs(a.y - b.y) > 0.25 * h) return;
+      const gap = b.x - (a.x + a.w);
+      if (gap < -0.2 * h || gap > 1.2 * h) return;
+      if (gap < bestGap) { bestGap = gap; best = j; }
+    });
+    return best;
+  });
+  const hasLeft = new Set(right.filter((j) => j >= 0));
+  // Whole lines of words; each run of two or more words is a label too ("SIDE" "TABLE" on one line).
+  const lines: number[][] = [];
+  items.forEach((_, i) => {
+    if (!words[i] || hasLeft.has(i)) return;
+    const line = [i];
+    while (line.length < 6) {
+      const j = right[line[line.length - 1]];
+      if (j < 0 || line.includes(j)) break;
+      line.push(j);
+    }
+    lines.push(line);
+    for (let a = 0; a < line.length; a++) for (let b = a + 2; b <= line.length; b++) out.push(union(items, line.slice(a, b)));
+  });
+  // Lines stacked one under the other ("SIDE" over "TABLE"), up to three lines.
+  const boxes = lines.map((l) => union(items, l).item);
+  const below = (i: number): number => {
+    const a = boxes[i];
+    const ah = items[lines[i][0]].h;
+    let best = -1, bestGap = Infinity;
+    boxes.forEach((b, j) => {
+      const bh = items[lines[j][0]].h;
+      if (j === i || Math.abs(ah - bh) > 0.3 * Math.max(ah, bh, 0.1)) return;
+      const h = Math.max(ah, bh, 0.1);
+      const gap = items[lines[i][0]].y - items[lines[j][0]].y;
+      if (gap < 0.5 * h || gap > 1.8 * h) return;
+      const overlap = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      if (overlap < 0.3 * Math.min(a.w, b.w)) return;
+      if (gap < bestGap) { bestGap = gap; best = j; }
+    });
+    return best;
+  };
+  lines.forEach((_, i) => {
+    const chain = [i];
+    for (let k = 0; k < 2; k++) {
+      const next = below(chain[chain.length - 1]);
+      if (next < 0 || chain.includes(next)) break;
+      chain.push(next);
+      out.push(union(items, chain.flatMap((c) => lines[c])));
+    }
+  });
+  return out;
+}
+
+/** Labels that are tags. A label on several lines wins over its single lines; each text item is used once. */
+function tagLabels(items: PdfTextItem[], products: Product[], boqType: BoqType): { label: TextLabel; result: NonNullable<TagResult> }[] {
   const index = buildTagIndex(products, boqType);
+  const found = textLabels(items)
+    .map((label) => ({ label, result: index.lookup(label.item.str) }))
+    .filter((x): x is { label: TextLabel; result: NonNullable<TagResult> } => !!x.result)
+    .sort((a, b) => b.label.parts.length - a.label.parts.length);
+  const used = new Set<number>();
+  return found.filter(({ label }) => {
+    if (label.parts.some((p) => used.has(p))) return false;
+    label.parts.forEach((p) => used.add(p));
+    return true;
+  });
+}
+
+export function detectTags(items: PdfTextItem[], products: Product[], boqType: BoqType, page: number, crop: BBox | null): Detection[] {
   const out: Detection[] = [];
-  for (const t of items) {
-    const r = index.lookup(t.str);
-    if (!r) continue;
-    const bbox = textBox(t);
+  for (const { label, result: r } of tagLabels(items, products, boqType)) {
+    const bbox = textBox(label.item);
     if (!inCrop(bbox, crop)) continue;
     if (r.kind === 'code') out.push(detection({ page, bbox, code: r.code, method: 'A', score: 1, status: 'exact' }));
     else out.push(detection({ page, bbox, code: null, method: 'A', score: 1, status: 'unmatched', label: r.label, accepted: false }));
@@ -45,8 +140,22 @@ export function detectTags(items: PdfTextItem[], products: Product[], boqType: B
 
 /** How many text items are tags of any kind (for the step 2 report). */
 export function countTags(items: PdfTextItem[], products: Product[], boqType: BoqType): number {
-  const index = buildTagIndex(products, boqType);
-  return items.filter((t) => index.lookup(t.str)?.kind === 'code').length;
+  return tagLabels(items, products, boqType).filter((x) => x.result.kind === 'code').length;
+}
+
+/** Every place a label reads `text` (matched like a drawing tag), within the plan area. */
+export function findLabel(items: PdfTextItem[], text: string, crop: BBox | null): BBox[] {
+  const key = tagKey(text);
+  const hits = textLabels(items).filter((l) => tagKey(l.item.str) === key).sort((a, b) => b.parts.length - a.parts.length);
+  const used = new Set<number>();
+  const out: BBox[] = [];
+  for (const l of hits) {
+    if (l.parts.some((p) => used.has(p))) continue;
+    l.parts.forEach((p) => used.add(p));
+    const b = textBox(l.item);
+    if (inCrop(b, crop)) out.push(b);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- Method B: PDF layers (optional content groups)
@@ -195,25 +304,33 @@ const SCALE_PATTERN = /\bSCALE\b|\b1\s*:\s*\d+/i;
 
 /** Room label candidates: mostly capital letters, 3–40 characters, not numbers, sizes, tags, scale notes or title block text. */
 export function roomCandidates(items: PdfTextItem[], pageBox: BBox, crop: BBox | null, products: Product[], boqType: BoqType): RoomLabel[] {
-  const index = buildTagIndex(products, boqType);
   const [px0, py0, px1, py1] = pageBox;
   const w = px1 - px0;
   const h = py1 - py0;
-  const out: RoomLabel[] = [];
-  for (const t of items) {
-    const s = t.str.trim().replace(/\s+/g, ' ');
-    if (s.length < 3 || s.length > 40) continue;
-    if (/^\d/.test(s)) continue;
-    if (/\bmm\b/i.test(s) || SIZE_PATTERN.test(s) || SCALE_PATTERN.test(s)) continue;
-    if (looksLikeCode(s) || index.lookup(s)) continue;
+  // Text that is a tag (on one line or several) is furniture, never a room.
+  const tagParts = new Set(tagLabels(items, products, boqType).flatMap((x) => x.label.parts));
+  const ok = (s: string): boolean => {
+    if (s.length < 3 || s.length > 40) return false;
+    if (/^\d/.test(s)) return false;
+    if (/\bmm\b/i.test(s) || SIZE_PATTERN.test(s) || SCALE_PATTERN.test(s)) return false;
+    if (looksLikeCode(s)) return false;
     const letters = s.replace(/[^A-Za-z]/g, '');
-    if (letters.length < 3) continue;
-    const upper = letters.replace(/[^A-Z]/g, '').length;
-    if (upper / letters.length < 0.8) continue;
+    if (letters.length < 3) return false;
+    return letters.replace(/[^A-Z]/g, '').length / letters.length >= 0.8;
+  };
+  // Longer (stacked) labels first, so "MASTER" over "BEDROOM" is one room, not two.
+  const labels = textLabels(items).sort((a, b) => b.parts.length - a.parts.length);
+  const used = new Set<number>();
+  const out: RoomLabel[] = [];
+  for (const { item: t, parts } of labels) {
+    if (parts.some((p) => used.has(p) || tagParts.has(p))) continue;
+    const s = t.str.trim().replace(/\s+/g, ' ');
+    if (parts.length > 1 ? !parts.every((p) => ok(items[p].str.trim()) || items[p].str.trim().length < 3) || !ok(s) : !ok(s)) continue;
     const [cx, cy] = centre(textBox(t));
     // Title block: the bottom-right 20% of the page (PDF y runs upwards).
     if (cx > px0 + 0.8 * w && cy < py0 + 0.2 * h) continue;
     if (crop && !pointInBox(cx, cy, crop)) continue;
+    parts.forEach((p) => used.add(p));
     if (out.some((r) => r.name === s && Math.hypot(r.x - cx, r.y - cy) < 5)) continue;
     out.push({ id: newId(), name: s, x: cx, y: cy, confirmed: true, source: 'text' });
   }
