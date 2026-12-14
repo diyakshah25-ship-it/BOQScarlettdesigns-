@@ -1,6 +1,6 @@
 /** pdf.js in the browser, loaded only when Drawing → BOQ is used. Nothing is sent anywhere: files are read locally. */
 import type { PDFDocumentProxy, PDFPageProxy, PageViewport } from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import './streamPolyfill';
 import { readPage, type PageData } from './pdfRead';
 import { toGrey, type GreyImage } from './matcher';
 import type { ColourFilter } from './types';
@@ -8,10 +8,15 @@ import type { ColourFilter } from './types';
 type PdfJs = typeof import('pdfjs-dist');
 let lib: Promise<PdfJs> | null = null;
 
+/**
+ * The legacy build carries polyfills for features Safari lacks (Map.getOrInsertComputed,
+ * Math.sumPrecise, Promise.try…), which the modern build of pdf.js 5 calls directly.
+ */
 export function pdfjs(): Promise<PdfJs> {
   if (!lib) {
-    lib = import('pdfjs-dist').then((m) => {
-      m.GlobalWorkerOptions.workerSrc = workerUrl;
+    lib = import('pdfjs-dist/legacy/build/pdf.mjs').then((mod) => {
+      const m = mod as unknown as PdfJs;
+      m.GlobalWorkerOptions.workerPort = new Worker(new URL('./pdf.worker.ts', import.meta.url), { type: 'module' });
       return m;
     });
   }

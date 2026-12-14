@@ -135,3 +135,7 @@ Performance and engine notes:
 - React 18 (pinned), with current Vite, TypeScript, Tailwind CSS 4, Zustand, Dexie, ExcelJS, Papa Parse, Vitest and React Testing Library. Drawing → BOQ adds pdfjs-dist and @techstark/opencv-js (both lazy-loaded), and pdf-lib, @napi-rs/canvas and Playwright for tests only.
 - ExcelJS is loaded only when exporting, to keep the first load small.
 - `npm audit` reports moderate advisories in the `uuid` copy bundled inside ExcelJS (the affected functions are not used by the export). The only "fix" offered is downgrading ExcelJS to 3.x, which would lose features, so it was left.
+
+## Safari support for pdf.js (December 2026)
+
+pdf.js 5.7's modern build calls features Safari lacks or only has in its newest versions (`Map.prototype.getOrInsertComputed`, `Math.sumPrecise`, `Promise.try`, and `for await` over a `ReadableStream` when reading page text). In Safari this showed as "undefined is not a function (near '...e of t...')" on step 2. The app now loads pdf.js's **legacy build**, which bundles core-js polyfills, in the page and in its worker (`src/drawing/pdf.worker.ts`). `src/drawing/streamPolyfill.ts` adds the stream iterator that core-js does not cover. The e2e test "Safari: …" removes these features from Chromium to keep this covered; WebKit itself is not installed in the test environment.

@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { makeTagged } from '../fixtures/make-fixtures';
+import { SAFARI_GAPS } from './safari-gaps';
 
 test('Drawing to BOQ: six steps on tagged.pdf, BOQ editor result and xlsx export', async ({ page }, testInfo) => {
   // The drawing must never leave the browser: record every request the page makes.
@@ -140,4 +141,23 @@ test('Upload step: removing pages of a multi-page PDF', async ({ page }) => {
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   // Step 2 offers only the kept pages.
   await expect(page.locator('select').first().locator('option')).toHaveText(['1', '3']);
+});
+
+test('Safari: pages are read without the stream and Map features Safari lacks', async ({ page }) => {
+  await page.addInitScript(SAFARI_GAPS);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const pdfPath = join(await mkdtemp(join(tmpdir(), 'boq-e2e-')), 'tagged.pdf');
+  await writeFile(pdfPath, await makeTagged());
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New BOQ from drawing (PDF)' }).click();
+  await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+  await expect(page.getByAltText('Page 1')).toBeVisible();
+  await page.getByLabel('Project name').fill('Safari test');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('Found 5 code tags. Exact counting available.')).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByLabel('Name of LIVING ROOM')).toBeVisible();
+  expect(errors).toEqual([]);
 });
