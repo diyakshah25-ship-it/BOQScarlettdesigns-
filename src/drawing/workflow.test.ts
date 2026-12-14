@@ -5,7 +5,7 @@ import { newLine } from '../lib/projectOps';
 import { renderDescription } from '../lib/description';
 import { codeListCsv } from './codeList';
 import { generateRooms } from './generate';
-import { assignCode, mergeRooms, notInLibrary, reviewRows, scanMessage, shown, targetReady, warnings } from './workflow';
+import { assignCode, keptPages, mergeRooms, notInLibrary, reviewRows, scanMessage, setPageRemoved, shown, targetReady, warnings } from './workflow';
 import type { Detection, DrawingSession, RoomLabel } from './types';
 import type { SpecKey } from '../types';
 
@@ -116,5 +116,27 @@ describe('flow helpers', () => {
     const [head, row] = csv.trim().split('\r\n');
     expect(head).toBe('Code,Short code,Item,Drawing symbol,CAD block name,Drawing tags,Typical rooms');
     expect(row.startsWith('FUR-SE-04,SE-04,')).toBe(true);
+  });
+});
+
+describe('removing pages on the Upload step', () => {
+  const base = (): DrawingSession => ({
+    id: 's', status: 'in-progress', createdAt: '', updatedAt: '', fileName: 'a.pdf', fileSize: 1, pageCount: 4, target: null,
+    step: 0, page: 2, crop: [0, 0, 5, 5], colourFilter: null, rooms: [], detections: [], threshold: 0.8, scan: null,
+  });
+
+  it('drops removed pages, moves the chosen page to a kept one and always keeps one page', () => {
+    const s = base();
+    setPageRemoved(s, 2, true);
+    expect(keptPages(s)).toEqual([1, 3, 4]);
+    expect(s.page).toBe(1);
+    expect(s.crop).toBeNull();
+    setPageRemoved(s, 3, true);
+    setPageRemoved(s, 4, true);
+    setPageRemoved(s, 1, true);
+    expect(keptPages(s)).toEqual([1]);
+    setPageRemoved(s, 3, false);
+    expect(keptPages(s)).toEqual([1, 3]);
+    expect(s.removedPages).toEqual([2, 4]);
   });
 });

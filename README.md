@@ -81,7 +81,7 @@ Upload a floor plan as a PDF and get BOQ lines for the furniture on it, using **
 
 Six steps, saved as you go (a half-done drawing shows on Projects as "Drawing in progress"):
 
-1. **Upload**: one PDF, up to 50 MB. Choose a new project (BOQ type, name, client, units) or a floor of an existing project.
+1. **Upload**: one PDF, up to 50 MB. Remove the pages you don't need with the × on their thumbnails (Restore brings one back); removed pages are not offered at step 2. Choose a new project (BOQ type, name, client, units) or a floor of an existing project.
 2. **Page & area**: pick the page, draw a box round the plan to leave out the title block and notes, and optionally pick the furniture colour. The app says whether it found code tags or library layers.
 3. **Rooms**: tick the room names found on the drawing, fix spellings, merge, or click the plan to add one.
 4. **Symbols**: every find is drawn on the plan (green exact, blue likely, amber check, red not in library). Teach a symbol by boxing one example and choosing its code, then **Find matches**. Accept, reject, change code or room, or box-select many; keys A, R, N.

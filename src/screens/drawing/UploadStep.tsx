@@ -6,6 +6,7 @@ import { pageThumbnail } from '../../drawing/runtime';
 import { MAX_PDF_BYTES, type DrawingSession, type DrawingTarget } from '../../drawing/types';
 import { NO_VECTOR_MESSAGE, PREPARING_TITLE } from '../../drawing/helpText';
 import { TYPE_CHOICES } from '../../lib/boqTypes';
+import { keptPages, setPageRemoved } from '../../drawing/workflow';
 import { Field } from '../../components/ui';
 import { StepLayout } from './common';
 import type { BoqType, UnitSystem } from '../../types';
@@ -110,6 +111,9 @@ export function UploadStep({ session, update }: { session: DrawingSession; updat
     return () => { live = false; };
   }, [session.id, session.pageCount]);
 
+  const removed = session.removedPages ?? [];
+  const removedSet = new Set(removed);
+  const kept = keptPages(session);
   const t = session.target;
   const setTarget = (next: DrawingTarget) => update((s) => { s.target = next; });
   const newTarget = (patch: Partial<Extract<DrawingTarget, { kind: 'new' }>>) => {
@@ -124,18 +128,31 @@ export function UploadStep({ session, update }: { session: DrawingSession; updat
       <div className="min-h-0 overflow-auto">
         <div className="flex flex-wrap items-baseline gap-3">
           <h3 className="text-base font-semibold text-navy">{session.fileName}</h3>
-          <span className="text-sm text-slate-500">{sizeText(session.fileSize)} · {session.pageCount} page{session.pageCount === 1 ? '' : 's'}</span>
+          <span className="text-sm text-slate-500">{sizeText(session.fileSize)} · {session.pageCount} page{session.pageCount === 1 ? '' : 's'}{removed.length > 0 && ` · ${removed.length} removed`}</span>
           <button type="button" className="btn btn-sm ml-auto" onClick={() => void discard(session.id)}>Choose a different file</button>
         </div>
+        {session.pageCount > 1 && <p className="mt-1 text-xs text-slate-500">Remove the pages you don't need. A removed page is not offered in the next steps.</p>}
         <div className="mt-2 flex flex-wrap gap-2" aria-label="Pages">
-          {thumbs.map((src, i) => (
-            <figure key={i} className="w-28 text-center text-xs text-slate-500">
+          {thumbs.map((src, i) => (removedSet.has(i + 1) ? null : (
+            <figure key={i} className="relative w-28 text-center text-xs text-slate-500">
               {src ? <img src={src} alt={`Page ${i + 1}`} className="w-28 rounded border border-slate-300 bg-white" /> : <div className="h-20 rounded border border-slate-200 bg-slate-50" />}
+              {kept.length > 1 && (
+                <button type="button" aria-label={`Remove page ${i + 1}`} title="Remove this page"
+                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full border border-slate-300 bg-white text-sm leading-none text-slate-600 shadow-sm hover:border-check hover:text-check"
+                  onClick={() => update((s) => setPageRemoved(s, i + 1, true))}>×</button>
+              )}
               <figcaption>Page {i + 1}</figcaption>
             </figure>
-          ))}
+          )))}
           {session.pageCount > 24 && <p className="self-center text-xs text-slate-500">and {session.pageCount - 24} more</p>}
         </div>
+        {removed.length > 0 && (
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            Removed: {removed.map((p) => (
+              <button key={p} type="button" className="btn btn-sm" onClick={() => update((s) => setPageRemoved(s, p, false))}>Restore page {p}</button>
+            ))}
+          </p>
+        )}
 
         <fieldset className="mt-5">
           <legend className="mb-2 text-sm font-semibold text-navy">Where should the BOQ go?</legend>

@@ -72,6 +72,8 @@ export interface DrawingSession {
   fileName: string;
   fileSize: number;
   pageCount: number;
+  /** Pages removed on the Upload step; they are not offered for the BOQ. */
+  removedPages?: number[];
   target: DrawingTarget | null;
   step: number;
   page: number;

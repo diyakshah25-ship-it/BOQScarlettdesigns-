@@ -40,6 +40,18 @@ export const useDrawingStore = create<DrawingState>((set, get) => {
     }, SAVE_DELAY));
   }
 
+  // Save waiting changes straight away when the page is closed or refreshed.
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', () => {
+      for (const [id, t] of timers) {
+        clearTimeout(t);
+        const current = get().sessions.find((x) => x.id === id);
+        if (current) void saveDrawingSession(current).catch(() => {});
+      }
+      timers.clear();
+    });
+  }
+
   return {
     loaded: false,
     sessions: [],

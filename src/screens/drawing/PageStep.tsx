@@ -3,7 +3,7 @@ import { useStore } from '../../store/store';
 import { getDoc, getPageData } from '../../drawing/runtime';
 import { matchDpi, MATCH_DPI } from '../../drawing/pdfBrowser';
 import { hasVectorData } from '../../drawing/pdfRead';
-import { scanExact, scanMessage } from '../../drawing/workflow';
+import { keptPages, scanExact, scanMessage } from '../../drawing/workflow';
 import { NO_VECTOR_MESSAGE } from '../../drawing/helpText';
 import type { ScanReport } from '../../drawing/types';
 import { PlanView } from './PlanView';
@@ -46,10 +46,10 @@ export function PageStep({ session, update, boqType }: StepProps) {
   return (
     <StepLayout step={1}>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
-        {session.pageCount > 1 && (
+        {keptPages(session).length > 1 && (
           <label className="flex items-center gap-1">Page
             <select className="input w-20" value={session.page} onChange={(e) => update((s) => { s.page = Number(e.target.value); s.crop = null; s.scan = null; })}>
-              {Array.from({ length: session.pageCount }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+              {keptPages(session).map((p) => <option key={p} value={p}>{p}</option>)}
             </select>
           </label>
         )}

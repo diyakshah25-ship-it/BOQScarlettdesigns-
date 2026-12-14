@@ -107,3 +107,37 @@ test('Drawing to BOQ: six steps on tagged.pdf, BOQ editor result and xlsx export
     expect(r.postDataBuffer()?.length ?? 0, `${r.method()} ${url}`).toBe(0);
   }
 });
+
+test('Upload step: removing pages of a multi-page PDF', async ({ page }) => {
+  // Four copies of tagged.pdf as one PDF.
+  const { PDFDocument } = await import('pdf-lib');
+  const one = await PDFDocument.load(await makeTagged());
+  const four = await PDFDocument.create();
+  for (let i = 0; i < 4; i++) four.addPage((await four.copyPages(one, [0]))[0]);
+  const pdfPath = join(await mkdtemp(join(tmpdir(), 'boq-e2e-')), 'four-pages.pdf');
+  await writeFile(pdfPath, await four.save());
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New BOQ from drawing (PDF)' }).click();
+  await page.getByLabel('Choose a floor plan PDF').setInputFiles(pdfPath);
+  await expect(page.getByText('4 pages', { exact: false })).toBeVisible();
+
+  for (const n of [2, 3, 4]) await page.getByRole('button', { name: `Remove page ${n}` }).click();
+  await expect(page.getByText('4 pages · 3 removed')).toBeVisible();
+  await expect(page.getByAltText('Page 2')).toHaveCount(0);
+  // The last page cannot be removed.
+  await expect(page.getByRole('button', { name: 'Remove page 1' })).toHaveCount(0);
+
+  // Removed pages survive a reload (changes are saved 400 ms after the last edit).
+  await page.waitForTimeout(600);
+  await page.reload();
+  await page.getByRole('button', { name: 'Resume' }).first().click();
+  await expect(page.getByText('4 pages · 3 removed')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Restore page 3' }).click();
+  await expect(page.getByAltText('Page 3')).toBeVisible();
+  await page.getByLabel('Project name').fill('Pages test');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  // Step 2 offers only the kept pages.
+  await expect(page.locator('select').first().locator('option')).toHaveText(['1', '3']);
+});

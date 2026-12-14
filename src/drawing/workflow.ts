@@ -16,6 +16,27 @@ export function sessionBoqType(s: DrawingSession, projects: Project[]): BoqType 
 }
 
 /** Where scanning was last done; when page or crop change, detections and rooms are found again. */
+/** Pages still offered for the BOQ, in order (the Upload step can remove pages). */
+export function keptPages(s: Pick<DrawingSession, 'pageCount' | 'removedPages'>): number[] {
+  const removed = new Set(s.removedPages ?? []);
+  return Array.from({ length: s.pageCount }, (_, i) => i + 1).filter((p) => !removed.has(p));
+}
+
+/** Removes or restores a page. At least one page is always kept; the chosen page moves to a kept one. */
+export function setPageRemoved(s: DrawingSession, page: number, removed: boolean): void {
+  const set = new Set(s.removedPages ?? []);
+  if (removed) {
+    if (keptPages(s).length <= 1) return;
+    set.add(page);
+  } else set.delete(page);
+  s.removedPages = [...set].sort((a, b) => a - b);
+  if (set.has(s.page)) {
+    s.page = keptPages(s)[0];
+    s.crop = null;
+    s.scan = null;
+  }
+}
+
 export function scanKey(s: Pick<DrawingSession, 'page' | 'crop'>): string {
   return `${s.page}|${s.crop ? s.crop.map((n) => n.toFixed(1)).join(',') : ''}`;
 }
