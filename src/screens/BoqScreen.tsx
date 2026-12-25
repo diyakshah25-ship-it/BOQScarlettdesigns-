@@ -94,7 +94,7 @@ export function BoqScreen({ project }: { project: Project }) {
     withRoom(roomId, (r) => { const l = r.lines.find((x) => x.id === lineId); if (l) mutate(l); }, key);
   }
 
-  const colCount = 10;
+  const colCount = 9;
   const serialStarts: number[] = [];
   floor?.rooms.reduce((n, r) => { serialStarts.push(n); return n + r.lines.length; }, 0);
 
@@ -173,7 +173,6 @@ export function BoqScreen({ project }: { project: Project }) {
                 <th className="w-12 px-2 py-2">Sr. No.</th>
                 <th className="w-24 px-2 py-2">Code</th>
                 <th className="px-2 py-2">Item</th>
-                <th className="w-16 px-2 py-2">Nos</th>
                 <th className="w-14 px-2 py-2">Unit</th>
                 <th className="w-24 px-2 py-2">Qty</th>
                 <th className="w-24 px-2 py-2">Rate (₹)</th>
@@ -318,13 +317,11 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
           <input aria-label={`Item name, line ${serial}`} className="input" value={line.label} placeholder={product?.item}
             onChange={(e) => onChange((l) => { l.label = e.target.value; }, `${k}:label`)} />
         </td>
-        <td className="px-2 py-1">
-          <NumberInput aria-label={`Nos, line ${serial}`} min={0} value={line.nos} onChange={(v) => onChange((l) => { l.nos = v; }, `${k}:nos`)} />
-        </td>
         <td className="px-2 py-1.5 text-slate-600">{unit}</td>
         <td className="px-2 py-1">
           {basis === 'Count' ? (
-            <span className="block px-2 py-1 tabular-nums">{line.nos ?? '–'}</span>
+            // Counted items: the quantity is the number of pieces.
+            <NumberInput aria-label={`Qty, line ${serial}`} min={0} value={line.nos} onChange={(v) => onChange((l) => { l.nos = v; }, `${k}:nos`)} />
           ) : (
             <NumberInput aria-label={`Measured quantity, line ${serial}`} min={0} placeholder={MEASURE}
               className={`input ${qty === MEASURE ? 'border-amber-400 bg-measure-bg font-semibold placeholder:text-xs placeholder:text-measure' : ''}`}
