@@ -77,15 +77,15 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
     views: [{ state: 'frozen', ySplit: 4 }],
     pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '4:4' },
   });
-  [7, 12, 30, 7, 8, 11, 12, 14, 48].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+  [7, 12, 30, 8, 11, 12, 14, 48].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
 
-  ws.mergeCells('A1:I1');
+  ws.mergeCells('A1:H1');
   put(ws, 'A1', `${project.name.toUpperCase()} | ${documentTitle(project.boqType, project.stage)}: ${floor.name.toUpperCase()}`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
-  ws.mergeCells('A2:I2');
+  ws.mergeCells('A2:H2');
   put(ws, 'A2', `Units: ${project.unitSystem === 'imperial' ? 'Imperial' : 'Metric'} | Date: ${formatDateDash(project.date)} | Prepared by: ${project.preparedBy}`,
     { font: { ...FONT, italic: true, color: { argb: 'FF7F7F7F' } } });
 
-  const headers = ['SR. NO.', 'CODE', 'ITEM', 'NOS', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'];
+  const headers = ['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'];
   headers.forEach((h, i) => {
     put(ws, `${String.fromCharCode(65 + i)}4`, h, { font: { ...FONT, bold: true, color: { argb: 'FFFFFFFF' } }, fill: fill(NAVY), border: BORDER, alignment: { vertical: 'middle', horizontal: 'center', wrapText: true } });
   });
@@ -93,9 +93,9 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
   let r = 5;
   let serial = 0;
   for (const room of floor.rooms) {
-    ws.mergeCells(`A${r}:H${r}`);
+    ws.mergeCells(`A${r}:G${r}`);
     put(ws, `A${r}`, room.name, { font: { ...FONT, bold: true, color: { argb: NAVY } }, fill: fill(BAND), border: BORDER, alignment: { vertical: 'top' } });
-    put(ws, `I${r}`, room.check || null, { font: { ...FONT, color: { argb: RED } }, fill: fill(BAND), border: BORDER, alignment: { wrapText: true, vertical: 'top' } });
+    put(ws, `H${r}`, room.check || null, { font: { ...FONT, color: { argb: RED } }, fill: fill(BAND), border: BORDER, alignment: { wrapText: true, vertical: 'top' } });
     r++;
     for (const line of room.lines) {
       serial++;
@@ -106,24 +106,23 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
       put(ws, `A${r}`, serial, { border: BORDER, alignment: { ...top, horizontal: 'center' } });
       put(ws, `B${r}`, line.code, { border: BORDER, alignment: top, font: line.code === 'UNMAPPED' ? { ...FONT, bold: true, color: { argb: RED } } : FONT });
       put(ws, `C${r}`, line.label || product?.item || line.code, { border: BORDER, alignment: { ...top, wrapText: true } });
-      put(ws, `D${r}`, line.nos, { border: BORDER, alignment: { ...top, horizontal: 'center' } });
-      put(ws, `E${r}`, unitLabel(lib.units, basis, project.unitSystem), { border: BORDER, alignment: { ...top, horizontal: 'center' } });
-      put(ws, `F${r}`, qty, qty === MEASURE
+      put(ws, `D${r}`, unitLabel(lib.units, basis, project.unitSystem), { border: BORDER, alignment: { ...top, horizontal: 'center' } });
+      put(ws, `E${r}`, qty, qty === MEASURE
         ? { border: BORDER, alignment: { ...top, horizontal: 'center' }, font: { ...FONT, bold: true, color: { argb: 'FFB45309' } }, fill: fill('FFFEF3C7') }
         : { border: BORDER, alignment: { ...top, horizontal: 'center' } });
-      put(ws, `G${r}`, line.rate, { border: BORDER, alignment: top, numFmt: MONEY });
-      put(ws, `H${r}`, { formula: `IF(AND(ISNUMBER(F${r}),ISNUMBER(G${r})),F${r}*G${r},0)`, result: lineAmount(line, basis) }, { border: BORDER, alignment: top, numFmt: MONEY });
-      put(ws, `I${r}`, line.check || null, { border: BORDER, alignment: { ...top, wrapText: true }, font: { ...FONT, color: { argb: RED } } });
+      put(ws, `F${r}`, line.rate, { border: BORDER, alignment: top, numFmt: MONEY });
+      put(ws, `G${r}`, { formula: `IF(AND(ISNUMBER(E${r}),ISNUMBER(F${r})),E${r}*F${r},0)`, result: lineAmount(line, basis) }, { border: BORDER, alignment: top, numFmt: MONEY });
+      put(ws, `H${r}`, line.check || null, { border: BORDER, alignment: { ...top, wrapText: true }, font: { ...FONT, color: { argb: RED } } });
       r++;
     }
   }
 
-  ws.mergeCells(`A${r}:G${r}`);
+  ws.mergeCells(`A${r}:F${r}`);
   const navyBold = { font: { ...FONT, bold: true, color: { argb: 'FFFFFFFF' } }, fill: fill(NAVY), border: BORDER };
   put(ws, `A${r}`, 'GRAND TOTAL', navyBold);
-  put(ws, `H${r}`, { formula: r > 5 ? `SUM(H5:H${r - 1})` : '0', result: floorTotal(floor, products) }, { ...navyBold, numFmt: MONEY });
-  put(ws, `I${r}`, null, navyBold);
-  return { sheet: name, totalCell: `H${r}` };
+  put(ws, `G${r}`, { formula: r > 5 ? `SUM(G5:G${r - 1})` : '0', result: floorTotal(floor, products) }, { ...navyBold, numFmt: MONEY });
+  put(ws, `H${r}`, null, navyBold);
+  return { sheet: name, totalCell: `G${r}` };
 }
 
 function descriptionRichText(text: string, line: Line): ExcelJS.CellValue {

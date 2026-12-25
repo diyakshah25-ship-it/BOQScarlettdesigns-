@@ -9,7 +9,7 @@ import { boqTypeTitle, documentTitle, formatDateDots, formatDateDash } from '../
 import type { Project } from '../types';
 
 const cell = 'border border-[#BFBFBF] px-1.5 py-0.5 align-top break-words';
-const TENTATIVE_WIDTHS = [7, 12, 30, 7, 8, 11, 12, 14, 48];
+const TENTATIVE_WIDTHS = [7, 12, 30, 8, 11, 12, 14, 48];
 const DETAILED_WIDTHS = [7, 80, 30, 10, 8, 12, 14];
 const TENTATIVE_SUM = TENTATIVE_WIDTHS.reduce((a, b) => a + b, 0);
 const DETAILED_SUM = DETAILED_WIDTHS.reduce((a, b) => a + b, 0);
@@ -49,7 +49,7 @@ export function PrintBoq({ project }: { project: Project }) {
                   </tr>
                 ) : (
                   <tr className="bg-navy font-bold text-white">
-                    {['SR. NO.', 'CODE', 'ITEM', 'NOS', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'].map((h) => <th key={h} className={cell}>{h}</th>)}
+                    {['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'].map((h) => <th key={h} className={cell}>{h}</th>)}
                   </tr>
                 )}
               </thead>
@@ -61,7 +61,7 @@ export function PrintBoq({ project }: { project: Project }) {
                       <tr><td colSpan={7} className={`${cell} bg-[#BDD7EE] font-bold`}>{room.name}</td></tr>
                     ) : (
                       <tr className="bg-band font-bold text-navy">
-                        <td colSpan={8} className={cell}>{room.name}</td>
+                        <td colSpan={7} className={cell}>{room.name}</td>
                         <td className={`${cell} font-normal text-check`}>{room.check}</td>
                       </tr>
                     )}
@@ -77,7 +77,7 @@ export function PrintBoq({ project }: { project: Project }) {
                         return (
                           <tr key={line.id}>
                             <td className={cell}>{serial}</td><td className={cell}>{line.code}</td><td className={cell}>{label}</td>
-                            <td className={cell}>{line.nos ?? ''}</td><td className={cell}>{unit}</td>
+                            <td className={cell}>{unit}</td>
                             <td className={`${cell} ${qty === MEASURE ? 'font-bold text-measure' : ''}`}>{qty}</td>
                             <td className={`${cell} text-right`}>{line.rate ?? ''}</td><td className={`${cell} whitespace-nowrap text-right`}>{amount}</td>
                             <td className={`${cell} text-check`}>{line.check}</td>
@@ -107,7 +107,7 @@ export function PrintBoq({ project }: { project: Project }) {
                   </Fragment>
                 ))}
                 <tr className={detailed ? 'font-bold' : 'bg-navy font-bold text-white'}>
-                  <td colSpan={detailed ? 6 : 7} className={cell}>{detailed ? `TOTAL ${floor.name.toUpperCase()}` : 'GRAND TOTAL'}</td>
+                  <td colSpan={6} className={cell}>{detailed ? `TOTAL ${floor.name.toUpperCase()}` : 'GRAND TOTAL'}</td>
                   <td className={`${cell} whitespace-nowrap text-right`}>{formatInr(floorTotal(floor, products))}</td>
                   {!detailed && <td className={cell} />}
                 </tr>

@@ -68,7 +68,7 @@ Export block counts from AutoCAD with the `DATAEXTRACTION` command and save as C
 | Column | Also accepted as | Required | Meaning |
 |---|---|---|---|
 | `Block Name` | `Name` | yes | The CAD block name. Matched to each product's `cadBlockName` (exact first, then ignoring case). |
-| `Count` | `Qty` | yes | Number of blocks; becomes the line's Nos. |
+| `Count` | `Qty` | yes | Number of blocks; becomes the line's Qty. |
 | `ROOM` | | no | Room attribute. Rows are grouped into rooms by it; blank goes to `UNASSIGNED`. |
 
 Column names are not case-sensitive. Rows with the same code in the same room are merged by adding their counts. Blocks that match no product are listed as **UNMAPPED**: pick a product for them, ignore them, or keep them as UNMAPPED lines with a check note. See `seed/sample-block-extraction.csv` for an example.

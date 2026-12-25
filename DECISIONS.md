@@ -148,3 +148,7 @@ Real drawings often label furniture by name ("KING SIZE BED", "SIDE TABLE") rath
 - A label that is a drawing tag of an eligible product is counted exactly (Method A) and is never a room.
 - On the Rooms step, **Furniture…** on a room name links it to a library product: the label is added to the product's drawing tags in the library, every copy of it on the plan becomes an exact symbol, and later drawings are counted without asking. "It is not in the library" lists each copy under Not in library instead.
 - The scan key gained a version (`labels2`), so a drawing in progress is read again the next time step 2 is left.
+
+## No Nos column (December 2026)
+
+At the office's request the separate **Nos** column is gone from the BOQ editor, the Cost Estimate Excel export and the print view. For counted items Nos and Qty were the same number: Qty is now the one box, and typing it sets the line's count. Area and length items keep their measured Qty; a piece count they carried (from the reference project or a CSV import) is still stored on the line but no longer shown. The Cost Estimate sheet's columns are now SR. NO., CODE, ITEM, UNIT, QTY, RATE, AMOUNT, CHECK (amount in G, the summary links to G). On the Drawing → BOQ Review step the column is headed **Count** (number of accepted symbols). "Nos" stays as the unit name of counted items.

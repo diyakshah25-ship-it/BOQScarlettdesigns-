@@ -29,19 +29,19 @@ describe('Excel export — Cost Estimate (Tentative)', () => {
 
     const gf = wb.getWorksheet('Ground Floor')!;
     expect(gf.getCell('A1').value).toBe('MAMTA VERMA RESIDENCE | FURNITURE COST ESTIMATE: GROUND FLOOR');
-    expect((gf.getRow(4).values as unknown[]).slice(1)).toEqual(['SR. NO.', 'CODE', 'ITEM', 'NOS', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK']);
+    expect((gf.getRow(4).values as unknown[]).slice(1)).toEqual(['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK']);
 
     const last = gf.rowCount;
     expect(gf.getCell(`A${last}`).value).toBe('GRAND TOTAL');
-    expect(formulaOf(gf.getCell(`H${last}`))).toBe(`SUM(H5:H${last - 1})`);
-    expect(formulaOf(gf.getCell('H6'))).toBe('IF(AND(ISNUMBER(F6),ISNUMBER(G6)),F6*G6,0)');
+    expect(formulaOf(gf.getCell(`G${last}`))).toBe(`SUM(G5:G${last - 1})`);
+    expect(formulaOf(gf.getCell('G6'))).toBe('IF(AND(ISNUMBER(E6),ISNUMBER(F6)),E6*F6,0)');
 
     expect(itemRows(gf)).toBe(79);
     expect(itemRows(wb.getWorksheet('First Floor')!)).toBe(109);
 
     let measures = 0;
     for (const name of ['Ground Floor', 'First Floor']) {
-      wb.getWorksheet(name)!.eachRow((row, i) => { if (i > 4 && row.getCell(6).value === 'MEASURE') measures++; });
+      wb.getWorksheet(name)!.eachRow((row, i) => { if (i > 4 && row.getCell(5).value === 'MEASURE') measures++; });
     }
     expect(measures).toBe(59);
   });
@@ -58,8 +58,8 @@ describe('Excel export — Cost Estimate (Tentative)', () => {
       const a = row.getCell(1).value;
       if (typeof a === 'string' && a.startsWith('GRAND TOTAL')) grandLabel = a;
     });
-    expect(formulas.some((f) => f.startsWith("'Ground Floor'!H"))).toBe(true);
-    expect(formulas.some((f) => f.startsWith("'First Floor'!H"))).toBe(true);
+    expect(formulas.some((f) => f.startsWith("'Ground Floor'!G"))).toBe(true);
+    expect(formulas.some((f) => f.startsWith("'First Floor'!G"))).toBe(true);
     expect(grandLabel).toBe('GRAND TOTAL FOR 11 nos');
   });
 });

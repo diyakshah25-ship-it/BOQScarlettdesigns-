@@ -43,7 +43,7 @@ export function ReviewStep({ session, update, boqType, products, goTo }: StepPro
             <thead>
               <tr className="bg-navy text-left text-xs uppercase tracking-wide text-white">
                 <th className="px-2 py-1.5">Room</th><th className="px-2 py-1.5">Code</th><th className="px-2 py-1.5">Item</th>
-                <th className="px-2 py-1.5 text-right">Nos</th><th className="px-2 py-1.5">Unit</th><th className="px-2 py-1.5">Status mix</th>
+                <th className="px-2 py-1.5 text-right">Count</th><th className="px-2 py-1.5">Unit</th><th className="px-2 py-1.5">Status mix</th>
                 <th className="px-2 py-1.5">Check note</th><th className="px-2 py-1.5"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -83,7 +83,7 @@ export function ReviewStep({ session, update, boqType, products, goTo }: StepPro
               })}
             </tbody>
           </table>
-          <p className="mt-2 text-xs text-slate-500">Nos is the number of accepted symbols. Quantities for Area and Length items are measured later, in the BOQ.</p>
+          <p className="mt-2 text-xs text-slate-500">Count is the number of accepted symbols; it becomes the Qty of counted items. Quantities for Area and Length items are measured later, in the BOQ.</p>
         </div>
 
         <section className="w-80 shrink-0 overflow-auto rounded border border-red-200 p-2" aria-label="Not in library">
