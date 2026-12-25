@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -38,27 +38,34 @@ export function Field({ label, children, hint }: { label: string; children: (id:
 }
 
 /** Number input that stores null when empty. */
-export function NumberInput({ value, onChange, className = 'input', ...rest }: {
+/**
+ * A number box that the mouse wheel and arrow keys cannot change: a text box that accepts only digits
+ * (and one decimal point unless `integer`). Commas may be typed and are ignored. Empty is null.
+ */
+export function NumberInput({ value, onChange, className = 'input', integer, onBlur, ...rest }: {
   value: number | null;
   onChange: (v: number | null) => void;
   className?: string;
-} & Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'>) {
+  integer?: boolean;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type' | 'min' | 'max' | 'step'>) {
+  // What is being typed ("12." on the way to "12.5"); null shows the value itself.
+  const [draft, setDraft] = useState<string | null>(null);
   return (
     <input
       {...rest}
-      type="number"
-      inputMode="decimal"
-      step="any"
+      type="text"
+      inputMode={integer ? 'numeric' : 'decimal'}
+      autoComplete="off"
       className={className}
-      value={value ?? ''}
+      value={draft ?? (value == null ? '' : String(value))}
       onChange={(e) => {
-        const v = e.target.value;
-        if (v === '') onChange(null);
-        else {
-          const n = Number(v);
-          if (Number.isFinite(n)) onChange(n);
-        }
+        const typed = e.target.value;
+        const v = typed.replace(/[,\s]/g, '');
+        if (!(integer ? /^\d*$/ : /^\d*\.?\d*$/).test(v)) return;
+        setDraft(typed);
+        onChange(v === '' || v === '.' ? null : Number(v));
       }}
+      onBlur={(e) => { setDraft(null); onBlur?.(e); }}
     />
   );
 }

@@ -4,7 +4,7 @@ import { useProducts } from '../store/hooks';
 import { grandTotal } from '../lib/quantities';
 import { formatInr } from '../lib/currency';
 import { stageLabel } from '../lib/format';
-import { Field, Modal } from '../components/ui';
+import { Field, Modal, NumberInput } from '../components/ui';
 import { downloadJson, safeFileName } from '../components/download';
 import { confirmDialog } from '../components/dialogStore';
 import type { BoqType, Stage, UnitSystem } from '../types';
@@ -171,7 +171,7 @@ function NewProjectDialog({ onClose }: { onClose: () => void }) {
             <select id={id} className="input" value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as UnitSystem)}>
               <option value="imperial">Imperial (Sq ft, Rft)</option><option value="metric">Metric (Sqm, Rm)</option>
             </select>)}</Field>
-          <Field label="Number of units">{(id) => <input id={id} type="number" min={1} className="input" value={numberOfUnits} onChange={(e) => setNumberOfUnits(Number(e.target.value) || 1)} />}</Field>
+          <Field label="Number of units">{(id) => <NumberInput id={id} integer value={numberOfUnits} onChange={(v) => setNumberOfUnits(Math.max(1, v ?? 1))} />}</Field>
           <div className="col-span-2 mt-2 flex justify-end gap-2">
             <button type="button" className="btn" onClick={onClose}>Cancel</button>
             <button type="submit" className="btn-primary">Create project</button>

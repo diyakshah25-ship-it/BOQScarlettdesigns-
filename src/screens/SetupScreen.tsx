@@ -3,7 +3,7 @@ import { useProducts } from '../store/hooks';
 import { projectStats } from '../lib/stats';
 import { formatInr } from '../lib/currency';
 import { allLines } from '../lib/projectIO';
-import { Field } from '../components/ui';
+import { Field, NumberInput } from '../components/ui';
 import { confirmDialog } from '../components/dialogStore';
 import { SPEC_BLANKS } from '../lib/description';
 import type { BoqType, Project, SpecKey, Stage, UnitSystem } from '../types';
@@ -49,8 +49,8 @@ export function SetupScreen({ project }: { project: Project }) {
                 <option value="imperial">Imperial (Sq ft, Rft, Cft)</option><option value="metric">Metric (Sqm, Rm, Cum)</option>
               </select>)}</Field>
             <Field label="Number of units" hint="Grand total = project total × number of units.">{(id) => (
-              <input id={id} type="number" min={1} className="input" value={project.numberOfUnits}
-                onChange={(e) => set((p) => { p.numberOfUnits = Math.max(1, Math.floor(Number(e.target.value)) || 1); }, 'units')} />)}</Field>
+              <NumberInput id={id} integer value={project.numberOfUnits}
+                onChange={(v) => set((p) => { p.numberOfUnits = Math.max(1, v ?? 1); }, 'units')} />)}</Field>
           </div>
         </section>
 

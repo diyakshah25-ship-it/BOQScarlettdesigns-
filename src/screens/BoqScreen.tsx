@@ -320,16 +320,16 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
         <td className="px-2 py-1">
           {basis === 'Count' ? (
             // Counted items: the quantity is the number of pieces.
-            <NumberInput aria-label={`Qty, line ${serial}`} min={0} value={line.nos} onChange={(v) => onChange((l) => { l.nos = v; }, `${k}:nos`)} />
+            <NumberInput aria-label={`Qty, line ${serial}`} value={line.nos} onChange={(v) => onChange((l) => { l.nos = v; }, `${k}:nos`)} />
           ) : (
-            <NumberInput aria-label={`Measured quantity, line ${serial}`} min={0} placeholder={MEASURE}
+            <NumberInput aria-label={`Measured quantity, line ${serial}`} placeholder={MEASURE}
               className={`input ${qty === MEASURE ? 'border-amber-400 bg-measure-bg font-semibold placeholder:text-xs placeholder:text-measure' : ''}`}
               value={line.measuredQty} onChange={(v) => onChange((l) => { l.measuredQty = v; }, `${k}:mq`)} />
           )}
         </td>
         <td className="px-2 py-1.5 text-slate-600">{unit}</td>
         <td className="px-2 py-1">
-          <NumberInput aria-label={`Unit rate, line ${serial}`} min={0} value={line.rate} onChange={(v) => onChange((l) => { l.rate = v; }, `${k}:rate`)} />
+          <NumberInput aria-label={`Unit rate, line ${serial}`} value={line.rate} onChange={(v) => onChange((l) => { l.rate = v; }, `${k}:rate`)} />
         </td>
         <td className="px-2 py-1.5 text-right tabular-nums">{formatAmountCell(amount)}</td>
         <td className="px-2 py-1.5">

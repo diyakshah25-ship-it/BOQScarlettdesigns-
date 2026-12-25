@@ -152,3 +152,7 @@ Real drawings often label furniture by name ("KING SIZE BED", "SIDE TABLE") rath
 ## No Nos column (December 2026)
 
 At the office's request the separate **Nos** column is gone from the BOQ editor, the Cost Estimate Excel export and the print view. For counted items Nos and Qty were the same number: Qty is now the one box, and typing it sets the line's count. Area and length items keep their measured Qty; a piece count they carried (from the reference project or a CSV import) is still stored on the line but no longer shown. The Cost Estimate sheet's columns are now SR. NO., CODE, ITEM, QTY, UNIT, UNIT RATE (₹), AMOUNT (₹), CHECK (quantity in D, amount in G; the summary links to G). Quantity comes before Unit, and Rate is headed **Unit Rate**, in the editor, both Excel exports and the print view. On the Drawing → BOQ Review step the column is headed **Count** (number of accepted symbols). "Nos" stays as the unit name of counted items.
+
+## Number boxes ignore the mouse wheel (December 2026)
+
+Browsers step an `<input type="number">` when the mouse wheel turns over it (and with the arrow keys), which changed quantities and rates by accident. Every number box (`NumberInput`: Qty, measured quantity, unit rate, number of units) is now a text box with `inputMode="decimal"` (or `numeric` for whole numbers) that accepts only digits, one decimal point and commas, so nothing can step it. The e2e test `boq.spec.ts` turns the wheel over a box and checks the value.

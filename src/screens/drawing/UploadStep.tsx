@@ -7,7 +7,7 @@ import { MAX_PDF_BYTES, type DrawingSession, type DrawingTarget } from '../../dr
 import { NO_VECTOR_MESSAGE, PREPARING_TITLE } from '../../drawing/helpText';
 import { TYPE_CHOICES } from '../../lib/boqTypes';
 import { keptPages, setPageRemoved } from '../../drawing/workflow';
-import { Field } from '../../components/ui';
+import { Field, NumberInput } from '../../components/ui';
 import { StepLayout } from './common';
 import type { BoqType, UnitSystem } from '../../types';
 
@@ -182,7 +182,7 @@ export function UploadStep({ session, update }: { session: DrawingSession; updat
                 <select id={id} className="input" value={t.unitSystem} onChange={(e) => newTarget({ unitSystem: e.target.value as UnitSystem })}>
                   <option value="imperial">Imperial (Sq ft, Rft)</option><option value="metric">Metric (Sqm, Rm)</option>
                 </select>)}</Field>
-              <Field label="Number of units">{(id) => <input id={id} type="number" min={1} className="input" value={t.numberOfUnits} onChange={(e) => newTarget({ numberOfUnits: Math.max(1, Number(e.target.value) || 1) })} />}</Field>
+              <Field label="Number of units">{(id) => <NumberInput id={id} integer value={t.numberOfUnits} onChange={(v) => newTarget({ numberOfUnits: Math.max(1, v ?? 1) })} />}</Field>
               <p className="col-span-2 text-xs text-slate-500">The project is created at the last step, with every specification left empty.</p>
             </div>
           )}
