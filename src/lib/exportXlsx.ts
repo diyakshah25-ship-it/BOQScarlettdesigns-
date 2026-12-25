@@ -77,7 +77,7 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
     views: [{ state: 'frozen', ySplit: 4 }],
     pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '4:4' },
   });
-  [7, 12, 30, 8, 11, 12, 14, 48].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+  [7, 12, 30, 11, 8, 13, 14, 48].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
 
   ws.mergeCells('A1:H1');
   put(ws, 'A1', `${project.name.toUpperCase()} | ${documentTitle(project.boqType, project.stage)}: ${floor.name.toUpperCase()}`, { font: { ...FONT, size: 14, bold: true, color: { argb: NAVY } } });
@@ -85,7 +85,7 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
   put(ws, 'A2', `Units: ${project.unitSystem === 'imperial' ? 'Imperial' : 'Metric'} | Date: ${formatDateDash(project.date)} | Prepared by: ${project.preparedBy}`,
     { font: { ...FONT, italic: true, color: { argb: 'FF7F7F7F' } } });
 
-  const headers = ['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'];
+  const headers = ['SR. NO.', 'CODE', 'ITEM', 'QTY', 'UNIT', 'UNIT RATE (₹)', 'AMOUNT (₹)', 'CHECK'];
   headers.forEach((h, i) => {
     put(ws, `${String.fromCharCode(65 + i)}4`, h, { font: { ...FONT, bold: true, color: { argb: 'FFFFFFFF' } }, fill: fill(NAVY), border: BORDER, alignment: { vertical: 'middle', horizontal: 'center', wrapText: true } });
   });
@@ -106,12 +106,12 @@ function tentativeSheet(wb: ExcelJS.Workbook, name: string, project: Project, fl
       put(ws, `A${r}`, serial, { border: BORDER, alignment: { ...top, horizontal: 'center' } });
       put(ws, `B${r}`, line.code, { border: BORDER, alignment: top, font: line.code === 'UNMAPPED' ? { ...FONT, bold: true, color: { argb: RED } } : FONT });
       put(ws, `C${r}`, line.label || product?.item || line.code, { border: BORDER, alignment: { ...top, wrapText: true } });
-      put(ws, `D${r}`, unitLabel(lib.units, basis, project.unitSystem), { border: BORDER, alignment: { ...top, horizontal: 'center' } });
-      put(ws, `E${r}`, qty, qty === MEASURE
+      put(ws, `D${r}`, qty, qty === MEASURE
         ? { border: BORDER, alignment: { ...top, horizontal: 'center' }, font: { ...FONT, bold: true, color: { argb: 'FFB45309' } }, fill: fill('FFFEF3C7') }
         : { border: BORDER, alignment: { ...top, horizontal: 'center' } });
+      put(ws, `E${r}`, unitLabel(lib.units, basis, project.unitSystem), { border: BORDER, alignment: { ...top, horizontal: 'center' } });
       put(ws, `F${r}`, line.rate, { border: BORDER, alignment: top, numFmt: MONEY });
-      put(ws, `G${r}`, { formula: `IF(AND(ISNUMBER(E${r}),ISNUMBER(F${r})),E${r}*F${r},0)`, result: lineAmount(line, basis) }, { border: BORDER, alignment: top, numFmt: MONEY });
+      put(ws, `G${r}`, { formula: `IF(AND(ISNUMBER(D${r}),ISNUMBER(F${r})),D${r}*F${r},0)`, result: lineAmount(line, basis) }, { border: BORDER, alignment: top, numFmt: MONEY });
       put(ws, `H${r}`, line.check || null, { border: BORDER, alignment: { ...top, wrapText: true }, font: { ...FONT, color: { argb: RED } } });
       r++;
     }
@@ -158,7 +158,7 @@ function detailedSheet(wb: ExcelJS.Workbook, name: string, project: Project, flo
   ws.mergeCells('A2:G2');
   put(ws, 'A2', `DT.: ${formatDateDots(project.date)}`, { alignment: center });
 
-  ['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Rate', 'Amount'].forEach((h, i) => {
+  ['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Unit Rate', 'Amount'].forEach((h, i) => {
     put(ws, `${String.fromCharCode(65 + i)}4`, h, { font: { ...FONT, bold: true }, fill: fill('FFD9D9D9'), border: BORDER, alignment: { ...center, wrapText: true } });
   });
 

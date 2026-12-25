@@ -29,19 +29,19 @@ describe('Excel export — Cost Estimate (Tentative)', () => {
 
     const gf = wb.getWorksheet('Ground Floor')!;
     expect(gf.getCell('A1').value).toBe('MAMTA VERMA RESIDENCE | FURNITURE COST ESTIMATE: GROUND FLOOR');
-    expect((gf.getRow(4).values as unknown[]).slice(1)).toEqual(['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK']);
+    expect((gf.getRow(4).values as unknown[]).slice(1)).toEqual(['SR. NO.', 'CODE', 'ITEM', 'QTY', 'UNIT', 'UNIT RATE (₹)', 'AMOUNT (₹)', 'CHECK']);
 
     const last = gf.rowCount;
     expect(gf.getCell(`A${last}`).value).toBe('GRAND TOTAL');
     expect(formulaOf(gf.getCell(`G${last}`))).toBe(`SUM(G5:G${last - 1})`);
-    expect(formulaOf(gf.getCell('G6'))).toBe('IF(AND(ISNUMBER(E6),ISNUMBER(F6)),E6*F6,0)');
+    expect(formulaOf(gf.getCell('G6'))).toBe('IF(AND(ISNUMBER(D6),ISNUMBER(F6)),D6*F6,0)');
 
     expect(itemRows(gf)).toBe(79);
     expect(itemRows(wb.getWorksheet('First Floor')!)).toBe(109);
 
     let measures = 0;
     for (const name of ['Ground Floor', 'First Floor']) {
-      wb.getWorksheet(name)!.eachRow((row, i) => { if (i > 4 && row.getCell(5).value === 'MEASURE') measures++; });
+      wb.getWorksheet(name)!.eachRow((row, i) => { if (i > 4 && row.getCell(4).value === 'MEASURE') measures++; });
     }
     expect(measures).toBe(59);
   });
@@ -74,7 +74,7 @@ describe('Excel export — BOQ (Detailed)', () => {
     const ff = wb.getWorksheet('First Floor')!;
     expect(ff.getCell('A1').value).toBe('MAMTA VERMA RESIDENCE FURNITURE');
     expect(ff.getCell('A2').value).toMatch(/^DT\.: \d\d\.\d\d\.\d{4}$/);
-    expect((ff.getRow(4).values as unknown[]).slice(1)).toEqual(['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Rate', 'Amount']);
+    expect((ff.getRow(4).values as unknown[]).slice(1)).toEqual(['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Unit Rate', 'Amount']);
     expect(ff.getCell('A5').value).toBe('FIRST FLOOR');
     expect(itemRows(ff)).toBe(109);
     expect(itemRows(wb.getWorksheet('Ground Floor')!)).toBe(79);

@@ -173,9 +173,9 @@ export function BoqScreen({ project }: { project: Project }) {
                 <th className="w-12 px-2 py-2">Sr. No.</th>
                 <th className="w-24 px-2 py-2">Code</th>
                 <th className="px-2 py-2">Item</th>
-                <th className="w-14 px-2 py-2">Unit</th>
                 <th className="w-24 px-2 py-2">Qty</th>
-                <th className="w-24 px-2 py-2">Rate (₹)</th>
+                <th className="w-14 px-2 py-2">Unit</th>
+                <th className="w-28 px-2 py-2">Unit Rate (₹)</th>
                 <th className="w-32 px-2 py-2 text-right">Amount (₹)</th>
                 <th className="w-44 px-2 py-2">Check</th>
                 <th className="w-24 px-2 py-2"><span className="sr-only">Line actions</span></th>
@@ -317,7 +317,6 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
           <input aria-label={`Item name, line ${serial}`} className="input" value={line.label} placeholder={product?.item}
             onChange={(e) => onChange((l) => { l.label = e.target.value; }, `${k}:label`)} />
         </td>
-        <td className="px-2 py-1.5 text-slate-600">{unit}</td>
         <td className="px-2 py-1">
           {basis === 'Count' ? (
             // Counted items: the quantity is the number of pieces.
@@ -328,8 +327,9 @@ function LineRows({ serial, line, product, project, unit, detailed, colCount, is
               value={line.measuredQty} onChange={(v) => onChange((l) => { l.measuredQty = v; }, `${k}:mq`)} />
           )}
         </td>
+        <td className="px-2 py-1.5 text-slate-600">{unit}</td>
         <td className="px-2 py-1">
-          <NumberInput aria-label={`Rate, line ${serial}`} min={0} value={line.rate} onChange={(v) => onChange((l) => { l.rate = v; }, `${k}:rate`)} />
+          <NumberInput aria-label={`Unit rate, line ${serial}`} min={0} value={line.rate} onChange={(v) => onChange((l) => { l.rate = v; }, `${k}:rate`)} />
         </td>
         <td className="px-2 py-1.5 text-right tabular-nums">{formatAmountCell(amount)}</td>
         <td className="px-2 py-1.5">

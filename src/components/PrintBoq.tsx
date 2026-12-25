@@ -9,7 +9,7 @@ import { boqTypeTitle, documentTitle, formatDateDots, formatDateDash } from '../
 import type { Project } from '../types';
 
 const cell = 'border border-[#BFBFBF] px-1.5 py-0.5 align-top break-words';
-const TENTATIVE_WIDTHS = [7, 12, 30, 8, 11, 12, 14, 48];
+const TENTATIVE_WIDTHS = [7, 12, 30, 11, 8, 13, 14, 48];
 const DETAILED_WIDTHS = [7, 80, 30, 10, 8, 12, 14];
 const TENTATIVE_SUM = TENTATIVE_WIDTHS.reduce((a, b) => a + b, 0);
 const DETAILED_SUM = DETAILED_WIDTHS.reduce((a, b) => a + b, 0);
@@ -45,11 +45,11 @@ export function PrintBoq({ project }: { project: Project }) {
               <thead style={{ display: 'table-header-group' }}>
                 {detailed ? (
                   <tr className="bg-slate-200 font-bold">
-                    {['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Rate', 'Amount'].map((h) => <th key={h} className={cell}>{h}</th>)}
+                    {['Sr. No.', 'Particular', 'Reference Image', 'Quantity', 'Unit', 'Unit Rate', 'Amount'].map((h) => <th key={h} className={cell}>{h}</th>)}
                   </tr>
                 ) : (
                   <tr className="bg-navy font-bold text-white">
-                    {['SR. NO.', 'CODE', 'ITEM', 'UNIT', 'QTY', 'RATE (₹)', 'AMOUNT (₹)', 'CHECK'].map((h) => <th key={h} className={cell}>{h}</th>)}
+                    {['SR. NO.', 'CODE', 'ITEM', 'QTY', 'UNIT', 'UNIT RATE (₹)', 'AMOUNT (₹)', 'CHECK'].map((h) => <th key={h} className={cell}>{h}</th>)}
                   </tr>
                 )}
               </thead>
@@ -77,8 +77,8 @@ export function PrintBoq({ project }: { project: Project }) {
                         return (
                           <tr key={line.id}>
                             <td className={cell}>{serial}</td><td className={cell}>{line.code}</td><td className={cell}>{label}</td>
-                            <td className={cell}>{unit}</td>
                             <td className={`${cell} ${qty === MEASURE ? 'font-bold text-measure' : ''}`}>{qty}</td>
+                            <td className={cell}>{unit}</td>
                             <td className={`${cell} text-right`}>{line.rate ?? ''}</td><td className={`${cell} whitespace-nowrap text-right`}>{amount}</td>
                             <td className={`${cell} text-check`}>{line.check}</td>
                           </tr>
